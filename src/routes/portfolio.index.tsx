@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { companies } from "@/lib/portfolio-data";
+import { companies, getCompanyExtraTags } from "@/lib/portfolio-data";
 import {
   ArrowUpRight,
   Search,
@@ -177,11 +177,11 @@ const ALL_ORDER = [
   "skye-air",
   "rubickai",
   "dil-foods",
-  "gooru",
+  "convegenius",
   "protein-chef",
   "freshtohome",
   "hexalog",
-  "convegenius",
+  "gooru",
   "wiffy",
   "staqu",
   "internshala",
@@ -198,7 +198,7 @@ const ALL_ORDER = [
 const CATEGORY_FILTERS: { label: string; slugs: string[] }[] = [
   {
     label: "Food & Beverage",
-    slugs: ["protein-chef", "dil-foods", "freshtohome", "sandowitch"],
+    slugs: ["protein-chef", "dil-foods", "freshtohome", "sandowitch", "freshleaf-tea"],
   },
   {
     label: "Healthcare & MedTech",
@@ -218,11 +218,7 @@ const CATEGORY_FILTERS: { label: string; slugs: string[] }[] = [
   },
   {
     label: "Consumer & Lifestyle",
-    slugs: ["freshleaf-tea", "thimblerr"],
-  },
-  {
-    label: "FemTech",
-    slugs: ["flawsome"],
+    slugs: ["thimblerr", "flawsome"],
   },
   {
     label: "Home & Living",
@@ -300,6 +296,7 @@ export default function PortfolioIndex() {
         const q = searchQuery.toLowerCase();
         const matchesName = c.name.toLowerCase().includes(q);
         const matchesSector = c.sector?.toLowerCase().includes(q);
+        const matchesTags = c.tags?.some((t) => t.toLowerCase().includes(q));
         const matchesThesis = c.thesis?.toLowerCase().includes(q);
         const matchesStage =
           c.stages?.some((s) => s.toLowerCase().includes(q)) || c.stage?.toLowerCase().includes(q);
@@ -310,6 +307,7 @@ export default function PortfolioIndex() {
         if (
           !matchesName &&
           !matchesSector &&
+          !matchesTags &&
           !matchesThesis &&
           !matchesStage &&
           !matchesVintage &&
@@ -338,7 +336,7 @@ export default function PortfolioIndex() {
 
 
       {/* ── 3. MODERN BRAND-FIRST CORPORATE UI: COMPLETE DIRECTORY & FILTER ENGINE ── */}
-      <section id="portfolio-directory" className="py-14 sm:py-20 md:py-24 bg-[var(--paper)]">
+      <section id="portfolio-directory" className="scroll-mt-24 py-14 sm:py-20 md:py-24 bg-[var(--paper)]">
         <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
           {/* Section Header */}
           <div className="pb-8">
@@ -545,12 +543,21 @@ export default function PortfolioIndex() {
                             {company.oneLiner || company.tagline}
                           </p>
 
-                          {/* AJVC Pill Badges (Sector, Stage, Thesis) */}
+                          {/* AJVC Pill Badges (Sector, Tags, Stage, Thesis) */}
                           <div className="mt-2 flex flex-wrap items-center gap-1.5">
                             <span className="px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-sans font-medium bg-[#f0f8ff] text-[#0284c7] border border-[#cee7fc] flex items-center gap-1 shrink-0">
                               <Tag className="w-3 h-3 text-[#0284c7]" />
                               {company.sector}
                             </span>
+                            {getCompanyExtraTags(company).map((tag) => (
+                              <span
+                                key={tag}
+                                className="px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-sans font-medium bg-[#f0f8ff] text-[#0284c7] border border-[#cee7fc] flex items-center gap-1 shrink-0"
+                              >
+                                <Tag className="w-3 h-3 text-[#0284c7]" />
+                                {tag}
+                              </span>
+                            ))}
                             <span className="px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-sans font-medium bg-[#f0f8ff] text-[#0284c7] border border-[#cee7fc] flex items-center gap-1 shrink-0">
                               <Zap className="w-3 h-3 text-[#0284c7]" />
                               {company.stage}
@@ -654,6 +661,15 @@ export default function PortfolioIndex() {
                             <Tag className="w-3 h-3 text-[#0284c7]" />
                             {company.sector}
                           </span>
+                          {getCompanyExtraTags(company).map((tag) => (
+                            <span
+                              key={tag}
+                              className="px-3 py-0.5 rounded-full text-xs font-sans font-medium bg-[#f0f8ff] text-[#0284c7] border border-[#cee7fc] flex items-center gap-1"
+                            >
+                              <Tag className="w-3 h-3 text-[#0284c7]" />
+                              {tag}
+                            </span>
+                          ))}
                           <span className="px-3 py-0.5 rounded-full text-xs font-sans font-medium bg-[#f0f8ff] text-[#0284c7] border border-[#cee7fc] flex items-center gap-1">
                             <Zap className="w-3 h-3 text-[#0284c7]" />
                             {company.stage}
@@ -713,109 +729,6 @@ export default function PortfolioIndex() {
               </button>
             </div>
           )}
-        </div>
-      </section>
-
-      {/* ── 5. CORPORATE TELEMETRY & FOUNDER VOICES STRIP ── */}
-      <section className="py-14 sm:py-18 border-y-2 border-[#1e6086] bg-[#1e6086] text-white">
-        <div className="container-tight">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center sm:text-left">
-            <div>
-              <div className="font-display font-black text-4xl sm:text-5xl text-white">{companies.length}</div>
-              <div className="mt-1 font-mono text-xs uppercase tracking-wider text-white/75 font-bold">
-                Category Leaders Backed
-              </div>
-            </div>
-            <div>
-              <div className="font-display font-black text-4xl sm:text-5xl text-white">2</div>
-              <div className="mt-1 font-mono text-xs uppercase tracking-wider text-white/75 font-bold">
-                SEBI-Registered AIFs
-              </div>
-            </div>
-            <div>
-              <div className="font-display font-black text-4xl sm:text-5xl text-white">₹2-25 Cr</div>
-              <div className="mt-1 font-mono text-xs uppercase tracking-wider text-white/75 font-bold">
-                Institutional Cheques
-              </div>
-            </div>
-            <div>
-              <div className="font-display font-black text-4xl sm:text-5xl text-white">100%</div>
-              <div className="mt-1 font-mono text-xs uppercase tracking-wider text-white/75 font-bold">
-                Direct Partner Lead
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── 6. NEXT STEPS (FOR FOUNDERS & INVESTORS) ── */}
-      <section className="container-tight py-16 md:py-24">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {/* Callout Card: Pitch Us */}
-          <div
-            onClick={() => navigate({ to: "/contact" })}
-            role="button"
-            tabIndex={0}
-            className="group relative h-72 sm:h-80 rounded-[28px] border-2 border-neutral-900/15 hover:border-neutral-950 bg-white p-7 sm:p-8 flex flex-col justify-between cursor-pointer hover:bg-neutral-50 transition-all shadow-xs hover:shadow-md"
-          >
-            <div className="flex items-center justify-between font-mono text-[10px]">
-              <span className="px-2.5 py-0.5 rounded-full bg-neutral-950 text-white font-bold">
-                NEXT
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-neutral-950 text-white font-bold">
-                ● ACTIVE INTAKE
-              </span>
-            </div>
-            <div className="my-auto text-left">
-              <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-400 font-bold mb-1">
-                FOR FOUNDERS
-              </div>
-              <h4 className="font-display text-3xl font-black uppercase tracking-tight text-neutral-950">
-                Pitch Your Startup
-              </h4>
-              <p className="mt-2 font-sans text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                Seed to Series A checks from ₹2 Cr to ₹25 Cr. Direct partner evaluation with a target response within 7 business days.
-              </p>
-            </div>
-            <div className="font-mono text-xs uppercase tracking-wider text-neutral-950 font-bold flex items-center justify-between pt-4 border-t border-black/10">
-              <span>Submit Pitch Deck</span>
-              <span className="w-7 h-7 rounded-full bg-neutral-950 text-white flex items-center justify-center text-xs group-hover:translate-x-1 transition-transform font-bold">
-                →
-              </span>
-            </div>
-          </div>
-
-          {/* Callout Card: Funds & LPs */}
-          <div
-            onClick={() => navigate({ to: "/funds" })}
-            role="button"
-            tabIndex={0}
-            className="group relative h-72 sm:h-80 rounded-[28px] border-2 border-[#1e6086] hover:border-[#0ab1d7]/60 bg-[#1e6086] text-white p-7 sm:p-8 flex flex-col justify-between cursor-pointer hover:bg-[#185070] transition-all shadow-md hover:shadow-xl"
-          >
-            <div className="flex items-center justify-between font-mono text-[10px]">
-              <span className="px-2.5 py-0.5 rounded-full bg-white/15 text-white font-bold">
-                ALLOCATION
-              </span>
-              <span className="text-white/80 font-semibold">SEBI AIFs</span>
-            </div>
-            <div className="my-auto text-left">
-              <div className="font-mono text-[10px] uppercase tracking-widest text-white/70 font-bold mb-1">
-                FOR INVESTORS
-              </div>
-              <h4 className="font-display text-3xl font-black uppercase tracking-tight text-white">
-                Funds &amp; LPs
-              </h4>
-              <p className="mt-2 font-sans text-xs sm:text-sm text-white/80 leading-relaxed">
-                Institutional LP access, co-investment rights, and audited fiduciary governance.
-              </p>
-            </div>
-            <div className="font-mono text-xs uppercase tracking-wider text-white font-bold flex items-center justify-between pt-4 border-t border-white/20">
-              <span>Explore Vehicles</span>
-              <span className="w-7 h-7 rounded-full bg-white text-[#1e6086] flex items-center justify-center text-xs group-hover:translate-x-1 transition-transform font-bold">
-                →
-              </span>
-            </div>
-          </div>
         </div>
       </section>
     </div>

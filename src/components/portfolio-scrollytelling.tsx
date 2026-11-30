@@ -302,7 +302,7 @@ export function PortfolioNewsScrollytelling() {
   return (
     <section
       id="portfolio-news-insights"
-      className="w-full bg-[var(--paper)] pt-8 pb-12 sm:pt-10 sm:pb-14 md:pt-12 md:pb-16 border-t border-black/10 overflow-hidden"
+      className="scroll-mt-24 w-full bg-[var(--paper)] pt-8 pb-12 sm:pt-10 sm:pb-14 md:pt-12 md:pb-16 border-t border-black/10 overflow-hidden"
     >
       <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
         {/* Header Row */}

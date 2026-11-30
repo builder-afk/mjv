@@ -126,6 +126,8 @@ export type Company = {
   slug: string;
   name: string;
   sector: string;
+  /** Additional sub-sector / taxonomy tags displayed alongside sector */
+  tags?: string[];
   category: "Consumer" | "Consumer Enablers" | "Disruptive Tech";
   /** Thesis pillar label shown on portfolio pages (maps to category) */
   thesis: "Consumer Brands" | "Consumer Enablers" | "Disruptive Tech";
@@ -165,6 +167,7 @@ export const companies: Company[] = [
     slug: "skye-air",
     name: "Skye Air",
     sector: "Drone Delivery",
+    tags: ["Autonomous Vehicles"],
     category: "Consumer Enablers",
     thesis: "Consumer Enablers",
     stage: "Pre-Series A",
@@ -241,6 +244,7 @@ export const companies: Company[] = [
     slug: "4basecare",
     name: "4baseCare",
     sector: "Healthcare",
+    tags: ["Healthcare IT"],
     category: "Disruptive Tech",
     thesis: "Disruptive Tech",
     stage: "Bridge to Series A",
@@ -319,6 +323,7 @@ export const companies: Company[] = [
     slug: "staqu",
     name: "Staqu",
     sector: "Enterprise Tech",
+    tags: ["Security & Surveillance Technology"],
     category: "Disruptive Tech",
     thesis: "Disruptive Tech",
     stage: "Pre-Series A",
@@ -468,6 +473,7 @@ export const companies: Company[] = [
     slug: "convegenius",
     name: "ConveGenius",
     sector: "EdTech",
+    tags: ["K-12 Edtech"],
     category: "Disruptive Tech",
     thesis: "Disruptive Tech",
     stage: "Series A",
@@ -543,6 +549,7 @@ export const companies: Company[] = [
     slug: "protein-chef",
     name: "Protein Chef",
     sector: "F&B / FMCG",
+    tags: ["Food & Beverage Products"],
     category: "Consumer",
     thesis: "Consumer Brands",
     stage: "Bridge to Series A",
@@ -621,6 +628,7 @@ export const companies: Company[] = [
     slug: "innaccel",
     name: "InnAccel Technologies",
     sector: "MedTech",
+    tags: ["Hospital Equipments"],
     category: "Disruptive Tech",
     thesis: "Disruptive Tech",
     stage: "Pre-Series A",
@@ -700,6 +708,7 @@ export const companies: Company[] = [
     slug: "rubickai",
     name: "Rubick.ai",
     sector: "Enterprise Tech",
+    tags: ["Ecommerce Enablers"],
     category: "Disruptive Tech",
     thesis: "Disruptive Tech",
     stage: "Bridge to Series A",
@@ -842,6 +851,7 @@ export const companies: Company[] = [
     slug: "internshala",
     name: "Internshala",
     sector: "EdTech",
+    tags: ["HRTech"],
     category: "Consumer",
     thesis: "Consumer Brands",
     stage: "Pre-Series A",
@@ -971,6 +981,7 @@ export const companies: Company[] = [
     slug: "freshtohome",
     name: "FreshToHome",
     sector: "Food Products",
+    tags: ["Food & Beverage Products"],
     category: "Consumer",
     thesis: "Consumer Brands",
     stage: "Series D",
@@ -1042,6 +1053,7 @@ export const companies: Company[] = [
     slug: "wiffy",
     name: "Wiffy",
     sector: "Home Improvement Services",
+    tags: ["Online Home Improvements"],
     category: "Consumer Enablers",
     thesis: "Consumer Enablers",
     stage: "Pre-Series A",
@@ -1107,6 +1119,7 @@ export const companies: Company[] = [
     slug: "gooru",
     name: "Gooru",
     sector: "EdTech",
+    tags: ["K-12 Edtech"],
     category: "Disruptive Tech",
     thesis: "Disruptive Tech",
     stage: "Pre-Series A",
@@ -1170,6 +1183,7 @@ export const companies: Company[] = [
     slug: "thimblerr",
     name: "Thimblerr",
     sector: "FashionTech",
+    tags: ["Ecommerce Enablers"],
     category: "Consumer",
     thesis: "Consumer Brands",
     stage: "Pre-Series A",
@@ -1251,6 +1265,7 @@ export const companies: Company[] = [
     slug: "boingg",
     name: "Boingg!",
     sector: "Consumer d2c",
+    tags: ["Online Mom & Baby Care"],
     category: "Consumer",
     thesis: "Consumer Brands",
     stage: "Seed",
@@ -1321,6 +1336,7 @@ export const companies: Company[] = [
     slug: "hexalog",
     name: "Hexalog",
     sector: "Logistics",
+    tags: ["Logistic Tech"],
     category: "Consumer Enablers",
     thesis: "Consumer Enablers",
     stage: "Pre-Series A",
@@ -1389,7 +1405,8 @@ export const companies: Company[] = [
   {
     slug: "extramile",
     name: "ExtraMile",
-    sector: " B2B SaaS ",
+    sector: "B2B SaaS",
+    tags: ["HRTech"],
     category: "Disruptive Tech",
     thesis: "Disruptive Tech",
     stage: "Seed",
@@ -1460,6 +1477,7 @@ export const companies: Company[] = [
     slug: "freshleaf-tea",
     name: "Freshleaf Tea",
     sector: "Consumer d2c",
+    tags: ["Food & Beverage Products"],
     category: "Consumer",
     thesis: "Consumer Brands",
     stage: "Seed",
@@ -1526,6 +1544,7 @@ export const companies: Company[] = [
     slug: "sandowitch",
     name: "Sandowitch",
     sector: "F&B",
+    tags: ["Food Service Chains"],
     category: "Consumer",
     thesis: "Consumer Brands",
     stage: "Seed",
@@ -1655,3 +1674,17 @@ export const companies: Company[] = [
 export const sectors = Array.from(new Set(companies.map((c) => c.sector)));
 export const stages = Array.from(new Set(companies.map((c) => c.stage)));
 export const categories = ["All", "Consumer", "Consumer Enablers", "Disruptive Tech"] as const;
+
+/** Returns unique additional tags that do not duplicate the company's primary sector. */
+export function getCompanyExtraTags(company: Pick<Company, "sector" | "tags">): string[] {
+  const seen = new Set<string>([company.sector.trim().toLowerCase()]);
+  const result: string[] = [];
+  for (const raw of company.tags ?? []) {
+    const tag = raw.trim();
+    const key = tag.toLowerCase();
+    if (!tag || seen.has(key)) continue;
+    seen.add(key);
+    result.push(tag);
+  }
+  return result;
+}

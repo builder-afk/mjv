@@ -1,32 +1,144 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { useState, useEffect, useRef, useCallback } from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, X } from "lucide-react";
 import mountFooterWatermark from "@/assets/mount-footer-watermark.png";
 import faviconIcon from "@/assets/favicon.png";
 
 const nav = [
-  { to: "/portfolio", label: "Portfolio" },
-  { to: "/thesis", label: "Thesis" },
-  { to: "/funds", label: "Funds" },
-  { to: "/team", label: "Team" },
-  { to: "/about", label: "About" },
-  { to: "/media", label: "Media" },
-  { to: "/contact", label: "Contact" },
+  {
+    to: "/",
+    label: "Home",
+    sections: [],
+  },
+  {
+    to: "/portfolio",
+    label: "Portfolio",
+    sections: [
+      { id: "portfolio-directory", label: "All Companies" },
+    ],
+  },
+  {
+    to: "/thesis",
+    label: "Thesis",
+    sections: [
+      { id: "thesis-overview", label: "Our Investment Thesis" },
+      { id: "consumer", label: "Consumer Brands" },
+      { id: "consumer-enablers", label: "Consumer Enablers" },
+      { id: "disruptive-tech", label: "Disruptive Tech" },
+    ],
+  },
+  {
+    to: "/funds",
+    label: "Funds",
+    sections: [
+      { id: "fund-vehicles", label: "SEBI Registered AIFs" },
+      { id: "statutory-notice", label: "Statutory Risk Notice" },
+    ],
+  },
+  {
+    to: "/team",
+    label: "Team",
+    sections: [
+      { id: "executive-team", label: "Executive Team" },
+      { id: "general-partners", label: "General Partners & IC" },
+      { id: "advisory-board", label: "Advisory Board" },
+    ],
+  },
+  {
+    to: "/about",
+    label: "About",
+    sections: [
+      { id: "about-hero", label: "Why MJV Exists" },
+      { id: "capital-conviction-character", label: "Capital, Conviction, Character" },
+      { id: "investment-thesis", label: "Core Pillars" },
+      { id: "value-system", label: "Mount Judi Value System" },
+    ],
+  },
+  {
+    to: "/media",
+    label: "Media",
+    sections: [
+      { id: "press-releases", label: "Press Releases" },
+      { id: "portfolio-news-insights", label: "Portfolio News & Insights" },
+    ],
+  },
+  {
+    to: "/contact",
+    label: "Contact",
+    sections: [],
+  },
 ] as const;
+
+type NavRoute = (typeof nav)[number]["to"];
+
+function scrollToSectionId(id: string) {
+  const el = document.getElementById(id);
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    return true;
+  }
+  return false;
+}
 
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<NavRoute | null>(null);
+  const [mobileExpanded, setMobileExpanded] = useState<NavRoute | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [visible, setVisible] = useState(true);
   const lastScrollY = useRef(0);
+  const location = useLocation();
+  const navigate = useNavigate();
 
-  const handleNavClick = useCallback(
-    (to: string) => {
-      // Always scroll to top — whether same page or new page
-      window.scrollTo({ top: 0, behavior: "instant" });
+  const handleNavClick = useCallback(() => {
+    setOpenMenu(null);
+    setMobileOpen(false);
+    // Always scroll to top — whether same page or new page
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, []);
+
+  const handleSectionClick = useCallback(
+    (to: NavRoute, sectionId: string) => {
+      setOpenMenu(null);
+      setMobileOpen(false);
+      if (location.pathname === to) {
+        window.history.replaceState(null, "", `${to}#${sectionId}`);
+        scrollToSectionId(sectionId);
+      } else {
+        navigate({ to, hash: sectionId });
+      }
     },
-    [],
+    [location.pathname, navigate],
   );
+
+  // Scroll smoothly when navigating to a route with a hash fragment
+  useEffect(() => {
+    const hash = location.hash?.replace(/^#/, "");
+    if (!hash) return;
+    let attempts = 0;
+    const maxAttempts = 10;
+    let timer = 0;
+
+    const tryScroll = () => {
+      if (scrollToSectionId(hash) || attempts >= maxAttempts) return;
+      attempts += 1;
+      timer = window.setTimeout(tryScroll, 60);
+    };
+
+    timer = window.setTimeout(tryScroll, 30);
+    return () => window.clearTimeout(timer);
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpenMenu(null);
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   useEffect(() => {
     if (mobileOpen) {
@@ -67,142 +179,205 @@ export function SiteHeader() {
   const isVisible = visible || mobileOpen;
 
   return (
-    <header
-      className={`sticky top-0 z-50 bg-white/95 backdrop-blur-md transition-transform duration-300 ease-in-out border-b border-neutral-200/80 ${
-        scrolled ? "shadow-sm" : "shadow-2xs"
-      } ${isVisible ? "translate-y-0" : "-translate-y-full"}`}
-    >
-      {/* Floating Navigation - separate rounded pills over the page */}
-      <div className="container-tight flex items-center justify-between gap-3 py-3 md:py-3.5">
-        {/* Left pill: brand + links (active link = solid ink pill) */}
-        <div
-          className={`pointer-events-auto flex items-center gap-1 md:gap-2 rounded-full bg-white border border-neutral-300/80 p-1.5 transition-all duration-300 ${
-            scrolled
-              ? "shadow-[0_10px_30px_-12px_rgba(12,26,46,0.22)] border-neutral-300"
-              : "shadow-[0_4px_16px_-4px_rgba(12,26,46,0.14)]"
-          }`}
-        >
+    <>
+      <header
+        className={`sticky top-0 z-50 bg-white/95 backdrop-blur-md transition-transform duration-300 ease-in-out border-b border-neutral-200/80 ${scrolled ? "shadow-sm" : ""
+          } ${isVisible ? "translate-y-0" : "-translate-y-full"}`}
+      >
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-4 h-16 sm:h-[68px]">
+          {/* Left: Brand logo */}
           <Link
             to="/"
-            className="flex items-center group pl-3 pr-2 md:pl-4 focus:outline-none"
-            onClick={() => { setMobileOpen(false); handleNavClick("/"); }}
+            className="flex items-center group focus:outline-none shrink-0"
+            onClick={handleNavClick}
           >
             <img
               src="/Mountjudilogo.png"
               alt="Mount Judi Ventures"
-              className="h-8 sm:h-9 md:h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+              className="h-8 sm:h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
             />
           </Link>
 
-          <nav className="hidden xl:flex items-center gap-1">
-            {nav.map((n) => (
-              <Link
-                key={n.to}
-                to={n.to}
-                className="px-4 py-2 rounded-full font-sans text-[13px] sm:text-[14px] font-medium text-neutral-800 hover:text-[#0284c7] hover:bg-neutral-100 transition-all duration-200 focus:outline-none"
-                activeProps={{
-                  className: "!bg-neutral-950 !text-white !font-semibold shadow-xs",
-                }}
-                onClick={() => handleNavClick(n.to)}
-              >
-                {n.label}
-              </Link>
-            ))}
-          </nav>
+          {/* Right: Clean inline links with dropdown chevrons */}
+          <div className="flex items-center gap-4">
+            <nav className="hidden lg:flex items-center gap-4 xl:gap-6">
+              {nav.map((n) => {
+                const hasDropdown = n.sections.length > 0;
+                const isOpen = hasDropdown && openMenu === n.to;
+                return (
+                  <div
+                    key={n.to}
+                    className="relative"
+                    onMouseEnter={() => hasDropdown && setOpenMenu(n.to)}
+                    onMouseLeave={() => hasDropdown && setOpenMenu((cur) => (cur === n.to ? null : cur))}
+                  >
+                    <Link
+                      to={n.to}
+                      activeOptions={{ exact: n.to === "/" }}
+                      className="inline-flex items-center gap-1 py-2 font-sans text-[13px] xl:text-[14px] font-normal text-neutral-800 hover:text-[#036089] transition-colors duration-150 focus:outline-none whitespace-nowrap"
+                      activeProps={{
+                        className: "!text-[#036089] !font-semibold",
+                      }}
+                      onClick={handleNavClick}
+                      aria-haspopup={hasDropdown ? "true" : undefined}
+                      aria-expanded={hasDropdown ? isOpen : undefined}
+                    >
+                      <span>{n.label}</span>
+                      {hasDropdown && (
+                        <ChevronDown
+                          className={`h-3.5 w-3.5 text-neutral-400 transition-transform duration-200 ${isOpen ? "rotate-180 text-[#036089]" : ""
+                            }`}
+                        />
+                      )}
+                    </Link>
+
+                    {isOpen && (
+                      <div className="absolute right-0 xl:left-0 xl:right-auto top-full pt-3 z-50 min-w-[235px]">
+                        <div className="rounded-xl bg-white border border-neutral-200/90 shadow-[0_14px_36px_-10px_rgba(12,26,46,0.2)] p-2">
+                          <div className="px-3 pt-1 pb-1.5 font-mono text-[10px] uppercase tracking-wider text-neutral-400 font-bold border-b border-neutral-100 mb-1">
+                            {n.label} Sections
+                          </div>
+                          <div className="flex flex-col gap-0.5">
+                            {n.sections.map((section) => (
+                              <button
+                                key={section.id}
+                                type="button"
+                                onClick={() => handleSectionClick(n.to, section.id)}
+                                className="w-full text-left px-3 py-2 rounded-lg font-sans text-[13px] font-medium text-neutral-700 hover:bg-[#f0f8ff] hover:text-[#036089] transition-colors flex items-center justify-between gap-2 group/item"
+                              >
+                                <span className="truncate">{section.label}</span>
+                                <ArrowRight className="h-3 w-3 shrink-0 opacity-0 -translate-x-1 group-hover/item:opacity-100 group-hover/item:translate-x-0 transition-all text-[#036089]" />
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </nav>
+
+            {/* Mobile/tablet menu toggle */}
+            <button
+              type="button"
+              onClick={() => setMobileOpen(!mobileOpen)}
+              aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
+              aria-expanded={mobileOpen}
+              className="lg:hidden h-9 px-3.5 rounded-lg border border-neutral-200 text-neutral-900 font-sans text-xs font-semibold hover:bg-neutral-100 transition-colors"
+            >
+              {mobileOpen ? "Close ✕" : "Menu"}
+            </button>
+          </div>
         </div>
+      </header>
 
-        {/* Right pill: round icon button + contact label */}
-        <div
-          className={`pointer-events-auto flex items-center gap-2 rounded-full bg-white border border-neutral-300/80 p-1.5 transition-all duration-300 ${
-            scrolled
-              ? "shadow-[0_10px_30px_-12px_rgba(12,26,46,0.22)] border-neutral-300"
-              : "shadow-[0_4px_16px_-4px_rgba(12,26,46,0.14)]"
-          }`}
-        >
-          <Link
-            to="/contact"
-            className="group hidden sm:flex items-center gap-3 rounded-full focus:outline-none"
-            onClick={() => setMobileOpen(false)}
-          >
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-neutral-950 text-white transition-transform duration-200 group-hover:rotate-45 group-hover:bg-[#0284c7]">
-              <ArrowUpRight className="h-4 w-4" />
-            </span>
-            <span className="pr-4 font-sans text-[13px] sm:text-[14px] font-semibold text-neutral-900 group-hover:text-[#0284c7] transition-colors">
-              Pitch your startup
-            </span>
-          </Link>
-
-          {/* Mobile / tablet menu toggle - matches the pill language */}
-          <button
-            type="button"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
-            aria-expanded={mobileOpen}
-            className="xl:hidden h-10 px-5 rounded-full bg-neutral-950 text-white font-sans text-[13px] font-semibold hover:bg-neutral-800 transition-colors duration-200"
-          >
-            {mobileOpen ? "Close ✕" : "Menu"}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Drawer - floating rounded card */}
+      {/* Slide-out Navigation Drawer (Desktop & Mobile) */}
       {mobileOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="pointer-events-auto fixed inset-x-3 md:inset-x-6 top-[76px] md:top-[88px] bottom-3 z-50 rounded-[28px] bg-white border border-neutral-200 shadow-2xl p-5 md:p-8 flex flex-col justify-between overflow-y-auto xl:hidden animate-fade-in"
-        >
-          <div className="space-y-5">
-            <div className="flex items-center justify-between pb-4 border-b border-neutral-100">
-              <img
-                src="/Mountjudilogo.png"
-                alt="Mount Judi Ventures"
-                className="h-8 w-auto object-contain"
-              />
-              <span className="pill-badge !text-[11px] !py-1 !px-3 font-sans">
-                <span className="h-1.5 w-1.5 rounded-full bg-neutral-900" />
-                Navigation
-              </span>
-            </div>
-            <nav className="flex flex-col gap-2">
-              {nav.map((n) => (
-                <Link
-                  key={n.to}
-                  to={n.to}
-                  onClick={() => { setMobileOpen(false); handleNavClick(n.to); }}
-                  className="py-3.5 px-4 rounded-2xl font-sans text-lg font-semibold text-neutral-900 hover:bg-neutral-100 transition-all flex items-center justify-between group"
+        <div className="fixed inset-0 z-50 flex justify-end">
+          <div
+            className="fixed inset-0 bg-black/25 backdrop-blur-2xs"
+            onClick={() => setMobileOpen(false)}
+            aria-hidden="true"
+          />
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site Navigation"
+            className="relative z-10 w-full max-w-md bg-white border-l border-neutral-200 shadow-2xl p-6 md:p-8 flex flex-col justify-between overflow-y-auto animate-fade-in h-full"
+          >
+            <div className="space-y-5">
+              <div className="flex items-center justify-between pb-4 border-b border-neutral-100">
+                <img
+                  src="/Mountjudilogo.png"
+                  alt="Mount Judi Ventures"
+                  className="h-8 w-auto object-contain"
+                />
+                <button
+                  type="button"
+                  onClick={() => setMobileOpen(false)}
+                  aria-label="Close navigation"
+                  className="h-9 w-9 rounded-full border border-neutral-200 flex items-center justify-center text-neutral-700 hover:bg-neutral-100 transition-colors"
                 >
-                  <span>{n.label}</span>
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <nav className="flex flex-col gap-2">
+                {nav.map((n) => {
+                  const hasDropdown = n.sections.length > 0;
+                  const isExpanded = hasDropdown && mobileExpanded === n.to;
+                  return (
+                    <div key={n.to} className="rounded-xl border border-neutral-100 bg-neutral-50/50 overflow-hidden">
+                      <div className="flex items-center justify-between">
+                        <Link
+                          to={n.to}
+                          activeOptions={{ exact: n.to === "/" }}
+                          onClick={handleNavClick}
+                          className="flex-1 py-3 px-4 font-sans text-base font-semibold text-neutral-900 hover:text-[#036089] transition-colors flex items-center justify-between"
+                        >
+                          <span>{n.label}</span>
+                        </Link>
+                        {hasDropdown && (
+                          <button
+                            type="button"
+                            onClick={() => setMobileExpanded((cur) => (cur === n.to ? null : n.to))}
+                            aria-label={`Toggle ${n.label} sections`}
+                            aria-expanded={isExpanded}
+                            className="p-3 text-neutral-500 hover:text-neutral-900 transition-colors"
+                          >
+                            <ChevronDown
+                              className={`h-4 w-4 transition-transform duration-200 ${isExpanded ? "rotate-180 text-[#036089]" : ""
+                                }`}
+                            />
+                          </button>
+                        )}
+                      </div>
+                      {isExpanded && (
+                        <div className="px-3 pb-2.5 pt-1 flex flex-col gap-1 border-t border-neutral-100 bg-white">
+                          {n.sections.map((section) => (
+                            <button
+                              key={section.id}
+                              type="button"
+                              onClick={() => handleSectionClick(n.to, section.id)}
+                              className="w-full text-left px-3 py-2 rounded-lg font-sans text-sm font-medium text-neutral-600 hover:bg-[#f0f8ff] hover:text-[#036089] transition-colors flex items-center justify-between"
+                            >
+                              <span>{section.label}</span>
+                              <ArrowRight className="h-3.5 w-3.5 text-neutral-400" />
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+                <Link
+                  to="/perspective"
+                  onClick={handleNavClick}
+                  className="py-3 px-4 rounded-xl font-sans text-base font-semibold text-neutral-900 hover:bg-neutral-100 transition-all flex items-center justify-between group"
+                >
+                  <span>Perspectives</span>
                   <ArrowRight className="h-4 w-4 text-neutral-400 group-hover:text-neutral-900 group-hover:translate-x-1 transition-all" />
                 </Link>
-              ))}
-              <Link
-                to="/perspective"
-                onClick={() => { setMobileOpen(false); handleNavClick("/perspective"); }}
-                className="py-3.5 px-4 rounded-2xl font-sans text-lg font-semibold text-neutral-900 hover:bg-neutral-100 transition-all flex items-center justify-between group"
-              >
-                <span>Perspectives</span>
-                <ArrowRight className="h-4 w-4 text-neutral-400 group-hover:text-neutral-900 group-hover:translate-x-1 transition-all" />
-              </Link>
-            </nav>
-          </div>
+              </nav>
+            </div>
 
-          <div className="pt-6 space-y-4">
-            <Link
-              to="/contact"
-              onClick={() => setMobileOpen(false)}
-              className="w-full brutal-btn-primary justify-center text-center !py-3.5 font-sans font-semibold text-sm"
-            >
-              <span className="h-2 w-2 rounded-full bg-white" />
-              Pitch your startup →
-            </Link>
-            <div className="font-mono text-[10px] text-[var(--ink-muted)] text-center tracking-wider">
-              SEBI REG: IN/AIF2/18-19/0536 &amp; IN/AIF1/22-23/1068
+            <div className="pt-6 space-y-4 border-t border-neutral-100 mt-6">
+              <Link
+                to="/contact"
+                onClick={handleNavClick}
+                className="w-full brutal-btn-primary justify-center text-center !py-3.5 font-sans font-semibold text-sm"
+              >
+                <span className="h-2 w-2 rounded-full bg-white" />
+                Pitch your startup →
+              </Link>
+              <div className="font-mono text-[10px] text-[var(--ink-muted)] text-center tracking-wider">
+                SEBI REG: IN/AIF2/18-19/0536 &amp; IN/AIF1/22-23/1068
+              </div>
             </div>
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }
 

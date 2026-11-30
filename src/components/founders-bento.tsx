@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { Check, ArrowUpRight } from "lucide-react";
+import { useEffect, useState, type TransitionEvent } from "react";
+import { Check, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 
 import loFoodsFounder from "@/assets/founders/Hexalog Reliability Quote Poster.png";
 import basecareFounder from "@/assets/founders/arpita.avif";
@@ -85,7 +86,7 @@ function FounderPhotoCard({ founder, height }: { founder: Founder; height: strin
       <img
         src={founder.image}
         alt={`${founder.name}, ${founder.role} of ${founder.company}`}
-        loading="lazy"
+        decoding="async"
         className={`w-full h-full object-cover ${founder.imagePosition || "object-top"} group-hover:scale-105 transition-transform duration-700`}
       />
       <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/50 via-black/15 to-transparent pointer-events-none" />
@@ -176,25 +177,34 @@ function PartOneDeck() {
       <div className="flex flex-col gap-5 sm:gap-6">
         <FounderPhotoCard founder={founders[2]} height={SHORT} />
 
-        <div className="rounded-2xl sm:rounded-3xl bg-white p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden h-[340px] sm:h-[370px] lg:h-[390px] border-2 border-transparent hover:border-neutral-950 shadow-xs hover:shadow-md transition-all duration-300">
+        <div className="rounded-2xl sm:rounded-3xl bg-white border border-black/10 p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden h-[340px] sm:h-[370px] lg:h-[390px] hover:border-neutral-950 shadow-xs hover:shadow-md transition-all duration-300">
           <div className="relative z-10 max-w-[92%]">
             <div className="font-mono text-[10px] uppercase tracking-wider text-neutral-500 font-bold mb-3">
               [ RESILIENCE ]
             </div>
             <h3 className="font-display text-2xl sm:text-[1.65rem] font-bold tracking-tight text-neutral-950 leading-snug">
-              Built to weather every deep market cycle.
+              Conviction Over Mindless Growth
             </h3>
           </div>
 
-          <div className="relative z-10 space-y-4 mt-auto">
-            <p className="font-sans text-xs sm:text-[13px] text-neutral-700 leading-relaxed">
-              From early seed to Series A and beyond, we ensure your runway is fortified by
-              disciplined reserves and aligned strategic co-investors under SEBI AIFs
-              standards.
+          <div className="relative z-10 mt-auto pt-4 space-y-4">
+            <p className="font-sans text-xs sm:text-[13px] text-neutral-800 leading-relaxed">
+              &ldquo;People who would believe in you when you are taking hard calls for a better
+              future of business and not just push you for mindless growth.&rdquo;
             </p>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#036089]/10 font-mono text-[10px] text-[#036089] uppercase tracking-wider font-bold border border-[#036089]/20">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C78D1E]" />
-              <span>PATIENT CAPITAL · ETHICAL VC</span>
+            <div className="pt-3 border-t border-black/10 flex items-center justify-between gap-2">
+              <div>
+                <div className="font-sans font-bold text-xs text-neutral-950 leading-tight">
+                  Arpita Aditi
+                </div>
+                <div className="font-sans text-[10px] sm:text-[11px] text-neutral-600 leading-tight mt-0.5">
+                  Founder &amp; CEO, Dil Foods
+                </div>
+              </div>
+              <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#036089]/10 font-mono text-[10px] text-[#036089] uppercase tracking-wider font-bold border border-[#036089]/20">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C78D1E]" />
+                <span>PATIENT CAPITAL</span>
+              </div>
             </div>
           </div>
         </div>
@@ -312,18 +322,61 @@ function PartTwoDeck() {
   );
 }
 
+const DECK_COUNT = 2;
+const SLIDE_DURATION_MS = 550;
+const SLIDES = [
+  { key: "prev-clone", Component: PartTwoDeck },
+  { key: "deck-1", Component: PartOneDeck },
+  { key: "deck-2", Component: PartTwoDeck },
+  { key: "next-clone", Component: PartOneDeck },
+] as const;
+
+const NAV_BUTTON_CLASS =
+  "inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-neutral-300 bg-white text-neutral-700 hover:border-[#036089] hover:bg-[#036089] hover:text-white transition-colors cursor-pointer shrink-0 shadow-xs";
+
 export function FoundersBento() {
+  // Indices 1..2 are the real decks; 0 and 3 are wrap clones for seamless bidirectional sliding.
+  const [slideIndex, setSlideIndex] = useState(1);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+
+  useEffect(() => {
+    if (slideIndex !== 0 && slideIndex !== DECK_COUNT + 1) return;
+    const resetTarget = slideIndex === 0 ? DECK_COUNT : 1;
+    const timer = window.setTimeout(() => {
+      setIsTransitioning(false);
+      setSlideIndex(resetTarget);
+    }, SLIDE_DURATION_MS + 50);
+    return () => window.clearTimeout(timer);
+  }, [slideIndex]);
+
+  const stepSlide = (delta: -1 | 1) => {
+    if (slideIndex <= 0 || slideIndex >= DECK_COUNT + 1) return;
+    setIsTransitioning(true);
+    setSlideIndex((prev) => prev + delta);
+  };
+
+  const handleTransitionEnd = (e: TransitionEvent<HTMLDivElement>) => {
+    if (e.target !== e.currentTarget || e.propertyName !== "transform") return;
+    if (slideIndex === 0) {
+      setIsTransitioning(false);
+      setSlideIndex(DECK_COUNT);
+    } else if (slideIndex === DECK_COUNT + 1) {
+      setIsTransitioning(false);
+      setSlideIndex(1);
+    }
+  };
+
   return (
     <section
       id="founder-voices"
       className="py-16 md:py-24 bg-[var(--paper)] text-[var(--ink)] w-full scroll-mt-28 overflow-x-clip"
     >
-      <div className="container-tight space-y-16 sm:space-y-20">
-        {/* ── PART 1: CONVICTION & FOUNDATION (6 Cards) ── */}
+      <div className="container-tight space-y-10 sm:space-y-12">
+        {/* ── UNIFIED LOOPING FOUNDER VOICES DECK ── */}
         <div>
-          {/* Part 1 Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 sm:pb-10 border-b border-black/[0.08]">
-            <div className="max-w-2xl">
+          {/* Static Header with Pinned Side Arrows */}
+          <div className="flex items-end justify-between gap-6 pb-8 sm:pb-10 border-b border-black/[0.08]">
+            <div className="max-w-2xl min-w-0">
               <div className="font-mono text-xs font-black tracking-[0.25em] text-[#036089] flex items-center gap-2 mb-3">
                 <span className="w-2 h-2 rounded-full bg-[#C78D1E] animate-pulse" />
                 <span>FOUNDER VOICES</span>
@@ -332,37 +385,56 @@ export function FoundersBento() {
                 Built with the <span className="text-[#036089]">Audacious</span>
               </h2>
               <p className="mt-3.5 font-sans text-xs sm:text-sm text-neutral-700 leading-relaxed max-w-xl">
-                The truest measure of venture capital is what founders say long after the term sheet is signed.
+                The truest measure of venture capital is what founders say long after the term sheet
+                is signed.
               </p>
             </div>
 
-          </div>
-
-          <div className="mt-8 sm:mt-10">
-            <PartOneDeck />
-          </div>
-        </div>
-
-        {/* ── PART 2: SCALE & OPERATOR VELOCITY (6 Cards) ── */}
-        <div className="pt-12 sm:pt-16 border-t-2 border-dashed border-black/15">
-          {/* Part 2 Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 sm:pb-10 border-b border-black/[0.08]">
-            <div className="max-w-2xl">
-              <div className="font-mono text-xs font-black tracking-[0.25em] text-[#036089] flex items-center gap-2 mb-3">
-                <span className="w-2 h-2 rounded-full bg-[#036089]" />
-                <span>FOUNDER VOICES</span>
-              </div>
-              <h2 className="font-display font-black text-3xl sm:text-5xl lg:text-6xl tracking-tight text-neutral-950 leading-[1.02]">
-                Partners in every <span className="text-[#036089]">Inflection</span>
-              </h2>
-              <p className="mt-3.5 font-sans text-xs sm:text-sm text-neutral-700 leading-relaxed max-w-xl">
-                From day zero through hard pivots and hyper-scale - operators who trust our hands-on sponsorship.
-              </p>
+            <div className="shrink-0 flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => stepSlide(-1)}
+                aria-label="Previous founder voices deck"
+                title="Previous founder voices"
+                className={NAV_BUTTON_CLASS}
+              >
+                <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => stepSlide(1)}
+                aria-label="Next founder voices deck"
+                title="Next founder voices"
+                className={NAV_BUTTON_CLASS}
+              >
+                <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
+              </button>
             </div>
           </div>
 
-          <div className="mt-8 sm:mt-10">
-            <PartTwoDeck />
+          {/* Horizontal Sliding Bento Deck Container */}
+          <div className="mt-5 sm:mt-7 -mx-3 -my-3 overflow-hidden">
+            <div
+              onTransitionEnd={handleTransitionEnd}
+              className="flex will-change-transform"
+              style={{
+                transform: `translate3d(-${slideIndex * 100}%, 0, 0)`,
+                transition: isTransitioning
+                  ? `transform ${SLIDE_DURATION_MS}ms cubic-bezier(0.22, 1, 0.36, 1)`
+                  : "none",
+              }}
+            >
+              {SLIDES.map(({ key, Component }, idx) => (
+                <div
+                  key={key}
+                  className="w-full shrink-0 px-3 py-3"
+                  aria-hidden={slideIndex !== idx}
+                  inert={slideIndex !== idx}
+                >
+                  <Component />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 

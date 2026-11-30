@@ -211,7 +211,7 @@ function TeamPage() {
           - Anamika placed directly on the left side of Imad
           - Bottom folder tab labeled "EXPERIENCE"
       ═══════════════════════════════════════════════════════════ */}
-      <section className="border-b border-black/10 bg-[var(--paper)]">
+      <section id="executive-team" className="scroll-mt-24 border-b border-black/10 bg-[var(--paper)]">
         <div className="relative container-tight">
           <div className="container-tight relative pt-10 md:pt-14">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
@@ -287,7 +287,7 @@ function TeamPage() {
       {/* ═══════════════════════════════════════════════════════════
           SHEET 3: GENERAL PARTNERS & INVESTMENT COMMITTEE
       ═══════════════════════════════════════════════════════════ */}
-      <section className="border-b border-[var(--ink)]/15 bg-[var(--paper)]">
+      <section id="general-partners" className="scroll-mt-24 border-b border-[var(--ink)]/15 bg-[var(--paper)]">
         <div className="relative container-tight">
           <div className="relative py-10 md:py-14">
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
@@ -360,7 +360,7 @@ function TeamPage() {
       {/* ═══════════════════════════════════════════════════════════
           SHEET 4: ADVISORY COUNCIL
       ═══════════════════════════════════════════════════════════ */}
-      <section className="border-b border-[var(--ink)]/15 bg-[var(--paper)]">
+      <section id="advisory-board" className="scroll-mt-24 border-b border-[var(--ink)]/15 bg-[var(--paper)]">
         <div className="relative container-tight">
           <div className="relative py-10 md:py-14">
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">

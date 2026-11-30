@@ -1,12 +1,40 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, useMemo } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import { useState, useMemo, useEffect } from "react";
 import {
+  ArrowRight,
+  ArrowUpRight,
   Check,
 } from "lucide-react";
 import { companies, type Company } from "../lib/portfolio-data";
 import { PortfolioNewsScrollytelling } from "@/components/portfolio-scrollytelling";
 import { formatMmmYy } from "@/lib/utils";
 import skyeairWebp from "@/assets/skyeair.webp";
+import billPng from "@/assets/bill.png";
+import narayanJpg from "@/assets/narayan.jpg";
+
+const PORTFOLIO_ACTION_IMAGES = [
+  {
+    src: skyeairWebp,
+    title: "Skye Air Mobility",
+    alt: "Skye Air Mobility Autonomous Drone Logistics",
+    objectClass: "object-center",
+    href: "https://yourstory.com/2026/03/drone-skye-air-9-million-funding-ian-alpha-fund",
+  },
+  {
+    src: billPng,
+    title: "InnAccel × Bill Gates",
+    alt: "Bill Gates showcasing InnAccel Fetal Lite technology",
+    objectClass: "object-center",
+    href: "https://www.gatesfoundation.org/about/committed-grants/2025/11/inv-092355",
+  },
+  {
+    src: narayanJpg,
+    title: "4baseCare Lab",
+    alt: "N. R. Narayana Murthy inaugurating 4baseCare facility",
+    objectClass: "object-top",
+    href: "https://economictimes.indiatimes.com/tech/funding/infosys-backed-4basecare-raises-rs-128-crore-plans-to-take-its-cancer-testing-platform-global/articleshow/131638999.cms",
+  },
+] as const;
 
 export const Route = createFileRoute("/media")({
   head: () => ({
@@ -32,6 +60,16 @@ export const Route = createFileRoute("/media")({
 
 function MediaPage() {
   const [showAllCompanyPress, setShowAllCompanyPress] = useState(false);
+  const [actionIndex, setActionIndex] = useState(0);
+
+  const activeAction = PORTFOLIO_ACTION_IMAGES[actionIndex];
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActionIndex((prev) => (prev + 1) % PORTFOLIO_ACTION_IMAGES.length);
+    }, 3500);
+    return () => window.clearInterval(timer);
+  }, [actionIndex]);
 
   /* Quick map to lookup full company profiles & official logos */
   const companyMap = useMemo(() => {
@@ -70,7 +108,7 @@ function MediaPage() {
       {/* ═══════════════════════════════════════════════════════════
           0. LEAD HERO - 3-COLUMN PORTFOLIO DOSSIER & MEDIA HIGHLIGHTS
       ═══════════════════════════════════════════════════════════ */}
-      <section className="relative overflow-hidden bg-white pt-4 pb-4 sm:pt-6 sm:pb-6">
+      <section id="press-releases" className="scroll-mt-24 relative overflow-hidden bg-white pt-4 pb-4 sm:pt-6 sm:pb-6">
         <div className="container-tight">
 
           <h1 className="font-display font-black text-4xl sm:text-5xl md:text-6xl tracking-[-0.03em] leading-[0.98] text-neutral-950 mb-8 sm:mb-10">
@@ -235,18 +273,45 @@ function MediaPage() {
 
               {/* Block 2: Portfolio in Action */}
               <div className="py-6 border-b border-neutral-300/70">
-                <div className="flex items-center justify-between pb-3">
-                  <h2 className="text-3xl font-display font-black text-neutral-950 tracking-tight">
-                    Portfolio in Action
+                <div className="flex items-center justify-between gap-3 pb-3">
+                  <h2 className="min-w-0 truncate text-2xl sm:text-[26px] xl:text-3xl font-display font-black text-neutral-950 tracking-tight transition-opacity duration-300">
+                    {activeAction.title}
                   </h2>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActionIndex((prev) => (prev + 1) % PORTFOLIO_ACTION_IMAGES.length)
+                    }
+                    aria-label="Next portfolio photo"
+                    title="Next photo"
+                    className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-neutral-300 bg-white text-neutral-700 hover:border-[#036089] hover:bg-[#036089] hover:text-white transition-colors cursor-pointer shrink-0"
+                  >
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
                 </div>
-                <div className="rounded-[24px] overflow-hidden border border-neutral-300/80 shadow-xs bg-white">
-                  <img
-                    src={skyeairWebp}
-                    alt="Skye Air Mobility Autonomous Drone Logistics"
-                    className="w-full h-auto aspect-[16/10] object-cover object-center hover:scale-[1.02] transition-transform duration-300"
-                  />
-                </div>
+                <a
+                  href={activeAction.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Read news: ${activeAction.title}`}
+                  title={`Read news: ${activeAction.title}`}
+                  className="group block relative rounded-[24px] overflow-hidden border border-neutral-300/80 shadow-xs bg-white aspect-[16/10] cursor-pointer"
+                >
+                  {PORTFOLIO_ACTION_IMAGES.map((img, idx) => (
+                    <img
+                      key={img.alt}
+                      src={img.src}
+                      alt={img.alt}
+                      className={`absolute inset-0 w-full h-full object-cover ${img.objectClass} transition-all duration-500 group-hover:scale-[1.02] ${idx === actionIndex
+                          ? "opacity-100 z-10"
+                          : "opacity-0 z-0 pointer-events-none"
+                        }`}
+                    />
+                  ))}
+                  <span className="absolute bottom-3 right-3 z-20 px-3 py-1 rounded-full bg-black/65 backdrop-blur-md text-white font-mono text-[10px] uppercase tracking-wider font-bold border border-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
+                    Read News ↗
+                  </span>
+                </a>
               </div>
 
               {/* Block 3: Thesis Tags */}
@@ -307,69 +372,87 @@ function MediaPage() {
 
               <div className="space-y-4">
                 {/* Card 1: Ericsson Innovation */}
-                <div className="rounded-[24px] bg-[#1a1a1a] text-white p-5 border border-neutral-800 shadow-md flex flex-col justify-between hover:border-neutral-700 transition-colors">
+                <a
+                  href="https://www.ericsson.com/en/press-releases/2/2026/ericsson-showcases-whats-next-in-5g-ai-and-innovation-at-india-mobile-congress-2026"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block rounded-[24px] bg-[#1a1a1a] text-white p-5 border border-neutral-800 shadow-md flex flex-col justify-between hover:border-neutral-600 transition-colors cursor-pointer"
+                >
                   <div className="flex items-center justify-between">
                     <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white text-neutral-950 text-xs font-bold">
                       2026
                     </span>
-                    <div className="w-6 h-6 rounded-full bg-neutral-700 text-white flex items-center justify-center text-xs font-bold">
-                      <Check className="w-3.5 h-3.5" />
+                    <div className="w-6 h-6 rounded-full bg-neutral-700 group-hover:bg-[#036089] text-white flex items-center justify-center text-xs font-bold transition-colors">
+                      <Check className="w-3.5 h-3.5 group-hover:hidden" />
+                      <ArrowUpRight className="w-3.5 h-3.5 hidden group-hover:block" />
                     </div>
                   </div>
                   <div className="mt-3">
                     <div className="text-xs font-medium text-neutral-400">Ericsson Global Laureate</div>
-                    <div className="text-base font-bold text-white mt-0.5 leading-snug">
+                    <div className="text-base font-bold text-white mt-0.5 leading-snug group-hover:text-[#0ab1d7] transition-colors">
                       Innovation Challenge Winner
                     </div>
                     <div className="text-xs text-neutral-400 font-mono mt-1">
                       (Selected Among Top 6 Startups Globally)
                     </div>
                   </div>
-                </div>
+                </a>
                 <div className="h-[1px] bg-neutral-300/70" />
 
                 {/* Card 2: Cancer Institute CGP */}
-                <div className="rounded-[24px] bg-[#1a1a1a] text-white p-5 border border-neutral-800 shadow-md flex flex-col justify-between hover:border-neutral-700 transition-colors">
+                <a
+                  href="https://www.digitalhealthnews.com/4basecare-partners-with-cancer-institute-to-expand-precision-oncology-access-across-chennai"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block rounded-[24px] bg-[#1a1a1a] text-white p-5 border border-neutral-800 shadow-md flex flex-col justify-between hover:border-neutral-600 transition-colors cursor-pointer"
+                >
                   <div className="flex items-center justify-between">
                     <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white text-neutral-950 text-xs font-bold">
                       2024–2025
                     </span>
-                    <div className="w-6 h-6 rounded-full bg-neutral-700 text-white flex items-center justify-center text-xs font-bold">
-                      <Check className="w-3.5 h-3.5" />
+                    <div className="w-6 h-6 rounded-full bg-neutral-700 group-hover:bg-[#036089] text-white flex items-center justify-center text-xs font-bold transition-colors">
+                      <Check className="w-3.5 h-3.5 group-hover:hidden" />
+                      <ArrowUpRight className="w-3.5 h-3.5 hidden group-hover:block" />
                     </div>
                   </div>
                   <div className="mt-3">
                     <div className="text-xs font-medium text-neutral-400">Cancer Institute (WIA), Adyar</div>
-                    <div className="text-base font-bold text-white mt-0.5 leading-snug">
+                    <div className="text-base font-bold text-white mt-0.5 leading-snug group-hover:text-[#0ab1d7] transition-colors">
                       Comprehensive Genomic Profiling
                     </div>
                     <div className="text-xs text-neutral-400 font-mono mt-1">
                       (Laboratory Ecosystem Integration)
                     </div>
                   </div>
-                </div>
+                </a>
                 <div className="h-[1px] bg-neutral-300/70" />
 
                 {/* Card 3: Infosys Technology Trust */}
-                <div className="rounded-[24px] bg-[#1a1a1a] text-white p-5 border border-neutral-800 shadow-md flex flex-col justify-between hover:border-neutral-700 transition-colors">
+                <a
+                  href="https://economictimes.indiatimes.com/tech/funding/infosys-backed-4basecare-raises-rs-128-crore-plans-to-take-its-cancer-testing-platform-global/articleshow/131638999.cms"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block rounded-[24px] bg-[#1a1a1a] text-white p-5 border border-neutral-800 shadow-md flex flex-col justify-between hover:border-neutral-600 transition-colors cursor-pointer"
+                >
                   <div className="flex items-center justify-between">
                     <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white text-neutral-950 text-xs font-bold">
                       2021–2024
                     </span>
-                    <div className="w-6 h-6 rounded-full bg-neutral-700 text-white flex items-center justify-center text-xs font-bold">
-                      <Check className="w-3.5 h-3.5" />
+                    <div className="w-6 h-6 rounded-full bg-neutral-700 group-hover:bg-[#036089] text-white flex items-center justify-center text-xs font-bold transition-colors">
+                      <Check className="w-3.5 h-3.5 group-hover:hidden" />
+                      <ArrowUpRight className="w-3.5 h-3.5 hidden group-hover:block" />
                     </div>
                   </div>
                   <div className="mt-3">
                     <div className="text-xs font-medium text-neutral-400">Infosys Technology Trust</div>
-                    <div className="text-base font-bold text-white mt-0.5 leading-snug">
+                    <div className="text-base font-bold text-white mt-0.5 leading-snug group-hover:text-[#0ab1d7] transition-colors">
                       ₹128 Crore Institutional Series B
                     </div>
                     <div className="text-xs text-neutral-400 font-mono mt-1">
                       (Global Precision Oncology Scaling)
                     </div>
                   </div>
-                </div>
+                </a>
               </div>
             </div>
           </div>
@@ -383,64 +466,6 @@ function MediaPage() {
           - Scrollytelling storytelling with live telemetry, metrics, and press links
       ═══════════════════════════════════════════════════════════ */}
       <PortfolioNewsScrollytelling />
-
-      {/* ═══════════════════════════════════════════════════════════
-          6. MEDIA INQUIRY & BRIEFINGS CTA
-      ═══════════════════════════════════════════════════════════ */}
-      <section className="border-t border-[var(--ink)]/15">
-        <div className="container-tight py-16 md:py-24">
-          <div className="relative overflow-hidden rounded-[28px] border-2 border-[#1e6086] bg-[#1e6086] p-6 text-white shadow-sm sm:p-8 md:p-12">
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 opacity-70"
-              style={{
-                background:
-                  "linear-gradient(115deg, transparent 20%, rgba(255,255,255,0.10) 38%, transparent 52%), linear-gradient(250deg, transparent 40%, rgba(10,177,215,0.16) 60%, transparent 75%)",
-              }}
-            />
-            <div className="grid md:grid-cols-2 gap-10 items-center relative z-10">
-              <div>
-                <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 font-mono text-[10px] font-semibold tracking-wider text-white shadow-xs border border-white/20">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#b78c2d] animate-pulse" />
-                  <span>Press &amp; Broadcast Access</span>
-                </div>
-                <h2 className="font-display text-3xl md:text-5xl font-black tracking-tight leading-tight">
-                  Media &amp; Investor
-                  <br />
-                  Inquiries.
-                </h2>
-                <p className="mt-6 font-mono text-xs text-white/80 leading-relaxed max-w-md">
-                  Direct contact with investment partners and portfolio CEOs. We provide verified
-                  data dossiers, founder access, and regulatory commentary within 24 business hours.
-                </p>
-              </div>
-
-              <div className="space-y-3.5">
-                <Link
-                  to="/contact"
-                  className="block w-full rounded-full bg-white px-8 py-3.5 text-center font-mono text-xs font-bold tracking-widest text-[#1e6086] shadow-xs transition-colors hover:bg-[#f0f8ff]"
-                >
-                  Request Press Info →
-                </Link>
-                <a
-                  href="mailto:info@mountjudi.com"
-                  className="block w-full rounded-full border border-white/25 px-8 py-3.5 text-center font-mono text-xs tracking-widest text-white transition-colors hover:border-white hover:bg-white/10"
-                >
-                  info@mountjudi.com
-                </a>
-                <a
-                  href="https://www.linkedin.com/company/mount-judi-ventures/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="block w-full rounded-full border border-white/25 px-8 py-3.5 text-center font-mono text-xs tracking-widest text-white transition-colors hover:border-white hover:bg-white/10"
-                >
-                  Follow on LinkedIn ↗
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

@@ -1,4 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Fragment, useState } from "react";
+import { ShieldCheck, TrendingUp } from "lucide-react";
 import aliPhoto from "@/assets/ali-panel.jpeg";
 import ebaadPhoto from "@/assets/ebaad.jpg";
 import sherifPhoto from "@/assets/sherif.jpeg";
@@ -65,34 +67,103 @@ const valueSystemSteps = [
   },
 ];
 
+const sharedValues = [
+  {
+    title: "Ethics & Transparency",
+    detail: "Integrity across all relationships, built on trust",
+    cardClass: "bg-gradient-to-br from-[#b78c2d]/15 via-white to-[#b78c2d]/5",
+    titleColor: "text-[#b78c2d]",
+    arrowColor: "text-[#b78c2d]",
+  },
+  {
+    title: "Teamwork & Ownership",
+    detail: "Empowering stakeholders for collective success",
+    cardClass: "bg-gradient-to-br from-[#0ab1d7]/15 via-white to-[#0ab1d7]/5",
+    titleColor: "text-[#0ab1d7]",
+    arrowColor: "text-[#0ab1d7]",
+  },
+  {
+    title: "Participative with Value addition",
+    detail: "Commitment to providing far more than just capital",
+    cardClass: "bg-gradient-to-br from-[#1e6086]/15 via-white to-[#1e6086]/5",
+    titleColor: "text-[#1e6086]",
+    arrowColor: "text-[#1e6086]",
+  },
+  {
+    title: "Patience with Perseverance",
+    detail: "Intent to partner through every challenge",
+    cardClass: "bg-gradient-to-br from-[#b78c2d]/15 via-white to-[#b78c2d]/5",
+    titleColor: "text-[#b78c2d]",
+    arrowColor: "text-[#b78c2d]",
+  },
+  {
+    title: "Innovation with Impact",
+    detail: "Solve problems uniquely to drive positive outcomes",
+    cardClass: "bg-gradient-to-br from-[#0ab1d7]/15 via-white to-[#0ab1d7]/5",
+    titleColor: "text-[#0ab1d7]",
+    arrowColor: "text-[#0ab1d7]",
+  },
+] as const;
+
+const timelineMilestones = [
+  {
+    y: "2018",
+    tag: "FOUNDED",
+    height: 24,
+    t: "Mount Judi Ventures founded with a thesis on ethical, founder-led investing.",
+  },
+  {
+    y: "2019",
+    tag: "MJIGF",
+    height: 38,
+    t: "SEBI registration secured for Mount Judi India Growth Fund (MJIGF)",
+  },
+  {
+    y: "2020",
+    tag: "UN PRI",
+    height: 52,
+    t: "Became one of India's earliest VC signatories to the UN Principles for Responsible Investment. First investment done into InnAccel Technologies",
+  },
+  {
+    y: "2023",
+    tag: "MJIMF",
+    height: 68,
+    t: "Second fund Mount Judi India Micro Fund (MJIMF), a Category I Angel fund is launched",
+  },
+  {
+    y: "2024",
+    tag: "13 Companies",
+    height: 84,
+    t: "MJIGF completes deployment with 13 portfolio companies.",
+  },
+  {
+    y: "2026",
+    tag: "MJIGF II",
+    height: 100,
+    t: "Third fund Mount Judi India Growth Fund II (MJIGF II) approved",
+  },
+] as const;
+
 function About() {
+  const [activeYear, setActiveYear] = useState<string>("2026");
+  const selectedMilestone =
+    timelineMilestones.find((m) => m.y === activeYear) ?? timelineMilestones[timelineMilestones.length - 1];
   return (
     <div className="bg-[var(--paper)] text-[var(--ink)] min-h-screen">
       {/* ── 1. SECTION 01: INSTITUTIONAL THESIS & CODE OF ETHICS (WHY MJV EXISTS HERO) ── */}
       <section
         id="about-hero"
-        className="bg-white pt-8 pb-12 sm:pt-10 sm:pb-14 md:pt-12 md:pb-16 lg:pt-14 lg:pb-20 scroll-mt-28"
+        className="bg-white overflow-x-clip min-h-[calc(100svh-68px)] flex items-center py-8 sm:py-10 lg:py-12 scroll-mt-28"
       >
         <div className="container-tight">
-          {/* Top Showcase: Why MJV Exists Narrative + Photo with Floating Badges */}
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Top Showcase: Why MJV Exists Narrative + Photo */}
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-14 items-center">
             {/* Left Column: Heading & Narrative */}
-            <div className="lg:col-span-5 flex flex-col justify-between">
+            <div className="lg:col-span-6 flex flex-col justify-between">
               <div>
-                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.25em] text-[#036089] font-bold mb-4">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#036089]" />
-                  <span>Institutional thesis</span>
-                </div>
-
-                <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2 mb-6">
-                  <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-neutral-950 leading-[0.98]">
-                    Why MJV exists.
-                    <br />
-                    <span className="text-neutral-800">Capital with character.</span>
-                  </h2>
-
-                  {/* Handwritten script annotation with curvy arrow (PedalStart Reference) */}
-                  <div className="inline-flex items-center gap-2 text-[#036089] -rotate-2 select-none self-start mt-1">
+                <div className="flex flex-col gap-3 mb-6 sm:mb-7">
+                  {/* Handwritten script annotation with curvy arrow */}
+                  <div className="inline-flex items-center gap-2 text-[#036089] -rotate-1 select-none self-start">
                     <svg
                       width="34"
                       height="22"
@@ -108,42 +179,56 @@ function About() {
                         strokeLinejoin="round"
                       />
                     </svg>
-                    <span className="font-serif italic text-base text-[#036089] tracking-tight whitespace-nowrap">
+                    <span className="font-serif italic text-base sm:text-lg text-[#036089] tracking-tight whitespace-nowrap">
                       Capital. Conviction. Character.
                     </span>
                   </div>
+
+                  <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] xl:text-[60px] font-black tracking-tight text-neutral-950 leading-[0.98]">
+                    Why MJV exists.
+                    <br />
+                    <span className="text-[#036089]">Capital with character.</span>
+                  </h1>
                 </div>
 
                 {/* Bold Lead Paragraph */}
-                <p className="font-sans text-lg sm:text-xl md:text-2xl font-medium text-neutral-900 leading-snug tracking-tight mb-6">
-                  India is in the middle of a once-in-a-century rebuilding. New rails - payments,
-                  identity, logistics, healthcare, energy - are being laid every quarter. The
-                  founders building on top of them are bolder, more global, and more accountable
-                  than any generation before them.
+                <p className="font-sans text-lg sm:text-xl lg:text-[21px] font-medium text-neutral-900 leading-[1.42] tracking-tight mb-6">
+                  India is in the middle of a once-in-a-century growth opportunity. New rails across
+                  payments, brands, logistics, healthcare, energy and more are being laid at a
+                  frenetic pace. The founders building on top of them are bolder, more global, and
+                  more accountable than any generation before.
                 </p>
 
                 {/* Body Paragraphs */}
-                <div className="space-y-4 font-sans text-sm sm:text-base text-neutral-600 leading-relaxed max-w-2xl">
+                <div className="space-y-5 font-sans text-[15px] sm:text-base lg:text-[16.5px] text-neutral-600 leading-[1.68]">
                   <p>
-                    But the venture model that backed the last decade was often misaligned with the
-                    kind of companies India now needs to build. Short hold periods. Founder-hostile
-                    terms. Capital that didn&apos;t care about how value was created.
+                    To match the scale of this opportunity, we are reimagining the venture capital
+                    model itself. We believe India&apos;s next wave of industry-defining businesses
+                    requires long-term horizons, founder-friendly alignment, and capital that cares
+                    deeply about how enduring value is created.
                   </p>
                   <p>
-                    We started MJV to be a different kind of partner. Patient. Principled. Present.
+                    We started Mount Judi Ventures to build wealth through symbiotic growth backing
+                    Seed to Series A founders with an active, mentor-driven approach, investing into
+                    founders and teams who are dreaming a better tomorrow for society, through
+                    innovation, through honest effort. As one of India&apos;s earliest signatories
+                    to the UN Principles for Responsible Investment, we believe investors and
+                    entrepreneurs should share both the ups and the downs on fair and equitable
+                    terms.
                   </p>
-                  <p className="font-semibold text-neutral-950">
-                    Capital with character - because the companies India needs deserve nothing less.
+                  <p className="font-semibold text-base sm:text-lg text-neutral-950 pt-1 border-l-2 border-[#036089] pl-4">
+                    Capital with conviction and character — because the companies India needs
+                    deserve nothing less.
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Right Column: Photo with Floating Green/Teal Badges (PedalStart UI/UX) */}
-            <div className="lg:col-span-7 relative mt-8 lg:mt-0 lg:-mr-6 xl:-mr-12">
-              <div className="relative sm:pl-8 lg:pl-10">
+            {/* Right Column: Photo */}
+            <div className="lg:col-span-6 relative mt-6 lg:mt-0 lg:-mr-6 xl:-mr-12">
+              <div className="relative sm:pl-4 lg:pl-8">
                 {/* Image Container */}
-                <div className="relative rounded-3xl overflow-hidden shadow-lg aspect-[16/10] w-full bg-neutral-100">
+                <div className="relative rounded-3xl overflow-hidden shadow-lg aspect-[4/3] w-full bg-neutral-100">
                   <img
                     src={generalPhoto}
                     alt="Mount Judi Ventures Partners and Team"
@@ -151,17 +236,196 @@ function About() {
                     className="w-full h-full object-cover object-center"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
-                  <span className="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-white font-mono text-[9px] uppercase tracking-wider border border-white/20 font-bold">
+                  <span className="absolute bottom-3.5 right-3.5 px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md text-white font-mono text-[10px] uppercase tracking-wider border border-white/20 font-bold">
                     Mount Judi Partners
                   </span>
                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-                {/* 3 Floating Badges Overlapping the Left Edge of Photo */}
-                <div className="flex flex-col gap-3 sm:gap-3.5 absolute -left-2 sm:-left-6 lg:-left-8 top-1/2 -translate-y-1/2 z-20 w-[200px] sm:w-[220px]">
-                  {/* Badge 1 */}
+      {/* ── 2. SECTION 02: CAPITAL, CONVICTION, CHARACTER / VISION, MISSION & TIMELINE ── */}
+      <section
+        id="capital-conviction-character"
+        className="bg-white pt-10 pb-12 sm:pt-12 sm:pb-14 md:pt-14 md:pb-16 border-t border-black/[0.08] scroll-mt-28"
+      >
+        <div className="container-tight">
+          {/* Unified Hero Row: Narrative + Vision/Mission Boxes (Left) | Timeline Graph (Right) */}
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Column: Headline, Narrative & Vision/Mission Boxes */}
+            <div className="lg:col-span-6 flex flex-col justify-between">
+              <div>
+                <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-neutral-950 leading-[0.98] mb-5">
+                  Capital, conviction,{" "}
+                  <span className="text-[#036089]">character.</span>
+                </h2>
+                <p className="font-sans text-sm sm:text-base text-neutral-700 leading-relaxed max-w-2xl">
+                  Mount Judi Ventures was founded by successful entrepreneurs with a vision of
+                  creating long-term wealth through fair, ethical, and mutually beneficial venture
+                  capital investments. We invest from Seed to Series A, partnering with ambitious
+                  founders building businesses that solve meaningful problems at scale. Our
+                  conviction lies in backing visionary entrepreneurs creating the next generation of
+                  category-defining companies in New India.
+                </p>
+              </div>
 
+              {/* Two Boxes Below: Vision & Mission */}
+              <div className="mt-7 sm:mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                {/* Vision Box (Teal) */}
+                <div className="rounded-[28px] bg-[#036089] p-5 sm:p-6 text-white flex flex-col justify-between min-h-[235px] shadow-sm transition-all duration-300 hover:shadow-md">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-white">
+                      <ShieldCheck className="w-4 h-4" />
+                    </div>
+                    <span className="font-mono text-[9px] uppercase tracking-widest text-white/75 font-bold">
+                      Founder-first
+                    </span>
+                  </div>
+                  <div>
+                    <div className="font-display text-xl sm:text-2xl font-extrabold tracking-tight uppercase">
+                      Vision
+                    </div>
+                    <p className="text-[11px] sm:text-xs text-white/90 mt-2 font-sans leading-relaxed">
+                      To nurture and empower founders to build successful enterprises having strong
+                      ethical foundation - solving large-scale problems through innovation and
+                      perseverance to create lasting value for investors and benefit to society
+                    </p>
+                  </div>
+                </div>
+
+                {/* Mission Box (Gold) */}
+                <div className="rounded-[28px] bg-[#b78c2d] p-5 sm:p-6 text-white flex flex-col justify-between min-h-[235px] shadow-sm transition-all duration-300 hover:shadow-md">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-white">
+                      <TrendingUp className="w-4 h-4" />
+                    </div>
+                    <span className="font-mono text-[9px] uppercase tracking-widest text-white/80 font-bold">
+                      Long-term
+                    </span>
+                  </div>
+                  <div>
+                    <div className="font-display text-xl sm:text-2xl font-extrabold tracking-tight uppercase">
+                      Mission
+                    </div>
+                    <p className="text-[11px] sm:text-xs text-white/95 mt-2 font-sans leading-relaxed">
+                      Provide capital, strategic insights, operational expertise, pragmatic guidance,
+                      hands on support, and a valuable ecosystem - becoming the trusted and foremost
+                      partner for exceptional founders building profitable companies
+                    </p>
+                  </div>
                 </div>
               </div>
+            </div>
+
+            {/* Right Column: Interactive Milestone Bar Chart (unchanged) */}
+            <div className="lg:col-span-6 flex flex-col justify-between">
+              {/* Telemetry Tag on top right */}
+              <div className="flex justify-end font-mono text-[11px] uppercase tracking-widest text-neutral-500 mb-6 font-semibold">
+                <span>A short timeline 2018 — 2026</span>
+              </div>
+
+              {/* Chart Container */}
+              <div className="relative pt-12 pb-2">
+                {/* Connecting Arch Benchmark Line with Pill Badge */}
+                <div className="absolute top-1 left-2 sm:left-4 right-2 sm:right-4 h-12 border-t border-l border-[#036089]/30 rounded-tl-2xl pointer-events-none flex items-start justify-center">
+                  {/* Central Pill Badge */}
+                  <div className="relative -top-3.5 px-3.5 py-1 rounded-full bg-[#036089] text-white font-mono text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold shadow-xs">
+                    6 KEY MILESTONES
+                  </div>
+                  {/* Left dot */}
+                  <div className="absolute bottom-0 left-[-3px] w-1.5 h-1.5 rounded-full bg-[#036089]" />
+                  {/* Right arrow */}
+                  <div className="absolute top-[-4px] right-0 w-2 h-2 border-t-2 border-r-2 border-[#036089] rotate-45" />
+                </div>
+
+                {/* Vertical Bar Chart Bars */}
+                <div className="flex items-end justify-between gap-2 sm:gap-4 h-64 sm:h-72 pt-8 border-b border-black/10">
+                  {timelineMilestones.map((m) => {
+                    const isSelected = activeYear === m.y;
+
+                    return (
+                      <button
+                        key={m.y}
+                        type="button"
+                        onMouseEnter={() => setActiveYear(m.y)}
+                        onFocus={() => setActiveYear(m.y)}
+                        onClick={() => setActiveYear(m.y)}
+                        className="group flex-1 flex flex-col items-center justify-end h-full cursor-pointer focus:outline-none"
+                      >
+                        {/* Tag on top of bar */}
+                        <span
+                          className={`font-mono text-[9px] sm:text-[10px] mb-2 transition-colors whitespace-nowrap ${isSelected
+                            ? "text-[#036089] font-bold"
+                            : "text-neutral-500 group-hover:text-[#036089]"
+                            }`}
+                        >
+                          {m.tag}
+                        </span>
+
+                        {/* Vertical Bar */}
+                        <div
+                          style={{ height: `${m.height}%` }}
+                          className={`w-3 sm:w-4 rounded-t-full transition-all duration-300 ${isSelected
+                            ? "bg-[#036089] ring-2 ring-[#b78c2d] ring-offset-2"
+                            : "bg-neutral-900 group-hover:bg-[#036089]"
+                            }`}
+                        />
+
+                        {/* Year Label Below Bar */}
+                        <span
+                          className={`font-mono text-[10px] sm:text-[11px] mt-2.5 transition-colors ${isSelected
+                            ? "text-[#036089] font-bold"
+                            : "text-neutral-500 group-hover:text-neutral-950"
+                            }`}
+                        >
+                          {m.y}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Interactive Milestone Detail Callout for Selected Year */}
+                <div className="mt-6 p-4 sm:p-5 rounded-2xl bg-neutral-50 border border-black/10 transition-all duration-200">
+                  <div className="flex items-center gap-2.5 mb-2">
+                    <span className="px-2.5 py-0.5 rounded-md bg-[#036089] text-white font-mono text-[11px] font-bold">
+                      {selectedMilestone.y}
+                    </span>
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-500 font-semibold">
+                      Institutional Milestone
+                    </span>
+                  </div>
+                  <p className="font-sans text-xs sm:text-sm text-neutral-800 leading-relaxed">
+                    {selectedMilestone.t}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Line: 5 Circular Value Cards with Spiral Dotted Arrow Line */}
+          <div className="mt-10 sm:mt-12 pt-8 sm:pt-10 border-t border-black/[0.08]">
+            <div className="flex flex-wrap justify-center lg:flex-nowrap lg:items-center lg:justify-between gap-4 lg:gap-1">
+              {sharedValues.map((item, idx) => (
+                <Fragment key={item.title}>
+                  <div
+                    className={`w-[215px] h-[215px] lg:w-[168px] lg:h-[168px] xl:w-[206px] xl:h-[206px] shrink-0 rounded-full ${item.cardClass} border-2 border-neutral-950 shadow-xs p-5 lg:p-4 xl:p-5 flex flex-col items-center justify-center text-center`}
+                  >
+                    <h3 className={`font-display text-[13px] lg:text-[11.5px] xl:text-[13px] font-extrabold leading-snug px-1 ${item.titleColor}`}>
+                      {item.title}
+                    </h3>
+                    <p className="font-sans text-[11px] lg:text-[10px] xl:text-[11px] text-neutral-700 leading-snug mt-1.5 px-1">
+                      {item.detail}
+                    </p>
+                  </div>
+
+                  {idx < sharedValues.length - 1 && (
+                    <SpiralDottedArrow colorClass={item.arrowColor} />
+                  )}
+                </Fragment>
+              ))}
             </div>
           </div>
         </div>
@@ -175,6 +439,11 @@ function About() {
         <div className="container-tight">
           {/* Lead Statement */}
           <div className="max-w-4xl mb-7 sm:mb-9">
+            <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold text-neutral-950 tracking-tight mb-4">
+              Core
+              <span className="bg-[#036089] text-white px-4 py-0.5 rounded-full inline-block font-sans font-bold">
+                Pillars </span>
+            </h1>
             <p className="font-sans text-xl sm:text-2xl md:text-3xl text-neutral-800 font-normal leading-snug tracking-tight">
               Mount Judi Ventures along with our co-investors backs{" "}
               <span className="font-bold text-neutral-950">
@@ -186,51 +455,51 @@ function About() {
 
           {/* 5-Column Stats & Criteria Row */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-5 mb-8 sm:mb-10">
-            {/* Pillar 1: High Potential Sectors */}
+            {/* Pillar 1: High Potential */}
             <div className="flex flex-col">
-              <div className="font-display font-black text-3xl sm:text-4xl lg:text-[42px] xl:text-5xl text-[#036089] tracking-tight leading-none">
-                6 Sectors
+              <div className="font-display font-black text-3xl sm:text-4xl lg:text-[36px] xl:text-[44px] text-[#036089] tracking-tight leading-none">
+                3 Themes
               </div>
               <div className="my-1.5 sm:my-2">
                 <CurlyBrace className="w-3.5 h-5 sm:h-6 text-[#036089]" />
               </div>
               <div className="font-sans text-xs sm:text-sm text-neutral-700 leading-relaxed">
-                <span className="font-bold block text-neutral-950 leading-snug mb-1">High Potential Sectors</span>
-                Healthcare, EdTech, Digital / IoT / Tech, Consumer, Clean Energy, Trans. &amp; Logistics.
+                <span className="font-bold block text-neutral-950 leading-snug mb-1">High Potential</span>
+                Disruptive Tech, Consumer Brands, Consumer Enablers.
               </div>
             </div>
 
-            {/* Pillar 2: Early Growth Stage */}
+            {/* Pillar 2: Early Growth */}
             <div className="flex flex-col">
-              <div className="font-display font-black text-3xl sm:text-4xl lg:text-[42px] xl:text-5xl text-[#036089] tracking-tight leading-none">
+              <div className="font-display font-black text-3xl sm:text-4xl lg:text-[36px] xl:text-[44px] text-[#036089] tracking-tight leading-none">
                 Seed → A
               </div>
               <div className="my-1.5 sm:my-2">
                 <CurlyBrace className="w-3.5 h-5 sm:h-6 text-[#036089]" />
               </div>
               <div className="font-sans text-xs sm:text-sm text-neutral-700 leading-relaxed">
-                <span className="font-bold block text-neutral-950 leading-snug mb-1">Early Growth Stage</span>
+                <span className="font-bold block text-neutral-950 leading-snug mb-1">Early Growth</span>
                 Seed, Pre-Series A, and Series A conviction cheques with committed follow-on reserves.
               </div>
             </div>
 
-            {/* Pillar 3: Robust Team Credentials */}
+            {/* Pillar 3: Robust Team Creds */}
             <div className="flex flex-col">
-              <div className="font-display font-black text-3xl sm:text-4xl lg:text-[42px] xl:text-5xl text-[#036089] tracking-tight leading-none">
-                Zero Risk
+              <div className="font-display font-black text-3xl sm:text-4xl lg:text-[36px] xl:text-[44px] text-[#036089] tracking-tight leading-none">
+                Curtailed Risk
               </div>
               <div className="my-1.5 sm:my-2">
                 <CurlyBrace className="w-3.5 h-5 sm:h-6 text-[#036089]" />
               </div>
               <div className="font-sans text-xs sm:text-sm text-neutral-700 leading-relaxed">
-                <span className="font-bold block text-neutral-950 leading-snug mb-1">Robust Team Credentials</span>
-                Deep experience in sector. Resilient leadership with no key man risk taken.
+                <span className="font-bold block text-neutral-950 leading-snug mb-1">Robust Team Creds</span>
+                Deep experience in the sector. Resilient leadership with no key man risk taken.
               </div>
             </div>
 
-            {/* Pillar 4: Product-Market Fit Established */}
+            {/* Pillar 4: Product-Market Fit */}
             <div className="flex flex-col">
-              <div className="font-display font-black text-3xl sm:text-4xl lg:text-[42px] xl:text-5xl text-[#036089] tracking-tight leading-none">
+              <div className="font-display font-black text-3xl sm:text-4xl lg:text-[36px] xl:text-[44px] text-[#036089] tracking-tight leading-none">
                 IP &amp; USP
               </div>
               <div className="my-1.5 sm:my-2">
@@ -238,13 +507,13 @@ function About() {
               </div>
               <div className="font-sans text-xs sm:text-sm text-neutral-700 leading-relaxed">
                 <span className="font-bold block text-neutral-950 leading-snug mb-1">Product-Market Fit</span>
-                Established PMF with innovation &amp; IP-based competitive advantage and USP.
+                Established PMF with innovation &amp; IP-based competitive advantage.
               </div>
             </div>
 
             {/* Pillar 5: Strong Unit Economics */}
             <div className="flex flex-col">
-              <div className="font-display font-black text-3xl sm:text-4xl lg:text-[42px] xl:text-5xl text-[#036089] tracking-tight leading-none">
+              <div className="font-display font-black text-3xl sm:text-4xl lg:text-[36px] xl:text-[44px] text-[#036089] tracking-tight leading-none">
                 &lt; 2 Yrs
               </div>
               <div className="my-1.5 sm:my-2">
@@ -252,7 +521,7 @@ function About() {
               </div>
               <div className="font-sans text-xs sm:text-sm text-neutral-700 leading-relaxed">
                 <span className="font-bold block text-neutral-950 leading-snug mb-1">Strong Unit Economics</span>
-                Profitable in &lt;2 yrs paired with large, expanding market potential.
+                Path to Profitability in &lt;2 yrs paired with large, expanding market potential.
               </div>
             </div>
           </div>
@@ -296,7 +565,7 @@ function About() {
       </section>
 
       {/* ── 3. MOUNT JUDI VALUE SYSTEM (8 CORE VALUES) ── */}
-      <section className="bg-white pt-8 sm:pt-12 md:pt-16 pb-16 md:pb-24 border-t border-black/[0.08]">
+      <section id="value-system" className="scroll-mt-28 bg-white pt-8 sm:pt-12 md:pt-16 pb-16 md:pb-24 border-t border-black/[0.08]">
         <div className="container-tight">
           <div className="relative pb-10 md:pb-14">
             {/* Header Row */}
@@ -381,6 +650,43 @@ function About() {
         </div>
       </section>
     </div>
+  );
+}
+
+function SpiralDottedArrow({ colorClass = "text-[#036089]" }: { colorClass?: string }) {
+  return (
+    <svg
+      viewBox="0 0 60 36"
+      fill="none"
+      className={`hidden lg:block flex-1 min-w-[22px] max-w-[54px] h-9 shrink-0 ${colorClass}`}
+      aria-hidden="true"
+    >
+      {/* Soft tinted road track behind the dotted spiral */}
+      <path
+        d="M 2 24 C 13 24, 21 24, 27 17 C 33 10, 32 5, 25 5 C 18 5, 17 13, 23 19 C 28 24, 38 24, 54 24"
+        stroke="currentColor"
+        strokeOpacity="0.16"
+        strokeWidth="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Crisp spiral dotted trail */}
+      <path
+        d="M 2 24 C 13 24, 21 24, 27 17 C 33 10, 32 5, 25 5 C 18 5, 17 13, 23 19 C 28 24, 38 24, 54 24"
+        stroke="#171717"
+        strokeWidth="1.8"
+        strokeDasharray="3 3.5"
+        strokeLinecap="round"
+      />
+      {/* Right-pointing arrowhead */}
+      <path
+        d="M 49 19.5 L 55 24 L 49 28.5"
+        stroke="#171717"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }
 

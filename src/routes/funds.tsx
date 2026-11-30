@@ -134,19 +134,23 @@ const funds = [
     ctaBtnClass: "bg-emerald-700 hover:bg-emerald-800 text-white border-2 border-emerald-700",
     arrowBg: "bg-emerald-600 text-white",
     launched: "2026 · First Close Planned 2027",
-    corpus: "₹400 Cr",
+    corpus: "400 Cr",
+    greenShoe: "+ 400 Cr Green Shoe approved",
     status: "IN LAUNCH MODE",
     type: "Category II AIF · 400 Cr Corpus + 400 Cr Green Shoe approved",
     description:
-      "MJIGF II is planned to invest into Pre-Series A, and Series A rounds across three core themes of Consumer Brands, Consumer Enablers and Disruptive Technologies. We plan to maintain dedicated follow-on reserves and work closely with portfolio executives on enterprise customer acquisition, pricing, and corporate governance.",
-    cta: { label: "CONNECT FOR LP ACCESS", to: "/contact" as const, fund: "MJIGF" as const },
-    registration: "IN/AIF2/18-19/0536",
+      "MJIGF II is planned to invest into Pre-Series A, and Series A rounds across three core themes of Consumer Brands, Consumer Enablers and Disruptive Technologies. A small allocation will also be in the post-Seed stage. Our focus remains on ideas post PMF, exhibiting strong growth potential, with improving unit economics and a path to profitability.",
+    cta: {
+      label: "CONNECT FOR LP ACCESS",
+      href: "mailto:ebaadmomin@mountjudi.com?subject=Mount%20Judi%20India%20Growth%20Fund%20II%20-%20LP%20Access%20Inquiry",
+    },
+    registration: "IN/AIF2/26-27/2378",
     manager: "Mount Judi Ventures LLP",
-    scoresId: "AIF00656",
+    scoresId: "AIFN01058",
     highlights: [
-      "Backing potential category leaders across healthcare, AI & deeptech, Travel & Logistics, Food",
-      "Realized early liquidity via M&A exit (Internshala / upGrad)",
-      "High follow-on reserves dedicated to Series B breakout winners",
+      "Backing innovation in potential category leaders across select sectors including Healthcare, AI & Deeptech, Consumer etc.",
+      "Continuous funding for 2 to 3 rounds backing promising founders & teams",
+      "Focus on improving governance, performance, market share and business economics",
     ],
   },
 ];
@@ -230,11 +234,11 @@ function Funds() {
   return (
     <div className="bg-[var(--paper)] text-[var(--ink)] min-h-screen">
       {/* ── 1. FUND VEHICLE BENTO CARDS ── */}
-      <section className="container-wide pt-10 sm:pt-14 pb-16 md:pb-24">
+      <section id="fund-vehicles" className="scroll-mt-24 container-wide pt-10 sm:pt-14 pb-16 md:pb-24">
         {/* Editorial Sub-Header Ticker */}
         <div className="flex items-center gap-2.5 font-sans text-xs font-black uppercase tracking-[0.25em] text-[#1e6086] mb-8 sm:mb-10">
           <span className="w-2 h-2 rounded-full bg-[#0ab1d7] animate-pulse" />
-          <span>SEBI REGISTERED ALTERNATIVE INVESTMENT FUNDS</span>
+          <h1>SEBI REGISTERED ALTERNATIVE INVESTMENT FUNDS</h1>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-3">
@@ -260,11 +264,18 @@ function Funds() {
                   </div>
 
                   {/* Corpus Tag */}
-                  <div
-                    className={`whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full ${fund.accentBg} ${fund.accentText} border-2 ${fund.accentBorder} font-display text-sm font-black tracking-tight shadow-xs flex items-center gap-1`}
-                  >
-                    <span>{fund.corpus}</span>
-                    <span className="text-[9px] uppercase opacity-90 font-bold">CORPUS</span>
+                  <div className="flex flex-col items-end shrink-0 gap-1">
+                    <div
+                      className={`whitespace-nowrap px-2.5 py-1 rounded-full ${fund.accentBg} ${fund.accentText} border-2 ${fund.accentBorder} font-display text-sm font-black tracking-tight shadow-xs flex items-center gap-1`}
+                    >
+                      <span>{fund.corpus}</span>
+                      <span className="text-[9px] uppercase opacity-90 font-bold">CORPUS</span>
+                    </div>
+                    {"greenShoe" in fund && fund.greenShoe && (
+                      <span className="text-[9.5px] font-sans font-bold text-emerald-800 tracking-tight text-right">
+                        {fund.greenShoe}
+                      </span>
+                    )}
                   </div>
                 </div>
 
@@ -337,19 +348,33 @@ function Funds() {
                 </div>
 
                 {/* Pill Action Button */}
-                <Link
-                  to={fund.cta.to}
-                  search={{ fund: fund.cta.fund }}
-                  onClick={() => window.scrollTo({ top: 0, behavior: "instant" })}
-                  className={`inline-flex items-center justify-between w-full px-5 py-3 rounded-full text-xs font-sans uppercase tracking-wider transition-all duration-200 shadow-sm group/btn ${fund.ctaBtnClass}`}
-                >
-                  <span className="font-bold">{fund.cta.label}</span>
-                  <span
-                    className={`w-6 h-6 rounded-full ${fund.arrowBg} flex items-center justify-center text-xs group-hover/btn:translate-x-1 transition-transform font-black`}
+                {"href" in fund.cta ? (
+                  <a
+                    href={fund.cta.href}
+                    className={`inline-flex items-center justify-between w-full px-5 py-3 rounded-full text-xs font-sans uppercase tracking-wider transition-all duration-200 shadow-sm group/btn ${fund.ctaBtnClass}`}
                   >
-                    →
-                  </span>
-                </Link>
+                    <span className="font-bold">{fund.cta.label}</span>
+                    <span
+                      className={`w-6 h-6 rounded-full ${fund.arrowBg} flex items-center justify-center text-xs group-hover/btn:translate-x-1 transition-transform font-black`}
+                    >
+                      →
+                    </span>
+                  </a>
+                ) : (
+                  <Link
+                    to={fund.cta.to}
+                    search={{ fund: fund.cta.fund }}
+                    onClick={() => window.scrollTo({ top: 0, behavior: "instant" })}
+                    className={`inline-flex items-center justify-between w-full px-5 py-3 rounded-full text-xs font-sans uppercase tracking-wider transition-all duration-200 shadow-sm group/btn ${fund.ctaBtnClass}`}
+                  >
+                    <span className="font-bold">{fund.cta.label}</span>
+                    <span
+                      className={`w-6 h-6 rounded-full ${fund.arrowBg} flex items-center justify-center text-xs group-hover/btn:translate-x-1 transition-transform font-black`}
+                    >
+                      →
+                    </span>
+                  </Link>
+                )}
               </div>
             </article>
           ))}
@@ -357,192 +382,14 @@ function Funds() {
       </section>
 
       {/* ── 2. INSTITUTIONAL GOVERNANCE PILLARS ── */}
-      <section className="border-t border-b border-[#1e6086]/15 bg-[var(--paper)] py-16 md:py-24">
-        <div className="container-tight">
-          {/* Header Row */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-14">
-            <div className="max-w-3xl">
-              <div className="flex items-center gap-2 font-sans text-xs uppercase tracking-[0.25em] text-[#1e6086] font-bold mb-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#b78c2d] animate-pulse" />
-                <span>LP ASSURANCE &amp; RIGOR // STATUTORY FIDUCIARY ARCHITECTURE</span>
-              </div>
-              <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-neutral-950 leading-[0.98]">
-                Institutional Rigor For{" "}
-                <span className="text-[#1e6086]">Generational Capital</span>
-              </h2>
-            </div>
-            <p className="font-sans text-xs sm:text-sm text-neutral-700 max-w-md leading-relaxed font-medium">
-              Every rupee invested through Mount Judi is ring-fenced by independent statutory fiduciaries,
-              trust custody, demat unitization, and mandatory semi-annual GoI benchmarking.
-            </p>
-          </div>
 
-          {/* Split Institutional Layout */}
-          <div className="grid gap-6 lg:grid-cols-12 items-stretch">
-            {/* Left: Statutory Counterparty Ledger (5 cols) */}
-            <div className="lg:col-span-5 flex flex-col justify-between rounded-3xl bg-[#1e6086] text-white p-7 sm:p-9 border-2 border-[#1e6086] shadow-xl relative overflow-hidden">
-              {/* Subtle brand accent glows */}
-              <div className="absolute -top-12 -right-12 w-64 h-64 bg-[#0ab1d7]/20 rounded-full blur-3xl pointer-events-none" />
-              <div className="absolute -bottom-16 -left-16 w-56 h-56 bg-[#b78c2d]/20 rounded-full blur-3xl pointer-events-none" />
 
-              <div className="relative z-10">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#b78c2d] text-white font-sans text-[10px] sm:text-xs uppercase tracking-[0.2em] font-black mb-4 shadow-2xs">
-                  <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                  <span>STATUTORY FIDUCIARY LEDGER</span>
-                </div>
-
-                <h3 className="font-display text-2xl sm:text-3xl font-black uppercase tracking-tight text-white leading-tight">
-                  Direct Custody. Zero Commingling.
-                </h3>
-
-                <p className="mt-3 text-xs sm:text-sm text-white/85 leading-relaxed font-sans">
-                  MJV never holds investor capital directly. All assets are managed through an independent
-                  trust structure with licensed banking custodians, national depositories, and third-party oversight.
-                </p>
-
-                {/* Counterparty Table */}
-                <div className="mt-6 rounded-2xl bg-white/[0.08] border border-white/15 p-4 font-sans text-xs divide-y divide-white/10">
-                  <div className="flex items-center justify-between py-2.5">
-                    <span className="text-white/70 text-[10px] uppercase tracking-wider font-semibold">Fund Legal Structure</span>
-                    <span className="font-bold text-white text-right text-[11px]">Contributory Trust (LP Beneficiary)</span>
-                  </div>
-                  <div className="flex items-center justify-between py-2.5">
-                    <span className="text-white/70 text-[10px] uppercase tracking-wider font-semibold">Independent Trustee</span>
-                    <span className="font-bold text-[#0ab1d7] text-right text-[11px]">Vistra ITCL (India) Limited</span>
-                  </div>
-                  <div className="flex items-center justify-between py-2.5">
-                    <span className="text-white/70 text-[10px] uppercase tracking-wider font-semibold">Banking Custodian</span>
-                    <span className="font-bold text-white text-right text-[11px]">Independent SEBI Custodian</span>
-                  </div>
-                  <div className="flex items-center justify-between py-2.5">
-                    <span className="text-white/70 text-[10px] uppercase tracking-wider font-semibold">Depository Holdings</span>
-                    <span className="font-bold text-white text-right text-[11px]">NSDL &amp; CDSL (Demat)</span>
-                  </div>
-                  <div className="flex items-center justify-between py-2.5">
-                    <span className="text-white/70 text-[10px] uppercase tracking-wider font-semibold">Mandatory Benchmarking</span>
-                    <span className="font-bold text-white text-right text-[11px]">NSE · CRISIL · Preqin</span>
-                  </div>
-                  <div className="flex items-center justify-between py-2.5">
-                    <span className="text-white/70 text-[10px] uppercase tracking-wider font-semibold">Ethical Mandate</span>
-                    <span className="font-bold text-white text-right text-[11px]">UN PRI Signatory (Since 2020)</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-8 pt-6 border-t border-white/15 flex items-center justify-between relative z-10">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#0ab1d7] animate-pulse" />
-                  <span className="font-sans text-[11px] text-white/90 uppercase tracking-wider font-bold">
-                    Statutory Oversight Active
-                  </span>
-                </div>
-                <a
-                  href="mailto:ebaadmomin@mountjudi.com?subject=Request%20Mount%20Judi%20Governance%20%26%20Fiduciary%20Dossier"
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#b78c2d] hover:bg-[#9c7623] font-sans text-[11px] uppercase tracking-wider font-bold text-white transition-colors"
-                >
-                  <span>Request Info</span>
-                  <span>→</span>
-                </a>
-              </div>
-            </div>
-
-            {/* Right: 6 Compact Pillar Specification Tiles (7 cols) */}
-            <div className="lg:col-span-7 grid sm:grid-cols-2 gap-4">
-              {governancePillars.map((p) => (
-                <div
-                  key={p.number}
-                  className={`rounded-2xl bg-white p-5 sm:p-6 transition-all duration-300 shadow-xs hover:shadow-md flex flex-col justify-between group ${p.cardClass}`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <span
-                        className={`inline-flex items-center justify-center w-7 h-7 rounded-full font-sans text-xs font-bold ${p.numClass}`}
-                      >
-                        {p.number}
-                      </span>
-                      <span
-                        className={`px-2.5 py-0.5 rounded-full border font-sans text-[9px] uppercase tracking-wider font-bold ${p.tagClass}`}
-                      >
-                        {p.tag}
-                      </span>
-                    </div>
-
-                    <h3 className="font-display text-base sm:text-lg font-bold tracking-tight text-neutral-950 group-hover:text-[#1e6086] transition-colors">
-                      {p.title}
-                    </h3>
-
-                    <p className="mt-2 text-xs sm:text-[13px] text-neutral-600 leading-relaxed font-sans font-normal">
-                      {p.summary}
-                    </p>
-                  </div>
-
-                  <div className="mt-4 pt-3 border-t border-neutral-100 flex flex-wrap gap-1.5">
-                    {p.tags.map((t, i) => (
-                      <span
-                        key={i}
-                        className={`px-2 py-0.5 rounded-md font-sans text-[9px] font-semibold border ${p.chipClass}`}
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── 3. LP INQUIRY TERMINAL BENTO ── */}
-      <section className="container-tight py-20 md:py-28">
-        <div className="rounded-3xl bg-[#1e6086] text-white p-8 sm:p-12 md:p-16 relative overflow-hidden shadow-xl border-2 border-[#1e6086]">
-          {/* Subtle brand accent glows */}
-          <div className="absolute -top-16 -right-16 w-96 h-96 bg-[#0ab1d7]/20 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-20 left-1/4 w-72 h-72 bg-[#b78c2d]/20 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-10">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#0ab1d7]/20 text-white font-sans text-xs uppercase tracking-wider font-bold mb-4 border border-[#0ab1d7]/40">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#b78c2d]" />
-                <span>INSTITUTIONAL ALLOCATIONS &amp; CO-INVESTMENT</span>
-              </div>
-              <h2 className="font-display text-3xl sm:text-5xl font-black uppercase tracking-tight text-white leading-[1.05]">
-                Institutional Allocations &amp; Syndicates
-              </h2>
-              <p className="mt-4 text-xs sm:text-sm text-white/85 leading-relaxed font-sans font-medium">
-                Speak directly with our General Partners regarding portfolio deployment, quarterly
-                NAV reporting, and follow-on syndicates.
-              </p>
-
-              {/* Reporting Standard Card */}
-              <div className="mt-6 rounded-2xl bg-white/10 backdrop-blur-md p-4 sm:p-5 border border-[#0ab1d7]/30 text-xs sm:text-sm text-white/90 font-sans leading-relaxed">
-                <span className="inline-block px-2 py-0.5 rounded bg-[#b78c2d] font-sans text-[11px] font-bold text-white mr-2">
-                  REPORTING STANDARDS:
-                </span>
-                All Limited Partners receive quarterly audited accounts, third-party valuations, and
-                clear mark-to-market performance updates.
-              </div>
-            </div>
-
-            <div className="shrink-0">
-              <a
-                href="mailto:ebaadmomin@mountjudi.com?subject=Mount%20Judi%20Ventures%20-%20Institutional%20Inquiry"
-                className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-white hover:bg-[#f0f8ff] text-[#1e6086] font-sans text-xs uppercase tracking-wider font-black transition-all duration-200 shadow-md border-2 border-white hover:scale-[1.02] active:scale-[0.98]"
-              >
-                <span>Request LP Information Pack</span>
-                <span className="w-7 h-7 rounded-full bg-[#b78c2d] text-white flex items-center justify-center text-xs font-black">
-                  →
-                </span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {/* Statutory Private Placement & Risk Notice */}
-        <div className="mt-8 rounded-2xl border border-[#1e6086]/20 bg-white p-6 sm:p-8 shadow-2xs">
-          <div className="font-sans text-[11px] font-black uppercase tracking-[0.2em] text-[#1e6086] mb-2">
+      {/* ── 3. STATUTORY RISK & PRIVATE PLACEMENT NOTICE ── */}
+      <section id="statutory-notice" className="scroll-mt-24 container-tight py-12 md:py-16">
+        <div className="rounded-2xl border border-[#1e6086]/20 bg-white p-6 sm:p-8 shadow-2xs">
+          <h2 className="font-sans text-[11px] font-black uppercase tracking-[0.2em] text-[#1e6086] mb-2">
             STATUTORY RISK &amp; PRIVATE PLACEMENT NOTICE
-          </div>
+          </h2>
           <p className="font-sans text-xs sm:text-sm text-neutral-700 leading-relaxed">
             This page is for general informational purposes only and does not constitute a public
             offer, solicitation, or investment advice. Units of SEBI-registered Alternative

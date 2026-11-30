@@ -2,9 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useId } from "react";
 import {
   Plus,
-  ArrowRight,
   ArrowUpRight,
-  HelpCircle,
 } from "lucide-react";
 
 export const Route = createFileRoute("/faq")({
@@ -171,18 +169,6 @@ const FAQ_DATA: FAQItem[] = [
   },
 ];
 
-function CornerBracket({ position }: { position: "tl" | "br" }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={`pointer-events-none absolute h-5 w-5 ${position === "tl"
-        ? "-left-4 -top-3 border-l-[3px] border-t-[3px] border-[#036089]"
-        : "-bottom-3 -right-4 border-b-[3px] border-r-[3px] border-[#C78D1E]"
-        }`}
-    />
-  );
-}
-
 function FAQPage() {
   const [openItems, setOpenItems] = useState<Record<string, boolean>>({
     stage: true,
@@ -204,8 +190,7 @@ function FAQPage() {
         <div className="container-tight">
           {/* Eyebrow badge */}
           <div className="flex items-center gap-2.5 font-mono text-xs font-black uppercase tracking-[0.25em] text-[#036089] mb-6">
-            <span className="w-2 h-2 rounded-full bg-[#C78D1E] animate-pulse" />
-            <span>KNOWLEDGE BASE // FREQUENTLY ASKED QUESTIONS</span>
+
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
@@ -279,7 +264,7 @@ function FAQPage() {
                             {item.tag}
                           </span>
                           <span className="font-mono text-[9px] text-neutral-400 hidden sm:inline">
-                            // {item.category}
+                            {item.category}
                           </span>
                         </div>
                         <h2
@@ -339,44 +324,6 @@ function FAQPage() {
                 </div>
               );
             })}
-          </div>
-
-          {/* ── 3. STILL HAVE QUESTIONS BANNER ── */}
-          <div className="mt-14 sm:mt-16 rounded-[28px] sm:rounded-[36px] border-2 border-transparent hover:border-neutral-950 bg-black text-white p-8 sm:p-12 shadow-sm transition-all duration-300">
-            <div className="relative">
-              <CornerBracket position="tl" />
-              <div className="max-w-2xl">
-                <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-neutral-300 mb-4">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#C78D1E]" />
-                  <span>DIRECT OPERATOR ACCESS</span>
-                </div>
-                <h3 className="font-display font-black text-2xl sm:text-4xl uppercase tracking-tight text-white leading-tight">
-                  Have a question that isn&apos;t answered here?
-                </h3>
-                <p className="mt-3 font-sans text-xs sm:text-sm text-neutral-300 leading-relaxed max-w-xl">
-                  Our partners are active operators who welcome direct conversations with founders
-                  building foundational category leaders and institutional co-investors.
-                </p>
-
-                <div className="mt-8 flex flex-wrap items-center gap-4">
-                  <Link
-                    to="/contact"
-                    className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white hover:bg-neutral-100 text-neutral-950 font-mono text-xs font-bold uppercase tracking-wider transition-all shadow-xs group"
-                  >
-                    <span>Pitch Your Startup</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                  </Link>
-
-                  <Link
-                    to="/thesis"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/10 hover:bg-white/15 text-white font-mono text-xs font-bold uppercase tracking-wider transition-all border border-white/10"
-                  >
-                    <span>Review Our Thesis</span>
-                  </Link>
-                </div>
-              </div>
-              <CornerBracket position="br" />
-            </div>
           </div>
         </div>
       </section>

@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { companies, type Company } from "@/lib/portfolio-data";
-import internshalaIcon from "@/assets/logos/internshala.png";
 import { ArrowUpRight, CheckCircle2, Sparkles, Layers, ShieldCheck, Zap } from "lucide-react";
 import { CompassRoseEngraving } from "@/components/editorial-engravings";
 
@@ -82,7 +81,6 @@ const themes: Theme[] = [
       "Sandowitch",
       "Flawsome",
       "Thimblerr",
-      "Internshala",
     ],
   },
   {
@@ -151,7 +149,6 @@ const themes: Theme[] = [
       "Rubick.ai",
       "ExtraMile",
       "Gooru",
-      "upGrad",
     ],
   },
 ];
@@ -308,7 +305,7 @@ function Thesis() {
     <div className="bg-[var(--paper)] text-[var(--ink)] min-h-screen">
 
       {/* ── 2. THE THREE FOUNDATIONAL PILLARS (HORIZONTAL FLOW PIPELINE) ── */}
-      <section className="relative border-b-2 border-neutral-950 bg-white pt-4 sm:pt-5 lg:pt-6 pb-12 sm:pb-14 md:pb-16 overflow-hidden">
+      <section id="thesis-overview" className="scroll-mt-24 relative border-b-2 border-neutral-950 bg-white pt-4 sm:pt-5 lg:pt-6 pb-12 sm:pb-14 md:pb-16 overflow-hidden">
         <div className="container-tight relative z-10">
           {/* Top Intro Section: Headline + Stat Card */}
           <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-8 mb-6 md:mb-8">
@@ -513,7 +510,7 @@ function Thesis() {
       </section>
 
       {/* ── 3. DEEP MONOGRAPH CHAPTERS (PINNED MEMO BOARD & NOTEBOOK CANVAS) ── */}
-      <section className="relative bg-white pt-10 pb-16 sm:pt-14 md:pt-16 md:pb-24 overflow-x-clip">
+      <section id="thesis-pillars" className="scroll-mt-24 relative bg-white pt-10 pb-16 sm:pt-14 md:pt-16 md:pb-24 overflow-x-clip">
         {/* Subtle Horizontal Ruled Notebook Lines */}
         <div
           aria-hidden="true"
@@ -612,11 +609,10 @@ function Thesis() {
                         <div className="grid grid-cols-3 gap-2.5">
                           {theme.portfolio.map((cName) => {
                             const c = findCompany(cName);
-                            const isInternshala = c?.slug === "internshala";
                             const isConvegenius = c?.slug === "convegenius";
                             const isLoFoods = c?.slug === "protein-chef" || c?.slug === "lo-foods";
-                            const isBigLogo = c?.slug === "flawsome" || isInternshala;
-                            const logoSrc = isInternshala ? internshalaIcon : c?.logo;
+                            const isBigLogo = c?.slug === "flawsome";
+                            const logoSrc = c?.logo;
 
                             let logoClass = "max-h-12 sm:max-h-14 w-auto max-w-[85%] object-contain";
                             if (isConvegenius) {
@@ -682,46 +678,6 @@ function Thesis() {
                 </article>
               );
             })}
-          </div>
-        </div>
-      </section>
-
-      {/* ── 4. BOTTOM ALLOCATION TERMINAL ── */}
-      <section className="container-tight pt-4 sm:pt-6 md:pt-8 pb-20 md:pb-28">
-        <div className="rounded-[36px] bg-[#1e6086] text-white p-8 sm:p-12 md:p-16 relative overflow-hidden shadow-xl border border-[#1e6086]">
-          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-10">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 text-white font-mono text-xs uppercase tracking-wider font-semibold mb-4 border border-white/20">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#b78c2d]" />
-                <span>BUILD WITH MOUNT JUDI VENTURES</span>
-              </div>
-              <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">
-                Are You Building in One of These Pillars?
-              </h2>
-              <p className="mt-4 text-xs sm:text-sm text-white/80 leading-relaxed font-sans">
-                We write initial checks from ₹2 Cr to ₹25 Cr between Seed and Series A. Pitch
-                directly to partners with a target response within 7 business days.
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-4 shrink-0">
-              <Link
-                to="/contact"
-                className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-white hover:bg-[#f0f8ff] text-[#1e6086] font-mono text-xs uppercase tracking-wider font-bold transition-all duration-200 shadow-md hover:scale-[1.02] active:scale-[0.98]"
-              >
-                <span>Pitch Your Company</span>
-                <span className="w-6 h-6 rounded-full bg-[#1e6086] text-white flex items-center justify-center text-xs">
-                  →
-                </span>
-              </Link>
-              <Link
-                to="/portfolio"
-                className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 text-white font-mono text-xs uppercase tracking-wider font-semibold transition-all border border-white/25 hover:border-white/40"
-              >
-                <span>View Full Portfolio</span>
-                <span>↗</span>
-              </Link>
-            </div>
           </div>
         </div>
       </section>

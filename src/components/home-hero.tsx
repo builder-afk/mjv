@@ -14,7 +14,8 @@ const HERO_TAGS = [
 export function HomeHero() {
   return (
     <section
-      className="relative overflow-hidden bg-white text-neutral-900"
+      id="home-hero"
+      className="scroll-mt-24 relative overflow-hidden bg-white text-neutral-900"
       aria-label="Mount Judi Ventures introduction"
     >
       {/* ───────────── HEADER ROW: Play | Title | Paragraph ───────────── */}

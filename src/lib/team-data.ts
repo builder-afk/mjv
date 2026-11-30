@@ -454,29 +454,56 @@ export const generalPartners: GeneralPartner[] = [
     photo: abdulRaheemPhoto,
     linkedin: "https://www.linkedin.com/in/c-h-abdul-raheem-92403733",
     based: "Kochi, India",
-    summary: "Chartered Accountant and healthcare finance leader with 45+ years of experience.",
+    summary:
+      "A Chartered Accountant with over 45 years across finance, healthcare and investing — best known for engineering one of India's largest private-equity healthcare transactions.",
     intro:
-      "A Chartered Accountant with over 45 years across finance, healthcare and investing, best known for engineering one of India's largest private-equity healthcare transactions.",
+      "A Chartered Accountant with over 45 years across finance, healthcare and investing — best known for engineering one of India's largest private-equity healthcare transactions.",
     bio: [
-      "C.H. Abdul Raheem is a Chartered Accountant with more than 45 years of experience spanning finance, healthcare and investments across national and international businesses.",
-      "As Executive Director – Finance at KIMS Healthcare, he led the largest private equity transaction in India's healthcare sector in 2017, raising USD 200 million from True North. He continues to serve KIMS Healthcare Management Ltd in a senior finance and board capacity.",
-      "He serves on the board of 4baseCare Genomics, bringing financial discipline and healthcare sector judgement to a fast-scaling precision oncology company.",
-      "At Mount Judi Ventures he is a General Partner, applying decades of financial diligence and healthcare operating insight to the firm's ethical investing mandate. He is also active in several educational and social organisations in Kerala.",
+      "With over 45 years of executive leadership across finance, manufacturing, healthcare, and petrochemicals, C Abdul Raheem (popularly known as “CH”) brings a rare depth of strategic and operational acumen to Mount Judi Ventures. As a Chartered Accountant who has navigated the boardrooms of multinational giants and the fast-paced corridors of Indian healthcare, CH provides our portfolio companies with the guidance needed to scale sustainably and execute complex financial exits.",
+      "CH’s career is defined by his ability to steer organizations through periods of significant transformation. His most notable achievement came during his tenure as Executive Director and CFO of KIMS Healthcare. In 2017, he orchestrated the largest private equity deal in India’s healthcare history—a $200 million investment from True North. This transaction not only substantially deleveraged the company’s balance sheet but also provided highly profitable exits for marquee investors Ascent Capital and Orbimed.",
+      "Prior to his success in healthcare, CH honed his expertise on the global stage in the energy and petrochemical sectors. His long-term associations as CFO of Saudi Petrochemicals Company (SADAF)—a joint venture between SABIC and Shell USA—and as General Manager and CFO of Tasnee Petrochemicals (the largest private sector petrochemical manufacturer in Saudi Arabia) have given him an unparalleled understanding of large-scale industrial operations and international capital structures.",
+      "Currently, CH serves as a financial advisor to several High-Net-Worth Individuals (HNIs) and corporations, while holding board positions as both an investor and independent director. His commitment to public service is evident through his role as a member of the Expert Committee on Public-Private Partnership for the Kerala Government’s Ministry of Local Administration and his previous tenure as a Senate Member of CUSAT.",
+      "A firm believer in the power of knowledge, CH is a founder trustee and currently the Chairman of Social Advancement Foundation of India (SAFI), a non-profit charitable trust, established in September 2001. SAFI operates a set of institutions focused on research and advanced study in Kozhikode. He has served as visiting faculty at Rajagiri Business School, Kochi, and regularly publishes articles on finance and management in leading publications. Away from the numbers, he is a passionate advocate for sustainable agriculture, managing a multi-crop, integrated farm—a testament to his belief in long-term value creation and self-sufficiency.",
     ],
-    focus: ["Healthcare Finance", "Private Equity", "Financial Diligence", "Board Governance"],
-    timeline: [
+    bioSections: [
       {
-        company: "KIMS Healthcare Management Ltd",
-        role: "Executive Director – Finance",
+        heading: "The Strategist: Navigating Complexity, Delivering Alpha",
+        body: "With over 45 years of executive leadership across finance, manufacturing, healthcare, and petrochemicals, C Abdul Raheem (popularly known as “CH”) brings a rare depth of strategic and operational acumen to Mount Judi Ventures. As a Chartered Accountant who has navigated the boardrooms of multinational giants and the fast-paced corridors of Indian healthcare, CH provides our portfolio companies with the guidance needed to scale sustainably and execute complex financial exits.",
+      },
+      {
+        heading: "A Career of Landmark Achievements",
+        body: "CH’s career is defined by his ability to steer organizations through periods of significant transformation. His most notable achievement came during his tenure as Executive Director and CFO of KIMS Healthcare. In 2017, he orchestrated the largest private equity deal in India’s healthcare history—a $200 million investment from True North. This transaction not only substantially deleveraged the company’s balance sheet but also provided highly profitable exits for marquee investors Ascent Capital and Orbimed.",
+      },
+      {
+        heading: "Global Perspective, Local Insight",
+        body: "Prior to his success in healthcare, CH honed his expertise on the global stage in the energy and petrochemical sectors. His long-term associations as CFO of Saudi Petrochemicals Company (SADAF)—a joint venture between SABIC and Shell USA—and as General Manager and CFO of Tasnee Petrochemicals (the largest private sector petrochemical manufacturer in Saudi Arabia) have given him an unparalleled understanding of large-scale industrial operations and international capital structures.",
+      },
+      {
+        heading: "Governance & Advisory",
+        body: "Currently, CH serves as a financial advisor to several High-Net-Worth Individuals (HNIs) and corporations, while holding board positions as both an investor and independent director. His commitment to public service is evident through his role as a member of the Expert Committee on Public-Private Partnership for the Kerala Government’s Ministry of Local Administration and his previous tenure as a Senate Member of CUSAT.",
+      },
+      {
+        heading: "Beyond the Balance Sheet",
+        body: "A firm believer in the power of knowledge, CH is a founder trustee and currently the Chairman of Social Advancement Foundation of India (SAFI), a non-profit charitable trust, established in September 2001. SAFI operates a set of institutions focused on research and advanced study in Kozhikode. He has served as visiting faculty at Rajagiri Business School, Kochi, and regularly publishes articles on finance and management in leading publications. Away from the numbers, he is a passionate advocate for sustainable agriculture, managing a multi-crop, integrated farm—a testament to his belief in long-term value creation and self-sufficiency.",
+      },
+    ],
+    focus: ["Healthcare Finance", "Private Equity & Exits", "Industrial Capital", "Board Governance"],
+    timeline: [
+      { company: "Saudi Petrochemicals Company (SADAF)", role: "Chief Financial Officer", years: "Prior" },
+      { company: "Tasnee Petrochemicals", role: "General Manager & CFO", years: "Prior" },
+      {
+        company: "KIMS Healthcare",
+        role: "Executive Director & CFO",
         years: "Long-tenured",
       },
       { company: "4baseCare Genomics", role: "Board Member", years: "Present" },
       { company: "Mount Judi Ventures", role: "General Partner", years: "2017 – Present" },
     ],
     notable: [
-      "USD 200M True North raise for KIMS Healthcare",
-      "45+ years in finance",
-      "Chartered Accountant",
+      "$200M True North PE deal at KIMS Healthcare (2017)",
+      "Former CFO at SADAF (SABIC–Shell JV) & Tasnee Petrochemicals",
+      "Chairman, Social Advancement Foundation of India (SAFI)",
+      "Chartered Accountant with 45+ years of leadership",
     ],
   },
   {
@@ -486,26 +513,55 @@ export const generalPartners: GeneralPartner[] = [
     photo: musthafaPhoto,
     linkedin: "https://www.linkedin.com/in/musthafa-p-7052082",
     based: "Bengaluru, India",
-    summary: "Co-founder and CEO of iD Fresh Food, India's most trusted fresh food brand.",
+    summary:
+      "From an engineer to building India's most trusted fresh food brand from scratch — with a no-preservatives promise he has defended publicly for two decades.",
     intro:
-      "From an engineer at IBM to building India's most trusted fresh food brand from scratch, with a no-preservatives promise he has defended publicly for two decades.",
+      "From an engineer to building India's most trusted fresh food brand from scratch — with a no-preservatives promise he has defended publicly for two decades.",
     bio: [
-      "P.C. Musthafa co-founded iD Fresh Food in 2005 in Bengaluru with his cousins, turning a small idli and dosa batter business into one of India's largest fresh, preservative-free food companies.",
-      "The business was built on a single uncompromising promise of zero preservatives, a claim he has publicly stress-tested through independent testing and widely covered campaigns.",
-      "Under his leadership as CEO, iD Fresh Food expanded from batter into parottas, chutneys and other ready-to-cook categories, growing distribution across India and into international markets including the UAE and the United States.",
-      "A frequent speaker on entrepreneurship, food safety and consumer trust, Musthafa brings a hands-on operator's lens to Mount Judi's consumer investments as a General Partner.",
+      "P C Musthafa’s (PC) journey is the ultimate masterclass in resilience. Hailing from the highlands of Wayanad, he began life assisting his father in daily wage labor and dropping out of school—a far cry from the boardrooms of today. But fueled by an unyielding belief that \"nothing is bigger than the power of determination,\" he rose to become the Founder and CEO of iD Fresh Food, a $500+ million brand that has revolutionized India’s fresh food market and earned him a coveted cover story on Forbes India. For our portfolio founders, PC is more than a financier; he is a living blueprint of how grit, when paired with strategy, can turn the impossible into inevitable success.",
+      "With over 30 years of experience spanning IT, Banking, and FMCG, Musthafa brings a multi-dimensional lens to business building. Under his stewardship, iD Fresh Food has grown into a powerhouse with a dominant footprint across South and East India, as well as the UAE. He transformed a humble kitchen startup into a beloved, trust-driven mass-market brand, proving that quality and consistency can triumph in the most competitive sectors.",
+      "PC’s financial acumen is as sharp as his operational instincts. He successfully raised $125+ million across funding rounds from India’s most marquee investors—Sequoia Capital, Helion Ventures, PremjiInvest and Apax Partners. Crucially, he executed these raises on highly equitable terms, demonstrating his exceptional negotiation skills and his deep-seated commitment to fostering fair, long-term partnerships between founders and investors.",
+      "His intellectual rigor is underscored by a Computer Science Engineering degree from NIT and an MBA from the prestigious IIM-Bangalore. This rare combination of technical grounding and world-class management thinking allows him to dissect complex business models with surgical precision.",
+      "His contributions to Indian entrepreneurship have been recognized with prestigious accolades, including the JCI National Award, the Vocational Excellence Award, and the Entrepreneur India Award.",
+      "Musthafa’s personal story—from school dropout to industry titan—makes him an exceptional mentor. He has an innate ability to connect with early-stage founders, instilling in them the courage to persevere through the \"valley of death\" and the wisdom to scale with discipline. He is not just an investor in businesses; he is an investor in the human spirit.",
     ],
-    focus: ["Consumer Brands", "Food & FMCG", "Supply Chain", "Brand Trust"],
+    bioSections: [
+      {
+        heading: "The Determined Visionary: Building Unshakeable Brands from the Ground Up",
+        body: "P C Musthafa’s (PC) journey is the ultimate masterclass in resilience. Hailing from the highlands of Wayanad, he began life assisting his father in daily wage labor and dropping out of school—a far cry from the boardrooms of today. But fueled by an unyielding belief that \"nothing is bigger than the power of determination,\" he rose to become the Founder and CEO of iD Fresh Food, a $500+ million brand that has revolutionized India’s fresh food market and earned him a coveted cover story on Forbes India.\n\nFor our portfolio founders, PC is more than a financier; he is a living blueprint of how grit, when paired with strategy, can turn the impossible into inevitable success.",
+      },
+      {
+        heading: "A Disruptor in the Consumer Landscape",
+        body: "With over 30 years of experience spanning IT, Banking, and FMCG, Musthafa brings a multi-dimensional lens to business building. Under his stewardship, iD Fresh Food has grown into a powerhouse with a dominant footprint across South and East India, as well as the UAE. He transformed a humble kitchen startup into a beloved, trust-driven mass-market brand, proving that quality and consistency can triumph in the most competitive sectors.",
+      },
+      {
+        heading: "Raising Capital with Integrity",
+        body: "PC’s financial acumen is as sharp as his operational instincts. He successfully raised $125+ million across funding rounds from India’s most marquee investors—Sequoia Capital, Helion Ventures, PremjiInvest and Apax Partners. Crucially, he executed these raises on highly equitable terms, demonstrating his exceptional negotiation skills and his deep-seated commitment to fostering fair, long-term partnerships between founders and investors.",
+      },
+      {
+        heading: "A Foundation of Excellence",
+        body: "His intellectual rigor is underscored by a Computer Science Engineering degree from NIT and an MBA from the prestigious IIM-Bangalore. This rare combination of technical grounding and world-class management thinking allows him to dissect complex business models with surgical precision.",
+      },
+      {
+        heading: "Awards & Recognition",
+        body: "His contributions to Indian entrepreneurship have been recognized with prestigious accolades, including the JCI National Award, the Vocational Excellence Award, and the Entrepreneur India Award.",
+      },
+      {
+        heading: "Beyond the Boardroom",
+        body: "Musthafa’s personal story—from school dropout to industry titan—makes him an exceptional mentor. He has an innate ability to connect with early-stage founders, instilling in them the courage to persevere through the \"valley of death\" and the wisdom to scale with discipline. He is not just an investor in businesses; he is an investor in the human spirit.",
+      },
+    ],
+    focus: ["Consumer Brands", "Food & FMCG", "Brand Trust", "Equitable Fundraising"],
     timeline: [
-      { company: "IBM", role: "Software Engineer", years: "Pre-2005" },
-      { company: "iD Fresh Food", role: "Co-founder", years: "2005" },
-      { company: "iD Fresh Food", role: "Chief Executive Officer", years: "Present" },
+      { company: "IT & Banking", role: "Engineering & Technology", years: "Early career" },
+      { company: "iD Fresh Food", role: "Founder & CEO", years: "2005 – Present" },
       { company: "Mount Judi Ventures", role: "General Partner", years: "Present" },
     ],
     notable: [
-      "Built India's largest fresh batter brand",
-      "Preservative-free category pioneer",
-      "Operations across India, UAE and the US",
+      "Built $500M+ fresh food brand iD Fresh Food",
+      "Raised $125M+ from Sequoia, Helion, PremjiInvest & Apax",
+      "NIT & IIM Bangalore alumnus; Forbes India cover story",
+      "JCI National, Vocational Excellence & Entrepreneur India Awards",
     ],
   },
   {
@@ -516,25 +572,56 @@ export const generalPartners: GeneralPartner[] = [
     linkedin: "https://www.linkedin.com/in/tiny-philip-0164422/",
     based: "Kochi, India",
     summary:
-      "Founder and CEO of Results Consulting Group; 27+ years advising SME and family businesses.",
+      "An accomplished veteran business consultant who has spent three decades helping family businesses across India and the Gulf become debt-free, disciplined and investable.",
     intro:
-      "A veteran business consultant who has spent three decades helping family businesses across India and the Gulf become debt-free, disciplined and investable.",
+      "An accomplished veteran business consultant who has spent three decades helping family businesses across India and the Gulf become debt-free, disciplined and investable.",
     bio: [
-      "Tiny Philip is the Founder and CEO of Results Consulting Group, a business advisory firm he has run for more than 27 years, working long-term with SME and family businesses across India and the GCC.",
-      "His practice focuses on capital restructuring, debt reduction and profitability, helping owner-run businesses move from opportunistic growth to durable governance and cash discipline.",
-      "He is a Director at Secura Investments, positioned as Kerala's first ethical real estate focused investment platform, and a published columnist writing on growth traps, feasibility and market diversification.",
-      "At Mount Judi Ventures he serves as a General Partner, bringing SME turnaround experience and family-business governance judgement to the firm's portfolio. He holds a B.Tech in Electronics & Communications from the University of Kerala.",
+      "In a venture landscape often seduced by breakneck speed and unchecked scaling, Tiny Philip stands apart as the voice of prudent, durable success. Known widely as \"The Contrarian Consultant,\" he brings over 30 years of cross-border experience scaling sustainable business models across India, the GCC, and the USA. For Mount Judi Ventures founders, Tiny is the strategic anchor—ensuring ambition is always grounded in governance, cash discipline, and long-term viability.",
+      "As Founder and CEO of Results Consulting Group (India) and Managing Partner of Results Consulting Group LLC (USA), Tiny has spent nearly three decades working with SMEs, healthcare institutions, and family-owned enterprises across 50+ industries. His practice transitions owner-run businesses from opportunistic growth to robust, institutional governance. His hands-on expertise in capital restructuring, debt reduction, and profitability enhancement has delivered measurable results for industry leaders including Malabar Gold & Diamonds, Caritas Hospital, and IQRAA Hospital—guiding them toward high ROCE, debt-free structures, and sustainable market leadership.",
+      "At Mount Judi Ventures, Tiny serves as a General Partner, bringing his SME turnaround experience and family-business governance judgment to the firm's portfolio. He champions ethical venture capital and equitable investments—ensuring founders receive capital alongside the strategic insulation needed to navigate complexity. Tiny holds a board position at Lo! Foods and serves as a Director at Secura Investments, Kerala's first ethical real estate-focused investment platform.",
+      "Tiny is a long-standing columnist for Kerala's premier business magazine, Dhanam, with over 200 published articles dissecting growth traps and market diversification. He is author of the acclaimed book, The Contrarian Approach to Business: The Low-Risk Approach to Success—a definitive guide for entrepreneurs seeking stability in volatile markets.",
+      "He holds a B.Tech in Electronics & Communication Engineering from TKM College of Engineering (University of Kerala) and a PGDM from IIM Lucknow.",
+      "For our portfolio founders, Tiny is a guardian of fiscal sanity. In a world of high-burn narratives, he teaches the art of building unshakeable businesses that thrive without excessive leverage. His \"contrarian\" perspective ensures Mount Judi Ventures invests in resilience just as much as it invests in revenue.",
     ],
-    focus: ["SME Advisory", "Capital Restructuring", "Family Business Governance", "Strategy"],
+    bioSections: [
+      {
+        heading: "The Contrarian Consultant: Architect of Sustainable, Low-Risk Growth",
+        body: "In a venture landscape often seduced by breakneck speed and unchecked scaling, Tiny Philip stands apart as the voice of prudent, durable success. Known widely as \"The Contrarian Consultant,\" he brings over 30 years of cross-border experience scaling sustainable business models across India, the GCC, and the USA. For Mount Judi Ventures founders, Tiny is the strategic anchor—ensuring ambition is always grounded in governance, cash discipline, and long-term viability.",
+      },
+      {
+        heading: "The Advisory Legacy",
+        body: "As Founder and CEO of Results Consulting Group (India) and Managing Partner of Results Consulting Group LLC (USA), Tiny has spent nearly three decades working with SMEs, healthcare institutions, and family-owned enterprises across 50+ industries. His practice transitions owner-run businesses from opportunistic growth to robust, institutional governance. His hands-on expertise in capital restructuring, debt reduction, and profitability enhancement has delivered measurable results for industry leaders including Malabar Gold & Diamonds, Caritas Hospital, and IQRAA Hospital—guiding them toward high ROCE, debt-free structures, and sustainable market leadership.",
+      },
+      {
+        heading: "Venture Capital & Governance",
+        body: "At Mount Judi Ventures, Tiny serves as a General Partner, bringing his SME turnaround experience and family-business governance judgment to the firm's portfolio. He champions ethical venture capital and equitable investments—ensuring founders receive capital alongside the strategic insulation needed to navigate complexity. Tiny holds a board position at Lo! Foods and serves as a Director at Secura Investments, Kerala's first ethical real estate-focused investment platform.",
+      },
+      {
+        heading: "The Thought Leader",
+        body: "Tiny is a long-standing columnist for Kerala's premier business magazine, Dhanam, with over 200 published articles dissecting growth traps and market diversification. He is author of the acclaimed book, The Contrarian Approach to Business: The Low-Risk Approach to Success—a definitive guide for entrepreneurs seeking stability in volatile markets.",
+      },
+      {
+        heading: "Foundation of Excellence",
+        body: "He holds a B.Tech in Electronics & Communication Engineering from TKM College of Engineering (University of Kerala) and a PGDM from IIM Lucknow.",
+      },
+      {
+        heading: "The Mount Judi Ventures Edge",
+        body: "For our portfolio founders, Tiny is a guardian of fiscal sanity. In a world of high-burn narratives, he teaches the art of building unshakeable businesses that thrive without excessive leverage. His \"contrarian\" perspective ensures Mount Judi Ventures invests in resilience just as much as it invests in revenue.",
+      },
+    ],
+    focus: ["Capital Restructuring", "Family Business Governance", "Turnaround Strategy", "Low-Risk Growth"],
     timeline: [
-      { company: "Results Consulting Group", role: "Founder & CEO", years: "1994 – Present" },
+      { company: "Results Consulting Group (India)", role: "Founder & CEO", years: "1994 – Present" },
+      { company: "Results Consulting Group LLC (USA)", role: "Managing Partner", years: "Present" },
       { company: "Secura Investments", role: "Director", years: "Present" },
+      { company: "Lo! Foods", role: "Board Member", years: "Present" },
       { company: "Mount Judi Ventures", role: "General Partner", years: "Present" },
     ],
     notable: [
-      "27+ years of SME advisory",
-      "Debt reduction and turnaround specialist",
-      "Business columnist",
+      "30+ years across India, GCC & USA (50+ industries)",
+      "Author, The Contrarian Approach to Business",
+      "200+ Dhanam columns & IIM Lucknow alumnus",
+      "Board Member, Lo! Foods & Director, Secura Investments",
     ],
   },
   {
@@ -545,30 +632,59 @@ export const generalPartners: GeneralPartner[] = [
     linkedin: "https://www.linkedin.com/in/namasivayam-vedamoorthy-748835184",
     based: "Bengaluru, India",
     summary:
-      "Retired Deloitte India partner with 40+ years in infrastructure and public-sector consulting.",
+      "A former Deloitte and PwC partner, translating decades of policy, infrastructure, and institutional expertise into a strategic advantage for startup ventures.",
     intro:
-      "A former Deloitte and PwC partner who has led large infrastructure, energy and public-sector programmes across three continents.",
+      "A former Deloitte and PwC partner, translating decades of policy, infrastructure, and institutional expertise into a strategic advantage for startup ventures.",
     bio: [
-      "Vedamoorthy Namasivayam has over 40 years of experience leading large, complex, multi-year programmes across energy, infrastructure, social and government sectors in India, China, Saudi Arabia, Ghana, Nigeria and South Asia.",
-      "He spent close to a decade as a Partner at Deloitte India, leading the Public Sector practice within Consulting and serving as the firm's Energy & Resources industry leader, following earlier years at PwC.",
-      "He holds a Master's in Industrial Management from IIT Madras and a Master's in Social Science, and is a Trustee of the M.S. Swaminathan Research Foundation.",
-      "He is a General Partner at Mount Judi Ventures, a Director at SP Robotic Works and a Member of the Kerala State Planning Board.",
+      "With over 40 years of experience steering large, complex, multi-year programmes across energy, infrastructure, social, and government sectors, Vedamoorthy Namasivayam—known to all as Namas—brings an unparalleled understanding of the intersection between public policy, institutional capacity, and large-scale execution. Having operated across India, China, Saudi Arabia, Ghana, Nigeria, and South Asia, he is the connective tissue between governance frameworks and on-ground impact.",
+      "Namas spent close to a decade as a Partner at Deloitte India, where he led the firm's Public Sector practice and served as the Energy & Resources industry leader. Prior to that, he spent 14 years as a Partner at PwC, building and expanding the India Public Sector consulting practice from the ground up. Across both global firms, his expertise in change management and large-scale public sector reforms has transformed the operational fabric of numerous state and central government institutions.",
+      "Namas served as a distinguished member of the Kerala State Planning Board for a full five-year term (May 2021 – May 2026), advising on the state's most pressing developmental challenges and bridging the gap between economic policy and grassroots implementation.",
+      "Namas holds a Master's in Industrial Management from IIT Madras and a Master's in Social Science. He serves as a Trustee of the Foundation for Agrarian Studies and was earlier a Trustee at the MS Swaminathan Research Foundation, reflecting his commitment to evidence-based policy and multidisciplinary research.",
+      "At Mount Judi Ventures, Namas serves as a General Partner, translating decades of policy, regulatory, and infrastructure experience into actionable intelligence for portfolio companies. In an era where businesses increasingly intersect with government frameworks—whether through public-private partnerships, infrastructure projects, or regulatory compliance—he offers an irreplaceable strategic advantage.",
+      "Namas is the quiet force multiplier every ambitious founder needs. His ability to anticipate policy shifts, regulatory bottlenecks, and execution pitfalls ensures that Mount Judi Ventures invests not just in great ideas, but in ventures built to thrive within the real-world systems that govern society.",
     ],
-    focus: ["Infrastructure", "Energy & Resources", "Government Advisory", "Social Impact"],
+    bioSections: [
+      {
+        heading: "The Policy & Infrastructure Architect: Navigating Complexity, Building Institutions",
+        body: "With over 40 years of experience steering large, complex, multi-year programmes across energy, infrastructure, social, and government sectors, Vedamoorthy Namasivayam—known to all as Namas—brings an unparalleled understanding of the intersection between public policy, institutional capacity, and large-scale execution. Having operated across India, China, Saudi Arabia, Ghana, Nigeria, and South Asia, he is the connective tissue between governance frameworks and on-ground impact.",
+      },
+      {
+        heading: "A Distinguished Consulting Career",
+        body: "Namas spent close to a decade as a Partner at Deloitte India, where he led the firm's Public Sector practice and served as the Energy & Resources industry leader. Prior to that, he spent 14 years as a Partner at PwC, building and expanding the India Public Sector consulting practice from the ground up. Across both global firms, his expertise in change management and large-scale public sector reforms has transformed the operational fabric of numerous state and central government institutions.",
+      },
+      {
+        heading: "Governance at the Highest Level",
+        body: "Namas served as a distinguished member of the Kerala State Planning Board for a full five-year term (May 2021 – May 2026), advising on the state's most pressing developmental challenges and bridging the gap between economic policy and grassroots implementation.",
+      },
+      {
+        heading: "Academic & Research Foundation",
+        body: "Namas holds a Master's in Industrial Management from IIT Madras and a Master's in Social Science. He serves as a Trustee of the Foundation for Agrarian Studies and was earlier a Trustee at the MS Swaminathan Research Foundation, reflecting his commitment to evidence-based policy and multidisciplinary research.",
+      },
+      {
+        heading: "The Mount Judi Ventures Edge",
+        body: "At Mount Judi Ventures, Namas serves as a General Partner, translating decades of policy, regulatory, and infrastructure experience into actionable intelligence for portfolio companies. In an era where businesses increasingly intersect with government frameworks—whether through public-private partnerships, infrastructure projects, or regulatory compliance—he offers an irreplaceable strategic advantage.",
+      },
+      {
+        heading: "Beyond the Boardroom",
+        body: "Namas is the quiet force multiplier every ambitious founder needs. His ability to anticipate policy shifts, regulatory bottlenecks, and execution pitfalls ensures that Mount Judi Ventures invests not just in great ideas, but in ventures built to thrive within the real-world systems that govern society.",
+      },
+    ],
+    focus: ["Public Policy", "Infrastructure", "Energy & Resources", "Government Advisory"],
     timeline: [
-      { company: "PwC", role: "Consulting Leadership", years: "Early career" },
+      { company: "PwC", role: "Partner – India Public Sector Consulting", years: "14 years" },
       {
         company: "Deloitte India",
         role: "Partner – Public Sector & Energy Lead",
         years: "~10 years",
       },
-      { company: "Kerala State Planning Board", role: "Member", years: "2021 – Present" },
+      { company: "Kerala State Planning Board", role: "Member", years: "May 2021 – May 2026" },
       { company: "SP Robotic Works", role: "Director", years: "2021 – Present" },
       { company: "Mount Judi Ventures", role: "General Partner", years: "Present" },
     ],
     notable: [
-      "40+ years across three continents",
-      "Trustee, M.S. Swaminathan Research Foundation",
+      "40+ years across India, Middle East, Africa & South Asia",
+      "Trustee, Foundation for Agrarian Studies",
+      "Earlier Trustee, MS Swaminathan Research Foundation",
       "IIT Madras alumnus",
     ],
   },
@@ -579,27 +695,57 @@ export const generalPartners: GeneralPartner[] = [
     photo: kaziPhoto,
     linkedin: "https://www.linkedin.com/in/kaziz",
     based: "Bengaluru, India",
-    summary: "CFA charterholder with 24+ years in private equity and investment banking.",
+    summary:
+      "A career private equity and investment banking professional who has successfully deployed over USD 200 million across venture and growth deals.",
     intro:
-      "A career private equity and investment banking professional who has deployed over USD 200 million across venture and growth deals.",
+      "A career private equity and investment banking professional who has successfully deployed over USD 200 million across venture and growth deals.",
     bio: [
-      "Kazi Arif Zaman has more than 24 years of experience across private equity and investment banking, including 11+ years in private equity during which he deployed and managed over USD 200 million in VC and PE transactions.",
-      "He has served on the boards of portfolio companies across renewable energy, wireless broadband, beauty services and HR and labour compliance, working closely with founders on governance and scale-up decisions.",
-      "His career includes roles as Managing Director at Everstone Capital, Associate Director at ICICI Venture and a position at ANZ Investment Bank. He is a CFA charterholder and a Founder-Director of the CFA India Society, with degrees from IIM Ahmedabad and IIT Kharagpur.",
-      "At Mount Judi Ventures he advises on deal structuring and sits on the Investment Committee. He is also a Board Observer at Protein Chef.",
+      "With nearly 30 years of experience spanning private equity, venture capital, and investment banking, Kazi Arif Zaman brings comprehensive mastery of the entire deal lifecycle to Mount Judi Ventures. He has led PE investments aggregating over USD 200 million across sectors including business services, consumer services, renewable energy, telecoms, industrials, manufacturing, and retail. His ability to execute across diverse deal genres—buy-outs, cross-border carve-outs, roll-ups, minority later-stage growth capital, early-stage, and platform investments—gives Mount Judi Ventures an unparalleled strategic advantage.",
+      "Kazi is currently a Co-Founder at Translation Endeavors, a seed-stage deeptech investment programme catalysing the translation of scientific excellence from India's premier academic institutions into scalable ventures.",
+      "Kazi served as Managing Director, Private Equity at Everstone Capital for over nine years, driving mid-market investment strategy. Prior to that, he was an Associate Director at ICICI Venture (2005–2007), at the time India's largest domestic private equity fund manager by AUM. His earlier decade on the sell-side with ANZ Investment Bank / ANZ Grindlays Bank gave him deep expertise in deal execution and transaction structuring.",
+      "Kazi serves on the Investment Committee of Mount Judi Ventures and on the Board of Directors of Ascentios Advisors, which acts as Investment Manager to two Category II AIFs registered with SEBI.",
+      "Kazi holds a PGDM from IIM Ahmedabad (1996) and a B.Tech with Honours in Electrical Engineering from IIT Kharagpur (1994). He has been a CFA Charterholder since 2001 and served as a Founder Director of the CFA Society India (2005–06). He has also completed the NISM-Series-XIX-C certification for alternative asset managers under SEBI regulations.",
+      "At Mount Judi Ventures, Kazi brings the full weight of his institutional experience, deal-making versatility, and regulatory knowledge to the firm's portfolio. His ability to navigate the entire venture lifecycle—from seed-stage deeptech to later-stage growth—ensures that Mount Judi Ventures can support founders at every critical juncture. His extensive network and nuanced understanding of transaction structuring provide portfolio companies with a decisive edge in fundraising, M&A, and strategic exits. Kazi is the steady hand every ambitious founder seeks—a partner who has navigated every market cycle and understands that true value creation requires patience, discipline, and strategic foresight.",
     ],
-    focus: ["Deal Structuring", "Private Equity", "Board Governance", "Diligence"],
+    bioSections: [
+      {
+        heading: "The Capital Architect: Orchestrating Value Across the Investment Spectrum",
+        body: "With nearly 30 years of experience spanning private equity, venture capital, and investment banking, Kazi Arif Zaman brings comprehensive mastery of the entire deal lifecycle to Mount Judi Ventures. He has led PE investments aggregating over USD 200 million across sectors including business services, consumer services, renewable energy, telecoms, industrials, manufacturing, and retail. His ability to execute across diverse deal genres—buy-outs, cross-border carve-outs, roll-ups, minority later-stage growth capital, early-stage, and platform investments—gives Mount Judi Ventures an unparalleled strategic advantage.",
+      },
+      {
+        heading: "The DeepTech Catalyser",
+        body: "Kazi is currently a Co-Founder at Translation Endeavors, a seed-stage deeptech investment programme catalysing the translation of scientific excellence from India's premier academic institutions into scalable ventures.",
+      },
+      {
+        heading: "A Legacy of Institutional Excellence",
+        body: "Kazi served as Managing Director, Private Equity at Everstone Capital for over nine years, driving mid-market investment strategy. Prior to that, he was an Associate Director at ICICI Venture (2005–2007), at the time India's largest domestic private equity fund manager by AUM. His earlier decade on the sell-side with ANZ Investment Bank / ANZ Grindlays Bank gave him deep expertise in deal execution and transaction structuring.",
+      },
+      {
+        heading: "Governance & Fiduciary Stewardship",
+        body: "Kazi serves on the Investment Committee of Mount Judi Ventures and on the Board of Directors of Ascentios Advisors, which acts as Investment Manager to two Category II AIFs registered with SEBI.",
+      },
+      {
+        heading: "Foundation of Academic Rigour",
+        body: "Kazi holds a PGDM from IIM Ahmedabad (1996) and a B.Tech with Honours in Electrical Engineering from IIT Kharagpur (1994). He has been a CFA Charterholder since 2001 and served as a Founder Director of the CFA Society India (2005–06). He has also completed the NISM-Series-XIX-C certification for alternative asset managers under SEBI regulations.",
+      },
+      {
+        heading: "The Mount Judi Ventures Edge",
+        body: "At Mount Judi Ventures, Kazi brings the full weight of his institutional experience, deal-making versatility, and regulatory knowledge to the firm's portfolio. His ability to navigate the entire venture lifecycle—from seed-stage deeptech to later-stage growth—ensures that Mount Judi Ventures can support founders at every critical juncture. His extensive network and nuanced understanding of transaction structuring provide portfolio companies with a decisive edge in fundraising, M&A, and strategic exits. Kazi is the steady hand every ambitious founder seeks—a partner who has navigated every market cycle and understands that true value creation requires patience, discipline, and strategic foresight.",
+      },
+    ],
+    focus: ["Private Equity & VC", "DeepTech", "Transaction Structuring", "AIF Governance"],
     timeline: [
-      { company: "ANZ Investment Bank", role: "Investment Banking", years: "Early career" },
-      { company: "ICICI Venture", role: "Associate Director", years: "Prior" },
-      { company: "Everstone Capital", role: "Managing Director", years: "Prior" },
-      { company: "Mount Judi Ventures", role: "Deal Advisor & IC Member", years: "Present" },
+      { company: "ANZ Investment Bank / Grindlays", role: "Investment Banking", years: "10 years" },
+      { company: "ICICI Venture", role: "Associate Director", years: "2005 – 2007" },
+      { company: "Everstone Capital", role: "Managing Director, Private Equity", years: "9+ years" },
+      { company: "Translation Endeavors", role: "Co-Founder", years: "Present" },
+      { company: "Mount Judi Ventures", role: "General Partner & IC Member", years: "Present" },
     ],
     notable: [
-      "USD 200M+ deployed",
-      "CFA charterholder",
-      "Founder-Director, CFA India Society",
-      "Board Observer, Protein Chef",
+      "USD 200M+ PE investments led",
+      "IIM Ahmedabad (1996) & IIT Kharagpur (1994)",
+      "CFA Charterholder & Founder Director, CFA Society India",
+      "Director, Ascentios Advisors & NISM-Series-XIX-C certified",
     ],
   },
   {

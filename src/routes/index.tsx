@@ -97,7 +97,7 @@ function Index() {
       {/* 2. PORTFOLIO CORRIDOR: 5 BACKGROUND MOVING LOOPS (GREYSCALE) + FLOATING METRICS OVERLAY */}
       <section
         id="home-stats"
-        className="relative overflow-hidden bg-[var(--paper)] py-14 sm:py-20 select-none border-b border-black/10"
+        className="scroll-mt-24 relative overflow-hidden bg-[var(--paper)] py-14 sm:py-20 select-none border-b border-black/10"
       >
         {/* Section Header matching reference layout */}
         <div className="container-tight mb-8 sm:mb-12">

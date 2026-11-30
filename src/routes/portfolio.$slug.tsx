@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { companies } from "@/lib/portfolio-data";
+import { companies, getCompanyExtraTags } from "@/lib/portfolio-data";
 import { getMilestoneDate } from "@/lib/utils";
 import mdWatermark from "@/assets/md-watermark.png";
 import {
@@ -60,6 +60,7 @@ export const Route = createFileRoute("/portfolio/$slug")({
 
 function CompanyPage() {
   const { company: c } = Route.useLoaderData();
+  const extraTags = getCompanyExtraTags(c);
 
   // Per-category color mapping (Consumer / Consumer Enablers / Disruptive Tech)
   const thesisColor =
@@ -137,6 +138,14 @@ function CompanyPage() {
                 <span className="inline-flex items-center px-3 py-1 rounded-full bg-neutral-100 text-neutral-800 border border-neutral-200/90 font-mono text-[11px] uppercase tracking-wider font-bold">
                   {c.sector}
                 </span>
+                {extraTags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="inline-flex items-center px-3 py-1 rounded-full bg-neutral-100 text-neutral-800 border border-neutral-200/90 font-mono text-[11px] uppercase tracking-wider font-bold"
+                  >
+                    {tag}
+                  </span>
+                ))}
                 {c.vintage && (
                   <span className="inline-flex items-center px-3 py-1 rounded-full bg-neutral-50 text-neutral-600 border border-neutral-200/70 font-mono text-[11px] uppercase tracking-wider font-bold">
                     VINTAGE {c.vintage}
@@ -286,11 +295,17 @@ function CompanyPage() {
 
         {/* Minimalist Sub-Bar Metadata Strip */}
         <div className="w-full border-t border-neutral-200/80 bg-neutral-50/70 text-neutral-900 px-6 sm:px-10 py-3.5 flex flex-wrap items-center justify-between gap-4 font-mono text-xs uppercase tracking-wider font-bold">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="w-2 h-2 rounded-full" style={{ backgroundColor: thesisColor.dot }} />
             <span className="text-neutral-950">{c.thesis}</span>
             <span className="text-neutral-400">·</span>
             <span className="text-neutral-700">{c.sector}</span>
+            {extraTags.map((tag) => (
+              <span key={tag} className="inline-flex items-center gap-2">
+                <span className="text-neutral-400">·</span>
+                <span className="text-neutral-700">{tag}</span>
+              </span>
+            ))}
           </div>
           <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-[11px] text-neutral-600">
             <span>Stage: <span className="text-neutral-900">{c.stages.join(" → ")}</span></span>
