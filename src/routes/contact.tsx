@@ -130,15 +130,7 @@ function Contact() {
             </div>
 
             {/* Response Guarantee Badge */}
-            <div className="rounded-2xl bg-neutral-100/70 border border-black/10 p-5 font-mono text-xs space-y-2">
-              <div className="flex items-center gap-2 font-bold text-neutral-900 uppercase tracking-wider text-[11px]">
-                <span className="h-2 w-2 rounded-full bg-[#036089]" />
-                Zero Analyst Gatekeeping
-              </div>
-              <p className="text-[11px] font-sans text-neutral-600 leading-relaxed">
-                All submissions reach our Investment Committee partners directly. Target response within 7 business days.
-              </p>
-            </div>
+
           </div>
 
           {/* Right Column: Clean Simple Contact Form */}
