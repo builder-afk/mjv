@@ -27,7 +27,7 @@ export function CompanyOverlay({
   const meta = [
     { label: "THESIS", value: company.thesis },
     { label: "SECTOR", value: company.sector },
-    { label: "STAGE", value: company.stages.join(" → ") },
+    { label: "STAGE", value: company.stage },
     { label: "VINTAGE", value: company.vintage || `FY${String(company.year).slice(-2)}` },
     { label: "STATUS", value: company.status },
     {
@@ -141,15 +141,15 @@ export function CompanyOverlay({
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--gold)]" />
               <span>{company.thesis}</span>
               <span>·</span>
-              <span>{company.stages.join(" → ")}</span>
+              <span>{company.stage}</span>
             </div>
 
             <h2 className="mt-3 font-display text-4xl sm:text-6xl font-bold tracking-tight text-balance">
               {company.name}
             </h2>
 
-            <p className="mt-4 font-serif italic text-xl sm:text-2xl text-[var(--ink-muted)] leading-relaxed">
-              &ldquo;{company.tagline}&rdquo;
+            <p className="mt-4 font-sans font-normal text-xl sm:text-2xl text-[var(--ink-muted)] leading-relaxed">
+              &ldquo;{company.oneLiner || company.tagline}&rdquo;
             </p>
 
             {company.description && (

@@ -2,6 +2,7 @@ import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { ArrowRight, ArrowUpRight, ChevronDown, X } from "lucide-react";
 import mountFooterWatermark from "@/assets/mount-footer-watermark.png";
+import mountJudiNavLogo from "@/assets/Mountjudilogo-nav.png";
 import faviconIcon from "@/assets/favicon.png";
 
 const nav = [
@@ -184,7 +185,7 @@ export function SiteHeader() {
         className={`sticky top-0 z-50 bg-white/95 backdrop-blur-md transition-transform duration-300 ease-in-out border-b border-neutral-200/80 ${scrolled ? "shadow-sm" : ""
           } ${isVisible ? "translate-y-0" : "-translate-y-full"}`}
       >
-        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-4 h-16 sm:h-[68px]">
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-4 h-16 sm:h-[76px]">
           {/* Left: Brand logo */}
           <Link
             to="/"
@@ -192,9 +193,9 @@ export function SiteHeader() {
             onClick={handleNavClick}
           >
             <img
-              src="/Mountjudilogo.png"
+              src={mountJudiNavLogo}
               alt="Mount Judi Ventures"
-              className="h-8 sm:h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+              className="h-14 sm:h-[68px] w-auto object-contain mix-blend-multiply transition-transform duration-200 group-hover:scale-[1.02]"
             />
           </Link>
 
@@ -289,9 +290,9 @@ export function SiteHeader() {
             <div className="space-y-5">
               <div className="flex items-center justify-between pb-4 border-b border-neutral-100">
                 <img
-                  src="/Mountjudilogo.png"
+                  src={mountJudiNavLogo}
                   alt="Mount Judi Ventures"
-                  className="h-8 w-auto object-contain"
+                  className="h-12 w-auto object-contain mix-blend-multiply"
                 />
                 <button
                   type="button"

@@ -157,39 +157,14 @@ function CompanyPage() {
                 </span>
               </div>
 
-              {/* Stage Progression Pipeline */}
-              {c.stages && c.stages.length > 0 && (
-                <div className="flex flex-wrap items-center gap-1.5 mb-5">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-400 font-bold mr-1">
-                    Stages:
-                  </span>
-                  {c.stages.map((s, i) => {
-                    const isLatest = i === c.stages.length - 1;
-                    return (
-                      <span key={i} className="inline-flex items-center gap-1">
-                        {i > 0 && <span className="text-neutral-300 font-mono text-[10px]">→</span>}
-                        <span
-                          className={`px-2.5 py-0.5 rounded-full font-mono text-[10px] uppercase tracking-wider font-bold ${isLatest
-                            ? "bg-neutral-950 text-white shadow-2xs"
-                            : "bg-neutral-100 text-neutral-600 border border-neutral-200/70"
-                            }`}
-                        >
-                          {s}
-                        </span>
-                      </span>
-                    );
-                  })}
-                </div>
-              )}
-
               {/* Large Display Title */}
               <h1 className="font-display font-black text-4xl sm:text-6xl md:text-7xl lg:text-[76px] tracking-tight leading-[0.92] text-neutral-950">
                 {c.name}
               </h1>
 
               {/* Editorial Tagline */}
-              <p className="mt-5 font-serif italic text-xl sm:text-2xl md:text-[26px] text-neutral-700 max-w-3xl leading-snug border-l-2 border-[#036089]/60 pl-4 py-0.5">
-                &ldquo;{c.tagline}&rdquo;
+              <p className="mt-5 font-sans font-normal text-xl sm:text-2xl md:text-[26px] text-neutral-700 max-w-3xl leading-snug border-l-2 border-[#036089]/60 pl-4 py-0.5">
+                &ldquo;{c.oneLiner || c.tagline}&rdquo;
               </p>
 
               {/* Quick Web & Social Links */}
@@ -308,7 +283,7 @@ function CompanyPage() {
             ))}
           </div>
           <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-[11px] text-neutral-600">
-            <span>Stage: <span className="text-neutral-900">{c.stages.join(" → ")}</span></span>
+            <span>Stage: <span className="text-neutral-900">{c.stage}</span></span>
             <span className="text-neutral-300">·</span>
             {c.vintage && (
               <>
@@ -392,30 +367,6 @@ function CompanyPage() {
                     {c.stage}
                   </div>
                 </div>
-
-                {/* Stage Progression Tile */}
-                {c.stages && c.stages.length > 1 && (
-                  <div className="p-3.5 rounded-xl bg-neutral-50/90 border border-neutral-200/60 col-span-2">
-                    <div className="text-[10px] uppercase tracking-widest text-neutral-500 font-bold mb-2">
-                      Stage Progression
-                    </div>
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {c.stages.map((s, i) => (
-                        <span key={i} className="inline-flex items-center gap-1">
-                          {i > 0 && <span className="text-neutral-400 text-[10px]">→</span>}
-                          <span
-                            className={`px-2 py-0.5 rounded-full text-[10px] uppercase tracking-wider font-bold ${i === c.stages.length - 1
-                              ? "bg-neutral-950 text-white"
-                              : "bg-neutral-200/80 text-neutral-700"
-                              }`}
-                          >
-                            {s}
-                          </span>
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
 
                 <div className="p-3.5 rounded-xl bg-neutral-50/90 border border-neutral-200/60">
                   <div className="text-[10px] uppercase tracking-widest text-neutral-500 font-bold">
@@ -611,9 +562,7 @@ function CompanyPage() {
                       <Sparkles className="w-3 h-3" />
                       <span>Why We Invested</span>
                     </span>
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-400 font-bold">
-                      MJV Partner Memorandum
-                    </span>
+
                   </div>
 
                   <h3 className="font-display font-bold text-xl sm:text-2xl text-neutral-950 mb-4 tracking-tight">

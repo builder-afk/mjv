@@ -64,7 +64,7 @@ import basecareImg from "@/assets/portfolio/4basecare.webp";
 import convegeniusImg from "@/assets/convo.webp";
 import loFoodsImg from "@/assets/portfolio/protein.webp";
 import freshtohomeImg from "@/assets/portfolio/freshtohome.jpg";
-import innaccelImg from "@/assets/portfolio/innaccel.jpg";
+import innaccelImg from "@/assets/portfolio/innacel.png";
 import hexalogImg from "@/assets/hexalogsh.webp";
 import boinggImg from "@/assets/portfolio/boingg.jpg";
 import thimblerrImg from "@/assets/portfolio/thimblerr.jpg";
@@ -254,7 +254,7 @@ export const companies: Company[] = [
     tagline: "Precision oncology, accessible to every patient.",
     oneLiner: "Precision oncology platform innovating South-Asian population specific gene panels",
     description:
-      "4baseCare is a precision oncology company that has innovated a South-Asian panel for genetic tests, with genomic testing solutions tailored to South Asian populations. It combines next-generation sequencing with clinical interpretation to help oncologists match patients to targeted therapies based on individual genetic profiles. Its diagnostic panels and reporting tools are used by hospitals, cancer centres, and treating physicians across India and international markets. By building genomic reference data specific to the region, the company addresses a gap left by Western-centric datasets, operating at the intersection of diagnostics, genomics, and personalised cancer care.",
+      "They harness genomic diversity & AI to personalize cancer care for every patient, everywhere. A Global Nexus for Precision Oncology uniting multi-country labs, deep genomic data, and cutting-edge technology to improve treatment outcomes for cancer patients, everywhere. Advancing the future of cancer care with AI-driven genomic solutions, they convert tumour biology and big data into precise, personalised, actionable insights that help clinicians personalise therapy with confidence. Future of oncology is data & evidence backed decisions for targeted therapy treatment; First Asian firm selected for accelerator program by Illumina.",
     founders: "Hitesh Goswami · Kshitij Rishi",
     founderLinkedins: {
       "Hitesh Goswami": "https://www.linkedin.com/in/hitesh-goswami-b8b0528/",
@@ -555,7 +555,7 @@ export const companies: Company[] = [
     vintage: "FY23",
     status: "Active",
     tagline: "Functional food delivering measurable metabolic health outcomes.",
-    oneLiner: "ProteinChef brand focused on high protein, keto and diabetic friendly foods for Indian consumers",
+    oneLiner: "Brand focused on high protein, keto and diabetic friendly foods for Indian consumers",
     description:
       "Protein Chef is building functional health food products focused on improving the health of individuals at scale and enabling measurable health outcomes.",
     founders: "Sudarshan Gangrade · Ajay S Tanwar",
@@ -692,6 +692,7 @@ export const companies: Company[] = [
     logo: innaccelLogo,
     whiteLogo: innaccelWhiteLogo,
     image: innaccelImg,
+    imagePosition: "object-top",
     website: "https://innaccel.com",
     socials: {
       website: "https://innaccel.com",
