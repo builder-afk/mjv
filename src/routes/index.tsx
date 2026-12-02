@@ -1,8 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { lazy, Suspense } from "react";
 import { companies } from "@/lib/portfolio-data";
-import { FoundersBento } from "@/components/founders-bento";
 import { HomeHero } from "@/components/home-hero";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+
+const FoundersBento = lazy(() =>
+  import("@/components/founders-bento").then((m) => ({ default: m.FoundersBento })),
+);
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -87,6 +91,40 @@ const row5 = [
   loopCompanies[8],
 ].filter(Boolean);
 
+const MARQUEE_ROWS = [
+  { id: "r1", items: [...row1, ...row1, ...row1], animClass: "animate-marquee [animation-duration:45s]" },
+  { id: "r2", items: [...row2, ...row2, ...row2], animClass: "animate-marquee-reverse [animation-duration:38s]" },
+  { id: "r3", items: [...row3, ...row3, ...row3], animClass: "animate-marquee [animation-duration:52s]" },
+  { id: "r4", items: [...row4, ...row4, ...row4], animClass: "animate-marquee-reverse [animation-duration:42s]" },
+  { id: "r5", items: [...row5, ...row5, ...row5], animClass: "animate-marquee [animation-duration:48s]" },
+];
+
+function FoundersBentoSkeleton() {
+  return (
+    <section
+      id="founder-voices"
+      aria-hidden="true"
+      className="py-16 md:py-24 bg-[var(--paper)] w-full scroll-mt-28"
+    >
+      <div className="container-tight space-y-10 sm:space-y-12">
+        <div className="pb-8 sm:pb-10 border-b border-black/[0.08] space-y-3">
+          <div className="h-3 w-32 rounded bg-neutral-200 animate-pulse" />
+          <div className="h-12 w-72 sm:w-96 rounded-xl bg-neutral-200 animate-pulse" />
+          <div className="h-4 w-64 sm:w-[460px] rounded bg-neutral-100 animate-pulse" />
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          {[0, 1, 2].map((col) => (
+            <div key={col} className="flex flex-col gap-5 sm:gap-6">
+              <div className="h-[340px] sm:h-[370px] lg:h-[390px] rounded-2xl sm:rounded-3xl bg-neutral-100 animate-pulse" />
+              <div className="h-[230px] sm:h-[245px] lg:h-[260px] rounded-2xl sm:rounded-3xl bg-neutral-100 animate-pulse" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Index() {
 
   return (
@@ -132,110 +170,27 @@ function Index() {
 
           {/* ── 5 BACKGROUND MOVING LOOPS IN GREYSCALE ── */}
           <div className="absolute inset-0 flex flex-col justify-center gap-3 sm:gap-3.5 overflow-hidden">
-            {/* Loop 1: Left */}
-            <div className="flex w-max animate-marquee items-center gap-3 sm:gap-4 [animation-duration:45s]">
-              {[...row1, ...row1, ...row1].map((c, i) => (
-                <Link
-                  key={`r1-${c.slug}-${i}`}
-                  to="/portfolio/$slug"
-                  params={{ slug: c.slug }}
-                  aria-label={`${c.name}: view company details`}
-                  className="group flex h-16 sm:h-20 lg:h-22 w-44 sm:w-56 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-xl sm:rounded-2xl border border-black/8 bg-white/75 backdrop-blur-xs shadow-2xs transition-all duration-300 hover:scale-105 hover:bg-white hover:border-black/20 hover:shadow-md"
-                >
-                  <img
-                    src={c.logo}
-                    alt={`${c.name} logo`}
-                    loading="lazy"
-                    decoding="async"
-                    className="max-h-7 sm:max-h-9 w-auto max-w-[110px] sm:max-w-[130px] object-contain filter grayscale contrast-75 opacity-40 group-hover:grayscale-0 group-hover:contrast-100 group-hover:opacity-100 transition-all duration-300"
-                  />
-                </Link>
-              ))}
-            </div>
-
-            {/* Loop 2: Right (Reverse) */}
-            <div className="flex w-max animate-marquee-reverse items-center gap-3 sm:gap-4 [animation-duration:38s]">
-              {[...row2, ...row2, ...row2].map((c, i) => (
-                <Link
-                  key={`r2-${c.slug}-${i}`}
-                  to="/portfolio/$slug"
-                  params={{ slug: c.slug }}
-                  aria-label={`${c.name}: view company details`}
-                  className="group flex h-16 sm:h-20 lg:h-22 w-44 sm:w-56 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-xl sm:rounded-2xl border border-black/8 bg-white/75 backdrop-blur-xs shadow-2xs transition-all duration-300 hover:scale-105 hover:bg-white hover:border-black/20 hover:shadow-md"
-                >
-                  <img
-                    src={c.logo}
-                    alt={`${c.name} logo`}
-                    loading="lazy"
-                    decoding="async"
-                    className="max-h-7 sm:max-h-9 w-auto max-w-[110px] sm:max-w-[130px] object-contain filter grayscale contrast-75 opacity-40 group-hover:grayscale-0 group-hover:contrast-100 group-hover:opacity-100 transition-all duration-300"
-                  />
-                </Link>
-              ))}
-            </div>
-
-            {/* Loop 3: Left */}
-            <div className="flex w-max animate-marquee items-center gap-3 sm:gap-4 [animation-duration:52s]">
-              {[...row3, ...row3, ...row3].map((c, i) => (
-                <Link
-                  key={`r3-${c.slug}-${i}`}
-                  to="/portfolio/$slug"
-                  params={{ slug: c.slug }}
-                  aria-label={`${c.name}: view company details`}
-                  className="group flex h-16 sm:h-20 lg:h-22 w-44 sm:w-56 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-xl sm:rounded-2xl border border-black/8 bg-white/75 backdrop-blur-xs shadow-2xs transition-all duration-300 hover:scale-105 hover:bg-white hover:border-black/20 hover:shadow-md"
-                >
-                  <img
-                    src={c.logo}
-                    alt={`${c.name} logo`}
-                    loading="lazy"
-                    decoding="async"
-                    className="max-h-7 sm:max-h-9 w-auto max-w-[110px] sm:max-w-[130px] object-contain filter grayscale contrast-75 opacity-40 group-hover:grayscale-0 group-hover:contrast-100 group-hover:opacity-100 transition-all duration-300"
-                  />
-                </Link>
-              ))}
-            </div>
-
-            {/* Loop 4: Right (Reverse) */}
-            <div className="flex w-max animate-marquee-reverse items-center gap-3 sm:gap-4 [animation-duration:42s]">
-              {[...row4, ...row4, ...row4].map((c, i) => (
-                <Link
-                  key={`r4-${c.slug}-${i}`}
-                  to="/portfolio/$slug"
-                  params={{ slug: c.slug }}
-                  aria-label={`${c.name}: view company details`}
-                  className="group flex h-16 sm:h-20 lg:h-22 w-44 sm:w-56 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-xl sm:rounded-2xl border border-black/8 bg-white/75 backdrop-blur-xs shadow-2xs transition-all duration-300 hover:scale-105 hover:bg-white hover:border-black/20 hover:shadow-md"
-                >
-                  <img
-                    src={c.logo}
-                    alt={`${c.name} logo`}
-                    loading="lazy"
-                    decoding="async"
-                    className="max-h-7 sm:max-h-9 w-auto max-w-[110px] sm:max-w-[130px] object-contain filter grayscale contrast-75 opacity-40 group-hover:grayscale-0 group-hover:contrast-100 group-hover:opacity-100 transition-all duration-300"
-                  />
-                </Link>
-              ))}
-            </div>
-
-            {/* Loop 5: Left */}
-            <div className="flex w-max animate-marquee items-center gap-3 sm:gap-4 [animation-duration:48s]">
-              {[...row5, ...row5, ...row5].map((c, i) => (
-                <Link
-                  key={`r5-${c.slug}-${i}`}
-                  to="/portfolio/$slug"
-                  params={{ slug: c.slug }}
-                  aria-label={`${c.name}: view company details`}
-                  className="group flex h-16 sm:h-20 lg:h-22 w-44 sm:w-56 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-xl sm:rounded-2xl border border-black/8 bg-white/75 backdrop-blur-xs shadow-2xs transition-all duration-300 hover:scale-105 hover:bg-white hover:border-black/20 hover:shadow-md"
-                >
-                  <img
-                    src={c.logo}
-                    alt={`${c.name} logo`}
-                    loading="lazy"
-                    decoding="async"
-                    className="max-h-7 sm:max-h-9 w-auto max-w-[110px] sm:max-w-[130px] object-contain filter grayscale contrast-75 opacity-40 group-hover:grayscale-0 group-hover:contrast-100 group-hover:opacity-100 transition-all duration-300"
-                  />
-                </Link>
-              ))}
-            </div>
+            {MARQUEE_ROWS.map((row) => (
+              <div key={row.id} className={`flex w-max ${row.animClass} items-center gap-3 sm:gap-4`}>
+                {row.items.map((c, i) => (
+                  <Link
+                    key={`${row.id}-${c.slug}-${i}`}
+                    to="/portfolio/$slug"
+                    params={{ slug: c.slug }}
+                    aria-label={`${c.name}: view company details`}
+                    className="group flex h-16 sm:h-20 lg:h-22 w-44 sm:w-56 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-xl sm:rounded-2xl border border-black/8 bg-white/75 backdrop-blur-xs shadow-2xs transition-all duration-300 hover:scale-105 hover:bg-white hover:border-black/20 hover:shadow-md"
+                  >
+                    <img
+                      src={c.logo}
+                      alt={`${c.name} logo`}
+                      loading="lazy"
+                      decoding="async"
+                      className="max-h-7 sm:max-h-9 w-auto max-w-[110px] sm:max-w-[130px] object-contain filter grayscale contrast-75 opacity-40 group-hover:grayscale-0 group-hover:contrast-100 group-hover:opacity-100 transition-all duration-300"
+                    />
+                  </Link>
+                ))}
+              </div>
+            ))}
           </div>
 
           {/* ── FOREGROUND FLOATING STATS OVERLAY CARD ── */}
@@ -322,7 +277,9 @@ function Index() {
       </section>
 
       {/* 3. FOUNDER VOICES (ELEVATION-INSPIRED BENTO GRID) */}
-      <FoundersBento />
+      <Suspense fallback={<FoundersBentoSkeleton />}>
+        <FoundersBento />
+      </Suspense>
     </div>
   );
 }

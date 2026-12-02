@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { companies, type Company } from "@/lib/portfolio-data";
-import { ArrowUpRight, CheckCircle2, Sparkles, Layers, ShieldCheck, Zap } from "lucide-react";
+import { ArrowUp, ArrowUpRight, CheckCircle2, Sparkles, Layers, ShieldCheck, Zap } from "lucide-react";
 import { CompassRoseEngraving } from "@/components/editorial-engravings";
 
 export const Route = createFileRoute("/thesis")({
@@ -578,11 +578,12 @@ function Thesis() {
                         </span>
                       </div>
                       <a
-                        href={`#${theme.anchor}`}
-                        className="font-mono text-xs font-bold uppercase tracking-wider text-neutral-600 hover:text-neutral-950 flex items-center gap-1 transition-colors"
+                        href="#thesis-overview"
+                        aria-label="Back to top section"
+                        title="Back to top"
+                        className="w-9 h-9 rounded-full border border-black/15 bg-white/90 hover:bg-neutral-950 hover:border-neutral-950 hover:text-white text-neutral-700 flex items-center justify-center transition-colors shadow-2xs"
                       >
-                        <span>Direct Link</span>
-                        <span>#</span>
+                        <ArrowUp className="w-4 h-4" />
                       </a>
                     </div>
 

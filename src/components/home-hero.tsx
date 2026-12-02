@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Play } from "lucide-react";
-import peaksImg from "@/assets/peaks.png";
+import peaksImg from "@/assets/peaks.jpg";
 
 const HERO_TAGS = [
   "Innovation First",
@@ -61,7 +61,7 @@ export function HomeHero() {
               {HERO_TAGS.map((tag) => (
                 <span
                   key={tag}
-                  className="shrink-0 whitespace-nowrap rounded-full border-2 border-transparent bg-white/95 backdrop-blur-md px-2.5 sm:px-3 xl:px-3.5 py-1 sm:py-1.5 font-mono text-[9px] sm:text-[9.5px] lg:text-[10px] xl:text-[10.5px] font-bold uppercase tracking-wide text-neutral-900 shadow-xs hover:border-[#036089] hover:bg-[#036089] hover:text-white transition-all duration-200 cursor-default"
+                  className="shrink-0 whitespace-nowrap rounded-full border-2 border-transparent bg-white/95 backdrop-blur-md px-2.5 sm:px-3 xl:px-3.5 py-1 sm:py-1.5 font-mono text-[9px] sm:text-[9.5px] lg:text-[10px] xl:text-[10.5px] font-bold uppercase tracking-wide text-neutral-900 shadow-xs cursor-default"
                 >
                   {tag}
                 </span>
@@ -70,23 +70,29 @@ export function HomeHero() {
           </div>
         </div>
 
-        {/* Mountain Image: peaks.png spanning 100% width with no side padding */}
-        <div className="relative w-full overflow-hidden">
+        {/* Mountain Image: peaks.jpg spanning 100% width with locked aspect box to avoid CLS */}
+        <div className="relative w-full aspect-[1600/897] min-h-[460px] sm:min-h-[580px] lg:min-h-[680px] overflow-hidden">
           <img
             src={peaksImg}
             alt="Mount Judi - Elevation of Value"
-            className="w-full h-auto min-h-[460px] sm:min-h-[580px] lg:min-h-[680px] object-cover pointer-events-none select-none"
+            width={1600}
+            height={897}
+            fetchPriority="high"
+            decoding="sync"
+            className="w-full h-full object-cover pointer-events-none select-none"
           />
 
           {/* ── Centered Geometric 'M' Emblem + Tagline Over Clouds ── */}
           <div className="absolute inset-x-0 top-[52%] sm:top-[55%] md:top-[58%] -translate-y-1/2 flex flex-col items-center text-center z-20 pointer-events-none px-6">
-            <p className="font-sans text-xs sm:text-sm md:text-[15px] text-white/95 font-medium max-w-md sm:max-w-lg leading-snug drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
-              Patient capital and operator conviction, as a catalyst for{" "}
-              <span className="underline underline-offset-4 decoration-[#C78D1E] font-semibold text-white">
-                building enduring category leaders
-              </span>
-              .
-            </p>
+            <div className="rounded-2xl bg-[#032B3D]/75 backdrop-blur-md border border-white/25 px-5 py-3 sm:px-7 sm:py-4 shadow-[0_12px_36px_rgba(0,0,0,0.35)] max-w-md sm:max-w-xl">
+              <p className="font-sans text-sm sm:text-base md:text-[17px] text-white font-medium leading-snug">
+                Patient capital and operator conviction, as a catalyst for{" "}
+                <span className="underline underline-offset-4 decoration-2 decoration-[#C78D1E] font-semibold text-white">
+                  building enduring category leaders
+                </span>
+                .
+              </p>
+            </div>
           </div>
         </div>
 

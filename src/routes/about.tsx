@@ -180,14 +180,12 @@ function About() {
                       />
                     </svg>
                     <span className="font-serif italic text-base sm:text-lg text-[#036089] tracking-tight whitespace-nowrap">
-                      Capital. Conviction. Character.
+                      Vision. Mission. Values.
                     </span>
                   </div>
 
                   <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] xl:text-[60px] font-black tracking-tight text-neutral-950 leading-[0.98]">
                     Why MJV exists.
-                    <br />
-                    <span className="text-[#036089]">Capital with character.</span>
                   </h1>
                 </div>
 

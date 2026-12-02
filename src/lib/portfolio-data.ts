@@ -7,7 +7,7 @@ import basecareLogo from "@/assets/logos/4basecare.webp";
 import innaccelLogo from "@/assets/logos/innaccel.webp";
 import rubickaiLogo from "@/assets/logos/rubickai.webp";
 import sprwLogo from "@/assets/logos/sprw.webp";
-import internshalaLogo from "@/assets/logos/internshala-zoomed.png";
+import internshalaLogo from "@/assets/logos/internshala-zoomed.jpg";
 import upgradLogo from "@/assets/upgrad-trimmed.webp";
 import freshtohomeLogo from "@/assets/logos/freshtohome.webp";
 import wiffyLogo from "@/assets/logos/wiffy.webp";
@@ -29,17 +29,17 @@ import press_inc42_a82a6a8fdf from "@/assets/press/inc42-a82a6a8fdf.webp";
 import press_economictimes_8fd6fc5066 from "@/assets/press/economictimes-8fd6fc5066.webp";
 import press_yourstory_268bb34d89 from "@/assets/press/yourstory-268bb34d89.webp";
 import press_entrepreneur_3043f0bbb8 from "@/assets/press/entrepreneur-3043f0bbb8.webp";
-import press_india_781d36f6ad from "@/assets/press/india-781d36f6ad.webp";
+import press_india_781d36f6ad from "@/assets/press/india-781d36f6ad.jpg";
 import press_expresscomputer_d54cc1ef99 from "@/assets/press/expresscomputer-d54cc1ef99.webp";
-import press_yourstory_19eda09f38 from "@/assets/press/yourstory-19eda09f38.webp";
+import press_yourstory_19eda09f38 from "@/assets/press/yourstory-19eda09f38.jpg";
 import press_economictimes_0b80dea7c8 from "@/assets/press/economictimes-0b80dea7c8.webp";
 import press_economictimes_e37615499c from "@/assets/press/economictimes-e37615499c.webp";
 import press_yourstory_85bf159e82 from "@/assets/press/yourstory-85bf159e82.webp";
-import press_yourstory_57a8c7fb65 from "@/assets/press/yourstory-57a8c7fb65.webp";
+import press_yourstory_57a8c7fb65 from "@/assets/press/yourstory-57a8c7fb65.jpg";
 import press_indianstartuptimes_4d8af135a8 from "@/assets/press/indianstartuptimes-4d8af135a8.webp";
 import press_ceovine_6097593e12 from "@/assets/press/ceovine-6097593e12.webp";
 import press_yourstory_9a3c8304ea from "@/assets/press/yourstory-9a3c8304ea.webp";
-import press_inc42_0ce28eb9d7 from "@/assets/press/inc42-0ce28eb9d7.webp";
+import press_inc42_0ce28eb9d7 from "@/assets/press/inc42-0ce28eb9d7.jpg";
 import press_timesofindia_63b1d147bf from "@/assets/press/timesofindia-63b1d147bf.webp";
 import press_edtechreview_9e3707b291 from "@/assets/sprobo.jpeg";
 import press_fortuneindia_ac5d9ed415 from "@/assets/ronnie.png";
@@ -47,7 +47,7 @@ import press_techcrunch_9328f8a3a8 from "@/assets/press/techcrunch-9328f8a3a8.we
 import press_freshtohome_51bf1d1f03 from "@/assets/press/freshtohome-51bf1d1f03.webp";
 import press_capria_fdbbc5b62d from "@/assets/press/capria-fdbbc5b62d.webp";
 import press_capria_366396ac3a from "@/assets/press/capria-366396ac3a.webp";
-import press_thehindu_9e2e3c3f4a from "@/assets/press/thehindu-9e2e3c3f4a.webp";
+import press_thehindu_9e2e3c3f4a from "@/assets/press/thehindu-9e2e3c3f4a.jpg";
 import press_indianstartuptimes_6a8ea4a2e7 from "@/assets/press/indianstartuptimes-6a8ea4a2e7.webp";
 import press_b2b_f426a1a032 from "@/assets/press/b2b-f426a1a032.webp";
 import press_yourstory_a9337c9489 from "@/assets/press/yourstory-a9337c9489.webp";
@@ -58,24 +58,24 @@ import press_indianstartuptimes_133a116844 from "@/assets/press/indianstartuptim
 import press_tribuneindia_634ad29006 from "@/assets/press/tribuneindia-634ad29006.webp";
 
 import skyeAirImg from "@/assets/portfolio/skye-air.jpg";
-import dilFoodsImg from "@/assets/shark.png";
+import dilFoodsImg from "@/assets/shark.jpg";
 import staquImg from "@/assets/portfolio/staqu.jpeg";
 import basecareImg from "@/assets/portfolio/4basecare.webp";
 import convegeniusImg from "@/assets/convo.webp";
-import loFoodsImg from "@/assets/portfolio/protein.webp";
+import loFoodsImg from "@/assets/portfolio/protein.jpg";
 import freshtohomeImg from "@/assets/portfolio/freshtohome.jpg";
-import innaccelImg from "@/assets/portfolio/innacel.png";
+import innaccelImg from "@/assets/portfolio/innacel.jpg";
 import hexalogImg from "@/assets/hexalogsh.webp";
 import boinggImg from "@/assets/portfolio/boingg.jpg";
 import thimblerrImg from "@/assets/portfolio/thimblerr.jpg";
 import wiffyImg from "@/assets/portfolio/wiffy.jpg";
 import internshalaImg from "@/assets/internshalash.avif";
-import chickenSandwichImg from "@/assets/portfolio/ChickenSandwich1.webp";
+import chickenSandwichImg from "@/assets/portfolio/ChickenSandwich1.jpg";
 import freshleafImg from "@/assets/portfolio/FreshleafProfileFeatureImage-1717987632067.avif";
 import sandowitchImg from "@/assets/portfolio/vivek.jpg";
 import flawsomeImg from "@/assets/portfolio/ranukhade.jpeg";
-import rubickaiImg from "@/assets/portfolio/rubick.png";
-import extramileImg from "@/assets/founders/extramile.png";
+import rubickaiImg from "@/assets/portfolio/rubick.jpg";
+import extramileImg from "@/assets/founders/extramile.jpg";
 
 
 import dilFoodsWhiteLogo from "@/assets/logos-white/dil-foods.png";
@@ -148,6 +148,7 @@ export type Company = {
   growthSinceInvestment?: string;
   convictionPoints?: string[];
   keyAchievements?: string[];
+  keyDisruption?: string;
   milestones?: { title: string; url: string; image?: string }[];
   mediaMentions?: { source: string; headline: string; url: string }[];
   testimonial?: { quote: string; author: string };
@@ -178,7 +179,7 @@ export const companies: Company[] = [
     tagline: "India's drone logistics network is being built right now.",
     oneLiner: "India's new-age hyperlocal autonomous drone logistic provider optimizing delivery efficiency",
     description:
-      "Skye Air is a pioneer in drone-enabled last-mile logistics in India, building autonomous aerial delivery infrastructure for enterprises in India. It operates air corridors, fleet operations, and unmanned traffic management to move medicines, diagnostic samples, and e-commerce parcels faster and more reliably than road networks allow. Its customers include hospitals, diagnostics chains, retailers, and logistics providers, particularly across geographies where last-mile delivery is slow or uneconomical. Working closely with aviation regulators, Skye Air combines hardware, software, and ground operations into a single integrated offering within the emerging drone logistics category.",
+      "Skye Air is building an integrated drone-enabled logistics network to transform last-mile delivery in India. Combining drone logistics services with proprietary software platforms, it enables faster, more efficient deliveries across healthcare, e-commerce, quick commerce, and agri-commodity sectors. Its solutions span autonomous drone operations, air traffic management, and delivery infrastructure, supported by platforms such as Sky UTM, Sky Zone, and Sky Tunnel. With operations across 5 states and 8 cities, the company has completed over 1.8 million parcel deliveries and covered 42,000 kilometres, demonstrating the potential of autonomous aerial networks to address last-mile logistics challenges.",
     founders: "Ankit Kumar",
     founderLinkedins: {
       "Ankit Kumar": "https://www.linkedin.com/in/ankit-kumar-sam/",
@@ -254,7 +255,7 @@ export const companies: Company[] = [
     tagline: "Precision oncology, accessible to every patient.",
     oneLiner: "Precision oncology platform innovating South-Asian population specific gene panels",
     description:
-      "They harness genomic diversity & AI to personalize cancer care for every patient, everywhere. A Global Nexus for Precision Oncology uniting multi-country labs, deep genomic data, and cutting-edge technology to improve treatment outcomes for cancer patients, everywhere. Advancing the future of cancer care with AI-driven genomic solutions, they convert tumour biology and big data into precise, personalised, actionable insights that help clinicians personalise therapy with confidence. Future of oncology is data & evidence backed decisions for targeted therapy treatment; First Asian firm selected for accelerator program by Illumina.",
+      "4basecare is bringing genomic diversity and AI together to personalise cancer care for every patient. By uniting multi-country laboratories, deep genomic data, and cutting-edge technology, they are advancing a new approach to precision oncology. Much of the world's cancer genomics data comes from Western populations, meaning treatment approaches built on this data may not fully reflect for Indian patients.the future of cancer care with AI-driven genomic solutions, they convert tumour biology and big data into precise, personalised, actionable insights that help clinicians personalise therapy with confidence. This gap goes beyond research it has real clinical implications for how accurately cancer can be understood and treated, affecting millions of lives.",
     founders: "Hitesh Goswami · Kshitij Rishi",
     founderLinkedins: {
       "Hitesh Goswami": "https://www.linkedin.com/in/hitesh-goswami-b8b0528/",
@@ -333,15 +334,17 @@ export const companies: Company[] = [
     tagline: "Turning every camera into intelligence.",
     oneLiner: "Video analytics AI platform for business process monitoring and security",
     description:
-      "JARVIS by Staqu Technologies is an AI-powered video intelligence platform trusted across 12+ state police forces and 100+ enterprise customers. JARVIS transforms conventional CCTV infrastructure into real-time intelligence for security, safety, and business operations.\n\nThe platform has powered large-scale deployments across law enforcement, prisons, homeland security, retail, sports venues, and critical infrastructure, including the Ayodhya Ram Mandir inauguration, G20 Delhi, Karnataka Prisons, and RCB at M. Chinnaswamy Stadium.\n\nBacked by 25+ published research papers and 4 patents, JARVIS brings together video and audio analytics, VMS, and JARVIS GPT to make existing video infrastructure significantly more intelligent and actionable.",
+      "Staqu is an artificial intelligence company developing computer vision and video analytics solutions to transform traditional video surveillance into intelligent security systems. By combining AI, facial recognition, image processing, and deep learning, its technology enables organisations to analyse video footage, identify objects and individuals, and extract actionable intelligence from surveillance data. Its solutions help businesses and government agencies strengthen security, improve monitoring, and enhance operational efficiency. With two patents granted by the Government of India for image identification and large-scale image retrieval technologies, Staqu is building differentiated capabilities in AI-powered video surveillance as India transitions towards IP-based smart security infrastructure.",
     founders: "Atul Rai · Anurag Saini · Pankaj Sharma",
     founderLinkedins: {
       "Atul Rai": "https://www.linkedin.com/in/atul-rai-7501181b/",
       "Anurag Saini": "https://www.linkedin.com/in/sainianurag/",
       "Pankaj Sharma": "https://www.linkedin.com/in/pankaj-staqu/",
     },
+    problem:
+      "The shift from traditional CCTV systems to IP-based smart surveillance created a need for AI-powered video analytics that could turn security footage into actionable intelligence for improved safety and monitoring.",
     whyInvested:
-      "Staqu is building AI infrastructure that turns existing video systems into real-time intelligence. With JARVIS deployed across 12+ state police forces and 100+ enterprise accounts, the company has demonstrated the ability to take AI beyond experimentation and into large-scale, real-world environments.\n\nIts combination of video and audio analytics, VMS and JARVIS GPT, supported by 25+ research papers and 4 patents, creates a strong technology foundation for solving security, safety and operational challenges across multiple sectors.",
+      "Staqu has an opportunity to address the growing demand for intelligent video surveillance and AI-powered security solutions. Its patented computer vision technologies provide a strong technological differentiator and potential barriers to entry in a rapidly expanding market. We were particularly drawn to its recurring revenue model, supported by minimum 12-month client contracts, strong renewal potential, and low customer attrition, with only one client lost over two years. With an existing ARR of ₹4 crore and opportunities to expand its client base, Staqu demonstrated the potential to build a scalable business backed by proprietary technology and predictable revenue streams.",
     convictionPoints: [
       "Trusted across 12+ state police forces and 100+ enterprise customers",
       "25+ published research papers and 4 patents",
@@ -412,20 +415,15 @@ export const companies: Company[] = [
     tagline: "Reimagining cloud kitchens, with heart.",
     oneLiner: "Internet-first chain of virtual cloud kitchen brands serving regional and gourmet food",
     description:
-      "Dil Foods runs virtual kitchens using existing restaurants, enabling them to expand revenue by operating regional food brands from their existing kitchen infrastructure. Restaurant partners access recipes, supply chain, packaging, and demand generation through the platform, adding new cuisines without additional capital investment. Consumers order these regional and specialty brands through online delivery platforms. Its asset-light model differs from conventional cloud kitchens, which carry the cost of real estate and staffing, and positions Dil Foods within the food-tech and restaurant enablement category.",
+      "Dil Foods is a multi-brand virtual kitchen operator that utilises an asset-light model, partnering with existing restaurants to operate regional food brands. Providing restaurants with proprietary recipes, packaging, demand-generation and supply chain support, their model lets them scale while also enabling restaurants to monetize spare kitchen capacity without additional infrastructure or staff. Unlike conventional cloud kitchens, this model doesn’t carry the costs of real estate and staffing that typically arise with scaling food brands.",
     founders: "Arpita Aditi",
     founderLinkedins: {
       "Arpita Aditi": "https://www.linkedin.com/in/arpita-aditi-dilfoods/",
     },
-    problem:
-      "Cloud kitchen 1.0 burned billions building dark kitchens nobody loved. Meanwhile, India's best neighborhood chefs were under-utilized and under-paid.",
     whyInvested:
-      "Every investment starts with the founding team. In Arpita we saw a repeat operator with deep conviction, operational excellence, and the ambition to build for the long term. Her ability to execute while staying obsessively customer-focused - and respectful of the chefs and kitchens that power the model - is what made this an investment we were excited to make. Dil's asset-light thesis flips cloud-kitchen economics on its head, and Arpita's clarity on why the previous generation of dark kitchens burned capital gave us confidence in the roadmap. We're backing a founder who is building the version of Indian food-tech that finally works for the chef, the customer, and the balance sheet at the same time.",
-    convictionPoints: [
-      "Asset-light unit economics with profitability per kitchen from month one",
-      "Chef-first model with measurable income uplift",
-      "Founder repeat-operator from Dineout (acq. by Times Internet)",
-    ],
+      "Dil Foods has built a unique, asset light and scalable model in the food sector. The founder understands the business very well, having worked in the space for 5 years even before starting this. The model has been endorsed by partner kitchens, who are seeing increased revenues. Further, the model has shown strong traction and demand side validation.",
+    keyDisruption:
+      "Dil Foods has solved a two fold structural gap: on one hand, crores of Indians migrating to cities find it difficult to get their local cuisines. On the other hand, many restaurants are struggling with capacity utilisation leading to high shutdown rates. Through their restaurant partnership-led model and proprietary recipes & packaging, Dil Foods is solving for both of these gaps while building a fast scaling and capital-efficient business.",
     milestones: [
       {
         title: "Economic Times: Dil Foods raises $7.5 million in funding",
@@ -482,7 +480,7 @@ export const companies: Company[] = [
     tagline: "An AI tutor for every learner without requiring an app.",
     oneLiner: "Personalized education & administration platform using conversational AI & big data analytics",
     description:
-      "ConveGenius brings conversational AI and big data analytics to public education, delivering AI tutoring to learners in low-income and low-bandwidth settings. Its assistants run over widely used messaging apps, removing the need for a dedicated application or high-end device, and support assessment, remediation, and curriculum-aligned practice. The company works with state governments, public school systems, and non-profit partners to reach students at scale. Its distribution model and vernacular language support differentiate it within the AI-led learning and public education category.",
+      "ConveGenius is an AI-powered edtech company building personalised learning solutions for students across India. Its platform combines adaptive learning, conversational AI and data analytics to deliver accessible, curriculum-aligned education, particularly in low-income and low-bandwidth environments. Through its three offerings — Personalised and Adaptive Learning (PAL), ConveGenius Insights and SwiftChat — the company supports personalised instruction, student performance tracking and AI-powered learning through familiar messaging platforms. Working with state governments, public school systems and non-profit organisations, ConveGenius brings technology-enabled learning to students at scale.",
     founders: "Jairaj Bhattacharya · Shashank Pandey",
     founderLinkedins: {
       "Jairaj Bhattacharya": "https://www.linkedin.com/in/jairajbhattacharya/",
@@ -491,7 +489,7 @@ export const companies: Company[] = [
     problem:
       "Hundreds of millions of Indian learners will never own a personal device or have reliable broadband. Most edtech is built for the top 5%.",
     whyInvested:
-      "Jairaj and Shashank targeted public education students across India and built an engineering culture equal to that ambition. Their patience with government distribution, WhatsApp-native delivery, and disciplined focus on learning outcomes earned our conviction. Most edtech products chase affluent urban families. ConveGenius went the other way with a mission-driven culture that withstands hard market cycles. That blend of technical depth and public-system fluency creates an exceptionally durable enterprise.",
+      "Jairaj and Shashank are building for the hardest to serve 500 million learners in India. They have demonstrated great patience with government distribution, implemented a WhatsApp-native design, and focussed heavily on actual student outcomes. While most EdTech founders chase the top of the financial pyramid, ConveGenius has gone the other way, and has done so with a mission-first culture that has kept the team together through hard cycles.",
     convictionPoints: [
       "100M+ learners reached at sub-rupee economics",
       "9 state government partnerships for deeply moated distribution",
@@ -557,14 +555,13 @@ export const companies: Company[] = [
     tagline: "Functional food delivering measurable metabolic health outcomes.",
     oneLiner: "Brand focused on high protein, keto and diabetic friendly foods for Indian consumers",
     description:
-      "Protein Chef is building functional health food products focused on improving the health of individuals at scale and enabling measurable health outcomes.",
-    founders: "Sudarshan Gangrade · Ajay S Tanwar",
+      "Protein Chef is a protein-focused health-food company built for the health-conscious consumer, incorporating functional food alternatives into their everyday food habits.  Inspired by traditional Indian foods and snacks, they operate across FMCG and fresh foods, with 44 kitchens across four cities and a factory in Bengaluru.",
+    founders: "Sudarshan Gangrade",
     founderLinkedins: {
       "Sudarshan Gangrade": "https://www.linkedin.com/in/sudarshangangrade/",
-      "Ajay S Tanwar": "https://www.linkedin.com/in/ajay-s-tanwar-75b24b4/",
     },
     whyInvested:
-      "We backed Protein Chef because of its focus on building functional health food at scale and its ambition to create measurable improvements in individual health. Since MJV's first investment, the business has grown its revenue while continuing to build Protein Chef as a leading functional health food brand.",
+      "With a strong background in food and hospitality, the founders had a track record of creating and scaling a Keto range of products that, with just 20 SKUs, turned it into an ARR of ₹12 Cr in FY22 within a small Keto market. Most of the new age healthy snacking brandsthat are currently operating are all mostly focusing on western foods like chips and bars, and very few are focused on Indian healthy foods. This gives Protein Chef an edge towards becoming a category leader in Healthy Indian Food and Snacks.",
     growthSinceInvestment:
       "Since MJV's first investment, Protein Chef has continued to grow its revenue while building Protein Chef into a leading functional health food brand.",
     keyAchievements: [
@@ -636,22 +633,17 @@ export const companies: Company[] = [
     tagline: "Frugal medical devices for the next billion patients.",
     oneLiner: "A MedTech start-up making infrastructure independent life-saving devices",
     description:
-      "InnAccel is a MedTech start-up that has innovated three novel life-saving devices \u2014 affordable, clinically validated products built for emerging markets. It identifies critical gaps in patient care and designs, tests, and commercialises products across maternal health, critical care, and neonatal care that improve clinical outcomes at a fraction of imported device costs. Its customers are hospitals, government health systems, and healthcare providers, particularly in resource-constrained settings. In-house engineering, clinical validation, and manufacturing across multiple product lines set it apart within the medical devices category.",
+      "InnAccel is India’s leading medical technology company, developing globally patented, infrastructure independent medical devices for critical, maternal, and neonatal care. They have already deployed 3000+ devices in 900+ hospitals across 4 large states, having scanned 10 lakh pregnant mothers and treated over 2 lakh babies.\n\nInnAccel has global ambitions, with distributorship signed up in 10 countries including Australia and 9 more in conversation.",
     founders: "Siraj Dhanani · Nitesh Kumar Jangir · Vijayarajan Alagumalai",
     founderLinkedins: {
       "Siraj Dhanani": "https://www.linkedin.com/in/siraj-d-586a59/",
       "Nitesh Kumar Jangir": "https://www.linkedin.com/in/nitesh-kumar-jangir-healthtech/",
       "Vijayarajan Alagumalai": "https://www.linkedin.com/in/avrprofile/",
     },
-    problem:
-      "Global medical devices are priced and specified for Western hospitals. Life-saving intervention remained out of reach for district hospitals and emerging-market patients.",
     whyInvested:
-      "Frugal medtech is a decade-long game. The InnAccel founders have the exact temperament for it: Stanford Biodesign training, clinical fieldwork, and a patents-first discipline. Very few Indian teams can take a medical device from clinical insight through regulatory clearances to volume manufacturing at district-hospital price points. InnAccel has done it across three major device lines, creating a durable proprietary platform.",
-    convictionPoints: [
-      "Portfolio of CE-marked and USFDA-cleared devices in obstetrics and critical care",
-      "In-house R&D lab producing multiple novel devices per year",
-      "Founder-led team with Stanford Biodesign lineage and 100+ patents",
-    ],
+      "InnAccel is led by successful entrepreneurs and consists of professionals with experience in developing and commercializing Med-Tech products. While Indian medtech companies have traditionally focussed on building low-cost versions of existing devices, InnAccel solves for overlooked areas, while still doing it in a cost-effective fashion.\n\nIncreasing consumer expenditure on medical devices and maternal care and rising health insurance coverage make the market potential huge. Therefore, the innovative products, positive clinical outcomes, and huge market potential made InnAccel worth investing in.",
+    keyDisruption:
+      "Critical, maternal, and neonatal care are under-penetrated spaces in the med-tech devices category. Additionally, most existing medical devices are built and priced in Western countries. Thus, life-saving intervention has remained out of reach for emerging-market patients. InnAccel solves this dual-problem of medical device access and high-cost through their infrastructure-independent life-saving devices.",
     milestones: [
       {
         title:
@@ -1059,16 +1051,16 @@ export const companies: Company[] = [
     tagline: "Every install, done right the first time.",
     oneLiner: "India’s largest B2B2C home improvement, installation and after-sales maintenance company",
     description:
-      "Wify is India's largest B2B2C full-stack home installation company, running installation and after-sales service connecting brands with a nationwide network of trained service professionals. It manages installation, assembly, maintenance, and post-purchase support for categories such as furniture, appliances, and home improvement, with technology for scheduling, tracking, and quality assurance. Its customers are consumer brands and retailers that need consistent last-mile service. A managed, trained technician network rather than an open marketplace differentiates Wify within the home services and post-purchase experience category.",
+      "Wiffy is building a full-stack technology-enabled services platform that bridges the gap between home improvement brands and skilled service professionals. By combining tradesmen onboarding, skill assessment, training, and deployment with end-to-end installation and after-sales support, it helps brands deliver consistent service experiences at scale. Its offerings span furniture, modular kitchens, flooring, electricals, water purifiers, and smart home appliances, covering everything from pre-installation requirements to post-purchase maintenance and warranty services. Through its SaaS platform, Wiffy enables streamlined workflow management and real-time service tracking, while its trained professional network operates across 60+ cities in India, serving over 100 clients, including IKEA, Hettich, Livspace, HomeLane, Amazon, and Unilever. By bringing skilled talent, technology, and service execution together, Wiffy is building the infrastructure for reliable home improvement services across India.",
     founders: "Vikram Sharma · Deepanshu Goel",
     founderLinkedins: {
       "Vikram Sharma": "https://www.linkedin.com/in/vikram-sharma-wify/",
       "Deepanshu Goel": "https://www.linkedin.com/in/deepanshu-goel/",
     },
     problem:
-      "Indian residential clusters rely on informal messaging groups and trust networks without an enterprise-grade platform to coordinate local commerce.",
+      "India's home improvement market is growing, but the last-mile service infrastructure remains fragmented and underdeveloped. Wiffy addresses this gap by building an organised, full-stack network of trained service professionals that connects consumer brands with reliable on-ground execution.",
     whyInvested:
-      "Hyperlocal services succeed only when founders master street-level execution. The Wiffy team proved their trust-first product instincts by scaling neighborhood by neighborhood rather than burning capital on untargeted marketing. By building reliable service delivery that residential communities trust, they established defensibility where previous models failed.",
+      "that Wify had a strong business model and addresses the pain points of the home improvement and furnishing space, which was hitherto not addressed by any company.We were drawn to its approach of solving multiple structural inefficiencies together — from technician skill gaps and inconsistent service quality to poor worker incentives and fragmented after-sales support. By combining workforce training, technology-enabled coordination and standardised service delivery, Wiffy is building the operational infrastructure that allows brands to scale across geographies while creating more sustainable opportunities for service professionals.",
     convictionPoints: [
       "Community-first product loop with organic growth in launch neighborhoods",
       "Low CAC through trust-based referral mechanics",
@@ -1124,15 +1116,16 @@ export const companies: Company[] = [
     tagline: "Navigating every learner to mastery.",
     oneLiner: "AI software enabling personalized healthcare, and learning across K-12 & higher-ed",
     description:
-      "Gooru is US-based deep-tech AI software that acts as a GPS for personalized learning, using learning data to personalise instruction for individual students. Its navigator maps competencies, identifies gaps, and routes learners along adaptive pathways, while giving educators visibility into progress. The platform is used by schools, districts, governments, and non-profits across multiple countries. An open, standards-based approach to learning content and competency mapping differentiates Gooru within the adaptive learning and public education technology category.",
-    founders: "Prasad Ram (Founder & CEO, ex-Google)",
+      "Gooru is an AI-powered education technology company building personalised learning solutions that adapt to the unique needs of every learner. Built on 12 years of research in learning personalisation, its technology acts as a “GPS for learning”, mapping student competencies, identifying learning gaps, and creating adaptive learning pathways based on individual progress. Through its Gooru Navigator Suite, Gooru Insights, and MyGooru Learnbot, the company enables personalised instruction, learning analytics, and AI-powered academic support across K-12 education, higher education, professional learning, and skills development. With a focus on making personalised learning accessible across diverse educational environments, Gooru serves institutions and learning solution providers across the US, India, and MENA regions. The company onboarded 13 clients in its first year of operations, including The Hong Kong Polytechnic University, Lernerr, Merck, and Global Learning.",
+    founders: "Prasad Ram (Founder & CEO, ex-Google) · Srinivasan HP",
     founderLinkedins: {
       "Prasad Ram": "https://www.linkedin.com/in/prasad-ram-2615024/",
+      "Srinivasan HP": "https://www.linkedin.com/in/hpsrini/",
     },
     problem:
       "One-size-fits-all classrooms fail students across diverse learning speeds. Individualized instruction remained a research prototype rather than a deployable public tool.",
     whyInvested:
-      "Population-scale educational technology requires rare engineering capability. Prasad combines Google-scale technical architecture with educator patience. Gooru chose open standards, institutional research partnerships, and public-sector integrations long before adaptive learning became popular. That decade of infrastructure investment now reaches millions of students globally.",
+      "Gooru is making personalised learning accessible at scale, particularly across underserved education systems. Built on 12 years of research at Navigator Labs, its technology combines adaptive learning, AI-powered tutoring and real-time learning analytics to address gaps in traditional education. Its three offerings — Gooru Navigator, Insights and SwiftChat — serve students, educators and institutions through a unified learning ecosystem. Early traction, including 13 clients in its first year and adoption across multiple institutions, demonstrates demand for its solutions. We were particularly convinced by the founders' deep technical expertise, research-led approach and ability to build technology for large-scale public education systems.",
     convictionPoints: [
       "Open-source Learning Navigator adopted across the US, India and Africa",
       "Founder-led team with Stanford, Google and open-education pedigree",
@@ -1188,15 +1181,15 @@ export const companies: Company[] = [
     tagline: "Tech-enabled fast-fashion outsourcing for large brands.",
     oneLiner: "Fashion-Tech company with its own D2C apparel brand “Maison X”",
     description:
-      "Thimblerr is a platform for tech-enabled fast-fashion outsourcing for large brands, connecting apparel brands with verified manufacturing partners. It digitises sourcing, sampling, production tracking, and quality management, giving brands visibility into order status across a distributed supplier base. Customers include emerging and established apparel brands seeking reliable capacity without building in-house sourcing teams. By vetting manufacturers and managing production workflows on a single platform, Thimblerr addresses fragmentation and opacity in the garment manufacturing and supply chain category.\n\nMaison X is an Indian direct-to-consumer clothing brand operated by Thimblerr Commerce and Technology Private Limited. Founded in 2022 and based in Gurgaon by Piyush Jalan, it sells everyday essentials—such as linen shirts, cotton tees, polos, crewnecks, and women's wear—crafted from mill fabrics without luxury brand markups.",
+      "Thimbler is building a tech-enabled fast-fashion supply chain platform that connects apparel brands with a network of manufacturing partners, bringing design, sampling, sourcing, and production under one integrated ecosystem. Its in-house design and sampling capabilities leverage internet-driven trend discovery to deliver ready samples within 7 days, helping brands reduce design-to-production timelines from the traditional 180 days to just 30–60 days. By connecting manufacturers with consistent business opportunities and improving factory capacity utilisation, Thimbler serves brands across fast fashion, D2C, traditional fashion, and e-commerce segments. With 23 clients onboarded, including Soulful Store, Myntra, SNITCH, Being Human, and HRX, the company is working to make fashion manufacturing faster, more connected, and more responsive to evolving consumer trends.",
     founders: "Piyush Jalan",
     founderLinkedins: {
       "Piyush Jalan": "https://www.linkedin.com/in/pjalan/",
     },
     problem:
-      "India's 60M+ MSMEs form the backbone of apparel manufacturing, yet struggle with fragmented order visibility and working capital delays.",
+      "Traditional fashion supply chains are fragmented and inefficient, leading to production delays, higher costs, poor coordination, and underutilised factory capacity.",
     whyInvested:
-      "Underwriting apparel supply chains requires operational grounding in factory workflows. The Thimblerr founders lived this reality before building their software platform. Their combination of manufacturing tracking and disciplined credit evaluation matches our focus on embedded B2B infrastructure. They prioritize underwriting quality over premature scale, bringing risk discipline to a critical industrial sector.",
+      "Thimblerr addresses a significant gap in India's fast-fashion ecosystem, where brands have limited access to agile manufacturing partners. Its vertically integrated, technology-driven supply chain reduces design-to-production timelines from 180 days to 30–60 days. The company creates value on both sides by helping brands respond faster to trends while improving factory capacity utilisation. Its strong traction, with nearly 19x revenue growth from FY24 to FY25 and 23 clients, including The Souled Store, Myntra, HRX and SNITCH, validates its value proposition. We were also convinced by the founders' entrepreneurial experience, strong industry understanding and capable execution team.",
     convictionPoints: [
       "Operates Maison X — D2C essentials brand crafted directly from mill fabrics",
       "Platform-embedded distribution with low CAC and high commercial intent",
@@ -1270,7 +1263,7 @@ export const companies: Company[] = [
     tagline: "Furniture designed for how kids actually live.",
     oneLiner: "Vertically integrated, omni-channel brand offering customizable Kids furniture & décor",
     description:
-      "Boingg! is an internet-first brand offering kids' furniture and decor, designing for young families. Its product range spans beds, storage, study and play furniture, and décor built around child safety, durability, and space-efficient design for urban homes. The brand sells directly to consumers online and through marketplace channels. A design language and safety standard built specifically for children, rather than scaled-down adult furniture, differentiates Boingg! within the D2C kids' furniture and home category.",
+      "Boingg! is building a specialised direct-to-consumer furniture brand focused on creating customisable, child-safe furniture for children aged 2–12. With in-house manufacturing in Gurgaon, the company offers a portfolio of approximately 900 products across 25 categories, spanning beds, storage, study furniture, nursery essentials, and décor. Its customisation-led approach allows parents to tailor furniture to their children's changing needs, with choices across colours and sizes. Through its own website, experience stores, and online marketplaces, Boingg! combines specialised product design with nationwide delivery, home installation, and a five-year warranty against manufacturing defects. By bringing design, manufacturing, and customer experience together under one brand, Boingg! is building a differentiated presence in India's largely unorganised children's furniture market.",
     founders: "Dhruvan Barar",
     founderLinkedins: {
       "Dhruvan Barar": "https://www.linkedin.com/in/dhruvan-barar-6b171417/",
@@ -1341,7 +1334,7 @@ export const companies: Company[] = [
     tagline: "Cross-border trade, end to end.",
     oneLiner: "AI-driven, end-to-end cross-border supply chain platform tech-enabling imports & exports",
     description:
-      "Hexalog is an end-to-end import-export management platform for Indian brands and businesses trading across borders. It digitises procurement, supplier management, logistics coordination, documentation, and compliance in a single workflow, replacing the spreadsheets and intermediaries that typically govern cross-border trade. Its customers are exporters, importers, and brands scaling into international markets. By combining software with operational support across the trade lifecycle, Hexalog differentiates itself within the cross-border trade and logistics technology category.",
+      "Hexalog is building an integrated cross-border logistics platform that simplifies the complexities of import-export trade. By bringing freight forwarding, first-mile pickup, warehousing, customs clearance, and last-mile transportation under one roof, it acts as a single point of contact for businesses navigating international supply chains. Its model replaces fragmented processes, multiple intermediaries, and manual coordination with a more streamlined, end-to-end approach. With a vision to build an AI-led Fourth-Party Logistics (4PL) orchestrator, Hexalog is developing a technology platform designed to enable smarter demand-supply matching, automated workflows, and real-time supply chain visibility. As of FY25, the company serves approximately 60 clients, including HONOR, Freakins, Frido, Include, NEWME, and sugar.fit.",
     founders: "Dibyanshu Tripathi · Utkarsh Tripathi · Vineet Malik · Shobhit Singh",
     founderLinkedins: {
       "Dibyanshu Tripathi": "https://www.linkedin.com/in/dibyanshutripathi/",
@@ -1352,7 +1345,7 @@ export const companies: Company[] = [
     problem:
       "Cross-border freight still depends on manual spreadsheets and outdated software. Freight forwarders lose operational margin on avoidable documentation errors.",
     whyInvested:
-      "Freight forwarding involves complex operational bottlenecks that only hands-on operators can solve. The Hexalog founders paired logistics operations experience with modern software design. They are building the operating system for cross-border trade across India and the GCC, earning long-term enterprise contracts by automating critical customs and freight workflows.",
+      "Hexalog has its potential to transform India's fragmented cross-border logistics industry through a technology-led orchestration model. Its integrated platform addresses longstanding inefficiencies around shipment visibility, documentation, freight coordination, and customs clearance in a traditionally opaque industry. We were particularly drawn to its strong founding team, bringing together complementary expertise across e-commerce logistics, freight forwarding, customs, and technology. Its early traction, with ₹380 crore in GMV, ₹31.3 crore in revenue, and 60+ clients in its first year of commercial operations, demonstrates strong market demand. With the growing digitisation of global trade and an underserved SME exporter segment, Hexalog is positioned to build a scalable technology layer for cross-border supply chains.",
     convictionPoints: [
       "Modern, mobile-first UX in a legacy-software category",
       "Fast-growing customer base across India and the GCC",

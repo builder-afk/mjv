@@ -2,7 +2,7 @@ import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { ArrowRight, ArrowUpRight, ChevronDown, X } from "lucide-react";
 import mountFooterWatermark from "@/assets/mount-footer-watermark.png";
-import mountJudiNavLogo from "@/assets/Mountjudilogo-nav.png";
+import mountJudiNavLogo from "@/assets/Mountjudilogo-nav.jpg";
 import faviconIcon from "@/assets/favicon.png";
 
 const nav = [
@@ -50,9 +50,8 @@ const nav = [
     label: "About",
     sections: [
       { id: "about-hero", label: "Why MJV Exists" },
-      { id: "capital-conviction-character", label: "Capital, Conviction, Character" },
       { id: "investment-thesis", label: "Core Pillars" },
-      { id: "value-system", label: "Mount Judi Value System" },
+      { id: "value-system", label: "MJV Principles" },
     ],
   },
   {
@@ -153,28 +152,36 @@ export function SiteHeader() {
   }, [mobileOpen]);
 
   useEffect(() => {
+    let rafId = 0;
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      const delta = currentScrollY - lastScrollY.current;
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        const currentScrollY = window.scrollY;
+        const delta = currentScrollY - lastScrollY.current;
 
-      setScrolled(currentScrollY > 10);
+        setScrolled(currentScrollY > 10);
 
-      // Always show when near the very top of the page
-      if (currentScrollY <= 20) {
-        setVisible(true);
-      } else if (delta > 8 && currentScrollY > 80) {
-        // Scrolling down -> hide navbar
-        setVisible(false);
-      } else if (delta < -8) {
-        // Scrolling up -> reveal navbar
-        setVisible(true);
-      }
+        // Always show when near the very top of the page
+        if (currentScrollY <= 20) {
+          setVisible(true);
+        } else if (delta > 8 && currentScrollY > 80) {
+          // Scrolling down -> hide navbar
+          setVisible(false);
+        } else if (delta < -8) {
+          // Scrolling up -> reveal navbar
+          setVisible(true);
+        }
 
-      lastScrollY.current = currentScrollY;
+        lastScrollY.current = currentScrollY;
+      });
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   const isVisible = visible || mobileOpen;
@@ -195,6 +202,8 @@ export function SiteHeader() {
             <img
               src={mountJudiNavLogo}
               alt="Mount Judi Ventures"
+              fetchPriority="high"
+              decoding="async"
               className="h-14 sm:h-[68px] w-auto object-contain mix-blend-multiply transition-transform duration-200 group-hover:scale-[1.02]"
             />
           </Link>
@@ -391,6 +400,8 @@ export function SiteFooter({ hideCta = false }: { hideCta?: boolean } = {}) {
           src={mountFooterWatermark}
           alt=""
           aria-hidden="true"
+          loading="lazy"
+          decoding="async"
           className="w-full max-w-[1900px] min-w-[1300px] h-[520px] sm:h-[640px] md:h-[740px] lg:h-[840px] object-contain object-bottom translate-y-3 sm:translate-y-4"
         />
       </div>
@@ -500,7 +511,7 @@ export function SiteFooter({ hideCta = false }: { hideCta?: boolean } = {}) {
                   <ul className="space-y-3 font-sans text-xs sm:text-[13px] text-neutral-700">
                     <li><Link to="/portfolio" className="hover:text-black transition-colors">Active Portfolio</Link></li>
                     <li><Link to="/perspective" className="hover:text-black transition-colors">Perspectives</Link></li>
-                    <li><Link to="/funds" className="hover:text-black transition-colors">Fund I &amp; II</Link></li>
+                    <li><Link to="/funds" className="hover:text-black transition-colors">Funds</Link></li>
                     <li><Link to="/contact" className="hover:text-black transition-colors">Submit Pitch</Link></li>
                   </ul>
                 </div>
@@ -641,6 +652,8 @@ export function SiteFooter({ hideCta = false }: { hideCta?: boolean } = {}) {
               src={faviconIcon}
               alt="Mount Judi ship emblem"
               aria-hidden="true"
+              loading="lazy"
+              decoding="async"
               className="w-7 sm:w-11 md:w-16 lg:w-20 xl:w-24 h-auto object-contain -mt-1.5 sm:-mt-3 md:-mt-5 lg:-mt-7 xl:-mt-8 ml-1.5 sm:ml-2.5 md:ml-3 shrink-0 pointer-events-none select-none"
             />
           </div>

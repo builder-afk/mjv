@@ -164,7 +164,7 @@ function CompanyPage() {
 
               {/* Editorial Tagline */}
               <p className="mt-5 font-sans font-normal text-xl sm:text-2xl md:text-[26px] text-neutral-700 max-w-3xl leading-snug border-l-2 border-[#036089]/60 pl-4 py-0.5">
-                &ldquo;{c.oneLiner || c.tagline}&rdquo;
+                {c.oneLiner || c.tagline}
               </p>
 
               {/* Quick Web & Social Links */}
@@ -602,7 +602,7 @@ function CompanyPage() {
               <div>
                 <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#036089] font-bold mb-3">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#036089]" />
-                  <span>04 // Scale &amp; Traction</span>
+                  <span>Scale &amp; Traction</span>
                 </div>
                 <div className="rounded-2xl bg-white border border-neutral-200/90 border-l-4 border-l-[#036089] p-6 sm:p-8 shadow-2xs">
                   <div className="flex items-center gap-2 font-display font-bold text-lg sm:text-xl text-neutral-950 mb-3">
@@ -618,39 +618,25 @@ function CompanyPage() {
               </div>
             )}
 
-            {/* 05 // KEY ACHIEVEMENTS / CONVICTION POINTS */}
-            {(() => {
-              const points = c.keyAchievements ?? c.convictionPoints;
-              if (!points || points.length === 0) return null;
-              return (
-                <div>
-                  <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#036089] font-bold mb-3">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#036089]" />
-                    <span> {c.keyAchievements ? "Key Achievements" : "Conviction Points"}</span>
-                  </div>
-                  <h3 className="font-display font-bold text-xl sm:text-2xl text-neutral-950 mb-5 tracking-tight">
-                    Operating Milestones &amp; Proof Points
-                  </h3>
-                  <ul className="grid sm:grid-cols-2 gap-4">
-                    {points.map((p: string, i: number) => (
-                      <li
-                        key={p}
-                        className="rounded-2xl border border-neutral-200/90 bg-white p-5 sm:p-6 shadow-2xs hover:shadow-xs hover:border-neutral-300 transition-all flex flex-col justify-between"
-                      >
-                        <div className="flex items-start gap-3">
-                          <span className="w-6 h-6 rounded-md bg-[#036089]/10 text-[#036089] flex items-center justify-center font-mono text-[11px] font-bold shrink-0 mt-0.5">
-                            {String(i + 1).padStart(2, "0")}
-                          </span>
-                          <p className="font-sans text-xs sm:text-sm leading-relaxed text-neutral-800 font-medium">
-                            {p}
-                          </p>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
+            {/* 05 // KEY DISRUPTION (If Defined) */}
+            {c.keyDisruption && (
+              <div>
+                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#036089] font-bold mb-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#036089]" />
+                  <span>Conviction Points</span>
                 </div>
-              );
-            })()}
+                <h3 className="font-display font-bold text-xl sm:text-2xl text-neutral-950 mb-5 tracking-tight">
+                  Key Disruption
+                </h3>
+                <div className="rounded-2xl border border-neutral-200/90 bg-white p-6 sm:p-7 shadow-2xs">
+                  <div className="font-sans text-sm sm:text-base leading-relaxed text-neutral-800 space-y-3">
+                    {c.keyDisruption.split("\n\n").map((paragraph, i) => (
+                      <p key={i}>{paragraph}</p>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
 
             {/* 06 // FOUNDING LEADERSHIP */}
             {(() => {
@@ -688,7 +674,7 @@ function CompanyPage() {
                                 {name}
                               </span>
                               <span className="font-mono text-[11px] text-neutral-500 font-medium block mt-0.5">
-                                Co-Founder - Leadership
+                                Founder - Leadership
                               </span>
                             </div>
                             <span className="px-3 py-1.5 rounded-full bg-neutral-100 font-mono text-[10px] uppercase tracking-wider text-neutral-800 group-hover:bg-[#036089] group-hover:text-white transition-all inline-flex items-center gap-1 font-bold shrink-0 border border-neutral-200 group-hover:border-[#036089]">

@@ -2,12 +2,12 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState, type TransitionEvent } from "react";
 import { Check, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 
-import loFoodsFounder from "@/assets/founders/Hexalog Reliability Quote Poster.png";
+import loFoodsFounder from "@/assets/founders/Hexalog Reliability Quote Poster.jpg";
 import basecareFounder from "@/assets/founders/arpita.avif";
-import careFounder from "@/assets/founders/care.png";
+import careFounder from "@/assets/founders/care.jpg";
 import dilFoodsFounder from "@/assets/founders/staqu.jpeg";
 import skyeAirFounder from "@/assets/founders/skyeair.jpeg";
-import proteinChefImage from "@/assets/founders/Lofoods.png";
+import proteinChefImage from "@/assets/founders/Lofoods.jpg";
 
 type Founder = {
   name: string;
@@ -86,6 +86,7 @@ function FounderPhotoCard({ founder, height }: { founder: Founder; height: strin
       <img
         src={founder.image}
         alt={`${founder.name}, ${founder.role} of ${founder.company}`}
+        loading="lazy"
         decoding="async"
         className={`w-full h-full object-cover ${founder.imagePosition || "object-top"} group-hover:scale-105 transition-transform duration-700`}
       />
@@ -325,10 +326,10 @@ function PartTwoDeck() {
 const DECK_COUNT = 2;
 const SLIDE_DURATION_MS = 550;
 const SLIDES = [
-  { key: "prev-clone", Component: PartTwoDeck },
-  { key: "deck-1", Component: PartOneDeck },
-  { key: "deck-2", Component: PartTwoDeck },
-  { key: "next-clone", Component: PartOneDeck },
+  { key: "prev-clone", Component: PartOneDeck },
+  { key: "deck-1", Component: PartTwoDeck },
+  { key: "deck-2", Component: PartOneDeck },
+  { key: "next-clone", Component: PartTwoDeck },
 ] as const;
 
 const NAV_BUTTON_CLASS =

@@ -329,6 +329,8 @@ function TeamPage() {
                           <img
                             src={gp.photo}
                             alt={gp.name}
+                            loading="lazy"
+                            decoding="async"
                             className={
                               isLogo
                                 ? "h-full w-full object-contain p-2"
@@ -400,6 +402,8 @@ function TeamPage() {
                         <img
                           src={advisor.photo}
                           alt={advisor.name}
+                          loading="lazy"
+                          decoding="async"
                           className="h-full w-full object-cover object-top rounded-lg"
                         />
                       </div>

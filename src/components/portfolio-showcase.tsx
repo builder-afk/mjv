@@ -8,7 +8,7 @@ import staquLogo from "@/assets/logos/staqu.webp";
 import dilFoodsLogo from "@/assets/logos/dil-foods.webp";
 import convegeniusLogo from "@/assets/logos/convegenius.webp";
 import loFoodsLogo from "@/assets/logos/lo-foods.webp";
-import internshalaLogo from "@/assets/logos/internshala-zoomed.png";
+import internshalaLogo from "@/assets/logos/internshala-zoomed.jpg";
 import freshtohomeLogo from "@/assets/logos/freshtohome.webp";
 
 import skyeAirFounder from "@/assets/press/inc42-a82a6a8fdf.webp";

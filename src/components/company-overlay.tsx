@@ -149,7 +149,7 @@ export function CompanyOverlay({
             </h2>
 
             <p className="mt-4 font-sans font-normal text-xl sm:text-2xl text-[var(--ink-muted)] leading-relaxed">
-              &ldquo;{company.oneLiner || company.tagline}&rdquo;
+              {company.oneLiner || company.tagline}
             </p>
 
             {company.description && (

@@ -42,7 +42,25 @@ export default {
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      const finalResponse = await normalizeCatastrophicSsrResponse(response);
+
+      // Edge-cache successful GET/HEAD HTML responses on Cloudflare while keeping browser revalidation fresh.
+      if (
+        (request.method === "GET" || request.method === "HEAD") &&
+        finalResponse.status === 200 &&
+        !finalResponse.headers.has("cache-control") &&
+        (finalResponse.headers.get("content-type") ?? "").includes("text/html")
+      ) {
+        const headers = new Headers(finalResponse.headers);
+        headers.set("cache-control", "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400");
+        return new Response(finalResponse.body, {
+          status: finalResponse.status,
+          statusText: finalResponse.statusText,
+          headers,
+        });
+      }
+
+      return finalResponse;
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {

@@ -8,7 +8,7 @@ import basecareFounder from "@/assets/founders/4basecare.jpeg";
 import staquFounder from "@/assets/founders/staqu.jpeg";
 import dilFoodsFounder from "@/assets/founders/arpita.avif";
 import convegeniusFounder from "@/assets/portfolio/convegenius.jpg";
-import loFoodsFounder from "@/assets/founders/Lofoods.png";
+import loFoodsFounder from "@/assets/founders/Lofoods.jpg";
 import innaccelFounder from "@/assets/founders/inaccel.jpeg";
 import rubickaiFounder from "@/assets/founders/invest-founder-deeptech.png";
 import sprwFounder from "@/assets/founders/sprobotics.jpeg";
@@ -16,20 +16,20 @@ import internshalaFounder from "@/assets/portfolio/sarvesh.jpeg";
 import upgradFounder from "@/assets/ronnie.png";
 import freshtohomeFounder from "@/assets/portfolio/freshtohome.jpg";
 import wiffyFounder from "@/assets/portfolio/wiffy.jpg";
-import gooruFounder from "@/assets/portfolio/Gooru_ A GPS for Learning.png";
+import gooruFounder from "@/assets/portfolio/Gooru_ A GPS for Learning.jpg";
 import thimblerrFounder from "@/assets/portfolio/thimblerr.jpg";
 import boinggFounder from "@/assets/portfolio/boingg.jpg";
-import hexalogFounder from "@/assets/founders/Hexalog Reliability Quote Poster.png";
-import extramileFounder from "@/assets/founders/extramile.png";
+import hexalogFounder from "@/assets/founders/Hexalog Reliability Quote Poster.jpg";
+import extramileFounder from "@/assets/founders/extramile.jpg";
 
 import ankitKumarImg from "@/assets/perspectives/AnkitKumar.jpg";
-import deepanshuImg from "@/assets/perspectives/Deepanshu.png";
-import vikramImg from "@/assets/perspectives/Vikram.png";
+import deepanshuImg from "@/assets/perspectives/Deepanshu.jpg";
+import vikramImg from "@/assets/perspectives/Vikram.jpg";
 import anuragImg from "@/assets/perspectives/anurag.jpeg";
 import atulImg from "@/assets/perspectives/atul.jpeg";
 import chandanImg from "@/assets/perspectives/chandan.png";
 import dibyanshuImg from "@/assets/perspectives/dibyanshu.jpeg";
-import eshanImg from "@/assets/perspectives/eshan.png";
+import eshanImg from "@/assets/perspectives/eshan.jpg";
 import hiteshImg from "@/assets/perspectives/hitesh.jpg";
 import jairajImg from "@/assets/perspectives/jairaj.jpeg";
 import kiranImg from "@/assets/perspectives/kiran.jpeg";
@@ -38,11 +38,13 @@ import mathewImg from "@/assets/perspectives/mathew.jpeg";
 import mayankImg from "@/assets/perspectives/mayank.jpeg";
 import pankajImg from "@/assets/perspectives/pankaj.jpeg";
 import prasadImg from "@/assets/perspectives/prasad.jpg";
+import rajanImg from "@/assets/perspectives/rajan.jpg";
 import ronnieImg from "@/assets/perspectives/ronnie.jpg";
 import shanImg from "@/assets/perspectives/shan.jpeg";
 import shashankImg from "@/assets/perspectives/shashank.jpeg";
 import shobhitImg from "@/assets/perspectives/shobhit.jpeg";
 import sirajImg from "@/assets/perspectives/siraj.jpg";
+import srinivasanImg from "@/assets/perspectives/srinivasan.jpeg";
 import snehaImg from "@/assets/perspectives/sneha.jpeg";
 import sudarshanImg from "@/assets/perspectives/sudarshan.jpeg";
 import utkarshImg from "@/assets/perspectives/utkarsh.png";
@@ -57,7 +59,7 @@ import loFoodsLogo from "@/assets/logos/lo-foods.webp";
 import innaccelLogo from "@/assets/logos/innaccel.webp";
 import rubickaiLogo from "@/assets/logos/rubickai.webp";
 import sprwLogo from "@/assets/logos/sprw.webp";
-import internshalaLogo from "@/assets/logos/internshala-new.webp";
+import internshalaLogo from "@/assets/logos/internshala-new.jpg";
 import upgradLogo from "@/assets/upgrad-trimmed.webp";
 import freshtohomeLogo from "@/assets/logos/freshtohome.webp";
 import wiffyLogo from "@/assets/logos/wiffy.webp";
@@ -69,7 +71,7 @@ import extramileLogo from "@/assets/logos/extramile.webp";
 import freshleafLogo from "@/assets/logos/freshleaf.svg";
 import sandowitchLogo from "@/assets/logos/sandowitch_logo.jpeg";
 import flawsomeLogo from "@/assets/logos/flawsome_xleap_care_logo.jpeg";
-import balkiratImg from "@/assets/founders/balkirat.png";
+import balkiratImg from "@/assets/founders/balkirat.jpg";
 import muneetImg from "@/assets/founders/muneet.jpeg";
 import vivekPrabhakarImg from "@/assets/founders/vivekprabhakar.jpeg";
 import ranukImg from "@/assets/founders/ranuk.webp";
@@ -94,7 +96,7 @@ export const Route = createFileRoute("/perspective")({
 export interface FounderProfile {
   name: string;
   role: string;
-  image: string;
+  image?: string;
   linkedin?: string;
 }
 
@@ -271,7 +273,7 @@ export const perspectivesData: PerspectiveStory[] = [
     title: "Why we invested in InnAccel Technologies",
     sector: "Healthcare",
     year: "2019",
-    founder: "Siraj Dhanani, Founder & CEO",
+    founder: "Siraj Dhanani · Nitesh Kumar Jangir · Vijayarajan Alagumalai, Co-Founders",
     rationale:
       "Frugal medtech is a decade-long game, and the InnAccel founders have the exact temperament for it - Stanford Biodesign training, deep clinical fieldwork, and a patents-first discipline. Their willingness to build slowly and correctly for the next billion patients is why we backed them. Very few Indian teams have shown they can carry a medical device from clinical insight through regulatory approvals to manufacturing at cost points that district hospitals can actually afford - InnAccel has done it repeatedly. That platform of engineering, clinical, and regulatory muscle is the compounding asset we're investing behind.",
     pillars: [
@@ -290,6 +292,12 @@ export const perspectivesData: PerspectiveStory[] = [
         name: "Nitesh Kumar Jangir",
         role: "Co-Founder",
         image: innaccelFounder,
+      },
+      {
+        name: "Vijayarajan Alagumalai",
+        role: "Co-Founder",
+        image: rajanImg,
+        linkedin: "https://www.linkedin.com/in/avrprofile/",
       },
     ],
     founderImage: sirajImg,
@@ -731,7 +739,7 @@ export const perspectivesData: PerspectiveStory[] = [
     title: "Why we invested in Gooru",
     sector: "EdTech",
     year: "2020",
-    founder: "Prasad Ram, Founder & CEO",
+    founder: "Prasad Ram & Srinivasan HP, Co-Founders",
     rationale:
       "Population-scale edtech is one of the hardest things to build, and Prasad brings a rare stack for it - Google-scale engineering, an educator's patience, and the humility to build in the open with school systems. That founder profile is why Gooru is now deployed to millions of learners globally. Gooru chose the harder path of open standards, research partnerships, and public-sector adoption long before AI made personalisation a headline. That decade of quiet infrastructure work is now compounding - and backing a founder who built the roads before the traffic is exactly our kind of bet.",
     pillars: [
@@ -745,6 +753,12 @@ export const perspectivesData: PerspectiveStory[] = [
         name: "Prasad Ram",
         role: "Founder & CEO",
         image: prasadImg,
+      },
+      {
+        name: "Srinivasan HP",
+        role: "Co-Founder",
+        image: srinivasanImg,
+        linkedin: "https://www.linkedin.com/in/hpsrini/",
       },
     ],
     founderImage: prasadImg,
@@ -1238,19 +1252,30 @@ export function PerspectivesPage() {
                             aria-label={`${founder.name} LinkedIn Profile`}
                             className="w-[calc(50%-10px)] sm:w-[160px] md:w-[180px] group shrink-0 text-center block cursor-pointer"
                           >
-                            <div className="aspect-square w-full rounded-full overflow-hidden bg-neutral-100 border-2 border-neutral-200/90 mb-3 relative shadow-xs group-hover:border-[#036089] group-hover:shadow-md transition-all duration-300">
-                              <img
-                                src={founder.image}
-                                alt={founder.name}
-                                loading="lazy"
-                                className={`w-full h-full transition-transform duration-500 group-hover:scale-105 ${
-                                  item.id === "internshala"
-                                    ? "object-cover object-top"
-                                    : item.id === "boingg"
-                                      ? "object-cover object-[center_25%]"
-                                      : "object-cover object-center"
-                                }`}
-                              />
+                            <div className="aspect-square w-full rounded-full overflow-hidden bg-neutral-100 border-2 border-neutral-200/90 mb-3 relative shadow-xs group-hover:border-[#036089] group-hover:shadow-md transition-all duration-300 flex items-center justify-center">
+                              {founder.image ? (
+                                <img
+                                  src={founder.image}
+                                  alt={founder.name}
+                                  loading="lazy"
+                                  className={`w-full h-full transition-transform duration-500 group-hover:scale-105 ${
+                                    item.id === "internshala"
+                                      ? "object-cover object-top"
+                                      : item.id === "boingg"
+                                        ? "object-cover object-[center_25%]"
+                                        : "object-cover object-center"
+                                  }`}
+                                />
+                              ) : (
+                                <span className="font-display font-black text-2xl sm:text-3xl text-[#036089] tracking-tight select-none">
+                                  {founder.name
+                                    .split(/\s+/)
+                                    .filter(Boolean)
+                                    .slice(0, 2)
+                                    .map((part) => part[0]?.toUpperCase())
+                                    .join("")}
+                                </span>
+                              )}
                             </div>
                             <div className="font-display font-bold text-base sm:text-lg text-neutral-950 leading-snug group-hover:text-[#036089] transition-colors inline-flex items-center justify-center gap-1">
                               <span>{founder.name}</span>

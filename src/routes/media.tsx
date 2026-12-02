@@ -8,8 +8,8 @@ import {
 import { companies, type Company } from "../lib/portfolio-data";
 import { PortfolioNewsScrollytelling } from "@/components/portfolio-scrollytelling";
 import { formatMmmYy } from "@/lib/utils";
-import skyeairWebp from "@/assets/skyeair.webp";
-import billPng from "@/assets/bill.png";
+import skyeairWebp from "@/assets/skyeair.jpg";
+import billPng from "@/assets/bill.jpg";
 import narayanJpg from "@/assets/narayan.jpg";
 
 const PORTFOLIO_ACTION_IMAGES = [
@@ -302,6 +302,8 @@ function MediaPage() {
                       key={img.alt}
                       src={img.src}
                       alt={img.alt}
+                      loading={idx === 0 ? "eager" : "lazy"}
+                      decoding="async"
                       className={`absolute inset-0 w-full h-full object-cover ${img.objectClass} transition-all duration-500 group-hover:scale-[1.02] ${idx === actionIndex
                           ? "opacity-100 z-10"
                           : "opacity-0 z-0 pointer-events-none"
