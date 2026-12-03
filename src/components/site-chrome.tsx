@@ -5,17 +5,45 @@ import mountFooterWatermark from "@/assets/mount-footer-watermark.png";
 import mountJudiNavLogo from "@/assets/Mountjudilogo-nav.jpg";
 import faviconIcon from "@/assets/favicon.png";
 
-const nav = [
+type NavRoute =
+  | "/"
+  | "/portfolio"
+  | "/thesis"
+  | "/funds"
+  | "/team"
+  | "/about"
+  | "/media"
+  | "/contact";
+
+type PortfolioFundSearch = { fund?: "ALL" | "MJIGF" | "MJIMF" };
+
+type NavSection = {
+  id: string;
+  label: string;
+  search?: PortfolioFundSearch;
+};
+
+const nav: readonly {
+  to: NavRoute;
+  label: string;
+  sections: readonly NavSection[];
+}[] = [
   {
     to: "/",
     label: "Home",
-    sections: [],
+    sections: [
+      { id: "home-hero", label: "Overview" },
+      { id: "home-stats", label: "Portfolio Corridor" },
+      { id: "founder-voices", label: "Founder Voices" },
+    ],
   },
   {
     to: "/portfolio",
     label: "Portfolio",
     sections: [
-      { id: "portfolio-directory", label: "All Companies" },
+      { id: "portfolio-directory", label: "All Companies", search: {} },
+      { id: "portfolio-directory", label: "MJIGF", search: { fund: "MJIGF" } },
+      { id: "portfolio-directory", label: "MJIMF", search: { fund: "MJIMF" } },
     ],
   },
   {
@@ -67,9 +95,7 @@ const nav = [
     label: "Contact",
     sections: [],
   },
-] as const;
-
-type NavRoute = (typeof nav)[number]["to"];
+];
 
 function scrollToSectionId(id: string) {
   const el = document.getElementById(id);
@@ -98,14 +124,23 @@ export function SiteHeader() {
   }, []);
 
   const handleSectionClick = useCallback(
-    (to: NavRoute, sectionId: string) => {
+    (to: NavRoute, section: NavSection) => {
       setOpenMenu(null);
       setMobileOpen(false);
-      if (location.pathname === to && !location.searchStr) {
-        window.history.replaceState(null, "", `${to}#${sectionId}`);
-        scrollToSectionId(sectionId);
+      if (to === "/portfolio" && section.search !== undefined) {
+        const isSamePath = location.pathname === "/portfolio";
+        void navigate({ to: "/portfolio", search: section.search, hash: section.id }).then(() => {
+          if (isSamePath) {
+            window.requestAnimationFrame(() => scrollToSectionId(section.id));
+          }
+        });
+      } else if (location.pathname === to && !location.searchStr) {
+        window.history.replaceState(null, "", `${to}#${section.id}`);
+        scrollToSectionId(section.id);
       } else {
-        navigate({ to, hash: sectionId });
+        void navigate({ to, hash: section.id }).then(() => {
+          window.requestAnimationFrame(() => scrollToSectionId(section.id));
+        });
       }
     },
     [location.pathname, location.searchStr, navigate],
@@ -116,7 +151,7 @@ export function SiteHeader() {
     const hash = location.hash?.replace(/^#/, "");
     if (!hash) return;
     let attempts = 0;
-    const maxAttempts = 10;
+    const maxAttempts = 18;
     let timer = 0;
 
     const tryScroll = () => {
@@ -254,9 +289,9 @@ export function SiteHeader() {
                           <div className="flex flex-col gap-0.5">
                             {n.sections.map((section) => (
                               <button
-                                key={section.id}
+                                key={`${section.id}-${section.label}`}
                                 type="button"
-                                onClick={() => handleSectionClick(n.to, section.id)}
+                                onClick={() => handleSectionClick(n.to, section)}
                                 className="w-full text-left px-3 py-2 rounded-lg font-sans text-[13px] font-medium text-neutral-700 hover:bg-[#f0f8ff] hover:text-[#036089] transition-colors flex items-center justify-between gap-2 group/item"
                               >
                                 <span className="truncate">{section.label}</span>
@@ -350,9 +385,9 @@ export function SiteHeader() {
                         <div className="px-3 pb-2.5 pt-1 flex flex-col gap-1 border-t border-neutral-100 bg-white">
                           {n.sections.map((section) => (
                             <button
-                              key={section.id}
+                              key={`${section.id}-${section.label}`}
                               type="button"
-                              onClick={() => handleSectionClick(n.to, section.id)}
+                              onClick={() => handleSectionClick(n.to, section)}
                               className="w-full text-left px-3 py-2 rounded-lg font-sans text-sm font-medium text-neutral-600 hover:bg-[#f0f8ff] hover:text-[#036089] transition-colors flex items-center justify-between"
                             >
                               <span>{section.label}</span>

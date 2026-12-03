@@ -673,10 +673,10 @@ function About() {
             <div className="flex items-start justify-between gap-6">
               <div className="max-w-md">
                 <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold uppercase text-neutral-900 leading-tight tracking-tight">
-                  Mount Judi
+                  MJV
                   <br />
                   <span className="bg-[#036089] text-white px-4 py-0.5 rounded-full inline-block font-sans font-bold">
-                    Value System
+                    Principles
                   </span>
                 </h2>
                 <p className="mt-4 sm:mt-5 font-sans text-sm md:text-base text-neutral-700 leading-relaxed max-w-2xl">

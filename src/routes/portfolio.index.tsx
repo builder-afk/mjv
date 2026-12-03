@@ -342,7 +342,7 @@ export default function PortfolioIndex() {
           <div className="pb-8">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <h2 className="font-sans text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-900">
-                All companies we have invested in
+                Our Investments
               </h2>
 
               {/* Fund Vehicle Tabs */}
@@ -389,11 +389,10 @@ export default function PortfolioIndex() {
                 type="button"
                 aria-pressed={selectedCategory === "ALL"}
                 onClick={() => setSelectedCategory("ALL")}
-                className={`rounded-full px-4 py-1.5 font-sans text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer ${
-                  selectedCategory === "ALL"
+                className={`rounded-full px-4 py-1.5 font-sans text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer ${selectedCategory === "ALL"
                     ? "bg-[#0284c7] text-white border border-[#0284c7] shadow-xs font-semibold"
                     : "bg-white text-neutral-700 border border-[#cee7fc] hover:text-[#0284c7] hover:bg-[#f0f8ff] hover:border-[#0284c7]/40"
-                }`}
+                  }`}
               >
                 All
               </button>
@@ -405,11 +404,10 @@ export default function PortfolioIndex() {
                     type="button"
                     aria-pressed={isActive}
                     onClick={() => setSelectedCategory(cat.label)}
-                    className={`rounded-full px-4 py-1.5 font-sans text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer ${
-                      isActive
+                    className={`rounded-full px-4 py-1.5 font-sans text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer ${isActive
                         ? "bg-[#0284c7] text-white border border-[#0284c7] shadow-xs font-semibold"
                         : "bg-white text-neutral-700 border border-[#cee7fc] hover:text-[#0284c7] hover:bg-[#f0f8ff] hover:border-[#0284c7]/40"
-                    }`}
+                      }`}
                   >
                     {cat.label}
                   </button>
@@ -563,13 +561,12 @@ export default function PortfolioIndex() {
                               {company.stage}
                             </span>
                             <span
-                              className={`px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-sans font-semibold shrink-0 border ${
-                                company.thesis === "Consumer Brands"
+                              className={`px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-sans font-semibold shrink-0 border ${company.thesis === "Consumer Brands"
                                   ? "bg-[#b78c2d]/10 text-[#7c622b] border-[#b78c2d]/30"
                                   : company.thesis === "Consumer Enablers"
                                     ? "bg-[#0ab1d7]/10 text-[#0d748f] border-[#0ab1d7]/30"
                                     : "bg-[#1e6086]/10 text-[#1e6086] border-[#1e6086]/30"
-                              }`}
+                                }`}
                             >
                               {company.thesis}
                             </span>
@@ -675,13 +672,12 @@ export default function PortfolioIndex() {
                             {company.stage}
                           </span>
                           <span
-                            className={`px-3 py-0.5 rounded-full text-xs font-sans font-semibold border ${
-                              company.thesis === "Consumer Brands"
+                            className={`px-3 py-0.5 rounded-full text-xs font-sans font-semibold border ${company.thesis === "Consumer Brands"
                                 ? "bg-[#b78c2d]/10 text-[#7c622b] border-[#b78c2d]/30"
                                 : company.thesis === "Consumer Enablers"
                                   ? "bg-[#0ab1d7]/10 text-[#0d748f] border-[#0ab1d7]/30"
                                   : "bg-[#1e6086]/10 text-[#1e6086] border-[#1e6086]/30"
-                            }`}
+                              }`}
                           >
                             {company.thesis}
                           </span>

@@ -235,11 +235,9 @@ function Funds() {
     <div className="bg-[var(--paper)] text-[var(--ink)] min-h-screen">
       {/* ── 1. FUND VEHICLE BENTO CARDS ── */}
       <section id="fund-vehicles" className="scroll-mt-24 container-wide pt-10 sm:pt-14 pb-16 md:pb-24">
-        {/* Editorial Sub-Header Ticker */}
-        <div className="flex items-center gap-2.5 font-sans text-xs font-black uppercase tracking-[0.25em] text-[#1e6086] mb-8 sm:mb-10">
-          <span className="w-2 h-2 rounded-full bg-[#0ab1d7] animate-pulse" />
-          <h1>SEBI REGISTERED ALTERNATIVE INVESTMENT FUNDS</h1>
-        </div>
+        <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-neutral-950 leading-[1.05] mb-8 sm:mb-10">
+          SEBI Registered Alternative Investment Funds
+        </h1>
 
         <div className="grid gap-6 lg:grid-cols-3">
           {funds.map((fund) => (
@@ -391,7 +389,7 @@ function Funds() {
             STATUTORY RISK &amp; PRIVATE PLACEMENT NOTICE
           </h2>
           <p className="font-sans text-xs sm:text-sm text-neutral-700 leading-relaxed">
-            This page is for general informational purposes only and does not constitute a public
+            This website is for general informational purposes only and does not constitute a public
             offer, solicitation, or investment advice. Units of SEBI-registered Alternative
             Investment Funds are offered strictly on a private placement basis to eligible investors
             satisfying statutory criteria under the SEBI (AIF) Regulations, 2012, solely through
