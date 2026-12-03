@@ -120,7 +120,7 @@ function CompanyPage() {
             </Link>
 
             <div className="hidden sm:flex items-center gap-3 font-mono text-[11px] font-bold uppercase tracking-wider text-neutral-400">
-              <span>MJV Portfolio Dossier</span>
+              <span>MJV Portfolio</span>
               <span className="text-neutral-300">·</span>
               <span className="text-neutral-900">{c.vintage || `FY${String(c.year).slice(-2)}`}</span>
             </div>

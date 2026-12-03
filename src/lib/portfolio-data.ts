@@ -45,8 +45,6 @@ import press_edtechreview_9e3707b291 from "@/assets/sprobo.jpeg";
 import press_fortuneindia_ac5d9ed415 from "@/assets/ronnie.png";
 import press_techcrunch_9328f8a3a8 from "@/assets/press/techcrunch-9328f8a3a8.webp";
 import press_freshtohome_51bf1d1f03 from "@/assets/press/freshtohome-51bf1d1f03.webp";
-import press_capria_fdbbc5b62d from "@/assets/press/capria-fdbbc5b62d.webp";
-import press_capria_366396ac3a from "@/assets/press/capria-366396ac3a.webp";
 import press_thehindu_9e2e3c3f4a from "@/assets/press/thehindu-9e2e3c3f4a.jpg";
 import press_indianstartuptimes_6a8ea4a2e7 from "@/assets/press/indianstartuptimes-6a8ea4a2e7.webp";
 import press_b2b_f426a1a032 from "@/assets/press/b2b-f426a1a032.webp";
@@ -76,6 +74,7 @@ import sandowitchImg from "@/assets/portfolio/vivek.jpg";
 import flawsomeImg from "@/assets/portfolio/ranukhade.jpeg";
 import rubickaiImg from "@/assets/portfolio/rubick.jpg";
 import extramileImg from "@/assets/founders/extramile.jpg";
+import sprwImg from "@/assets/portfolio/sprobo.jpg";
 
 
 import dilFoodsWhiteLogo from "@/assets/logos-white/dil-foods.png";
@@ -149,7 +148,7 @@ export type Company = {
   convictionPoints?: string[];
   keyAchievements?: string[];
   keyDisruption?: string;
-  milestones?: { title: string; url: string; image?: string }[];
+  milestones?: { title: string; url: string; image?: string; date?: string }[];
   mediaMentions?: { source: string; headline: string; url: string }[];
   testimonial?: { quote: string; author: string };
   logo: string;
@@ -822,7 +821,8 @@ export const companies: Company[] = [
     fund: "Growth Fund",
     logo: sprwLogo,
     whiteLogo: sprwWhiteLogo,
-    image: press_edtechreview_9e3707b291,
+    image: sprwImg,
+    imagePosition: "object-top",
     website: "https://sproboticworks.com",
     socials: {
       website: "https://sproboticworks.com",
@@ -1050,7 +1050,7 @@ export const companies: Company[] = [
     problem:
       "India's home improvement market is growing, but the last-mile service infrastructure remains fragmented and underdeveloped. Wiffy addresses this gap by building an organised, full-stack network of trained service professionals that connects consumer brands with reliable on-ground execution.",
     whyInvested:
-      "that Wify had a strong business model and addresses the pain points of the home improvement and furnishing space, which was hitherto not addressed by any company.We were drawn to its approach of solving multiple structural inefficiencies together — from technician skill gaps and inconsistent service quality to poor worker incentives and fragmented after-sales support. By combining workforce training, technology-enabled coordination and standardised service delivery, Wiffy is building the operational infrastructure that allows brands to scale across geographies while creating more sustainable opportunities for service professionals.",
+      "Wify had a strong business model and addresses the pain points of the home improvement and furnishing space, which was hitherto not addressed by any company.We were drawn to its approach of solving multiple structural inefficiencies together — from technician skill gaps and inconsistent service quality to poor worker incentives and fragmented after-sales support. By combining workforce training, technology-enabled coordination and standardised service delivery, Wiffy is building the operational infrastructure that allows brands to scale across geographies while creating more sustainable opportunities for service professionals.",
     convictionPoints: [
       "Community-first product loop with organic growth in launch neighborhoods",
       "Low CAC through trust-based referral mechanics",
@@ -1058,26 +1058,39 @@ export const companies: Company[] = [
     ],
     milestones: [
       {
-        title: "Capria Ventures: Wiffy portfolio company profile",
-        url: "https://capria.vc/portfolio/company/wiffy/",
-        image: press_capria_fdbbc5b62d,
+        title: "Entrackr: Earth Fund leads $3 Mn Series A round in Wiffy",
+        url: "https://entrackr.com/snippets/earth-fund-leads-3-mn-series-a-round-in-wiffy-12191137",
+        date: "2026-07",
       },
       {
-        title: "Capria Ventures: Why We Invested in Wify",
-        url: "https://capria.vc/news/why-we-invested-in-wify/",
-        image: press_capria_366396ac3a,
+        title:
+          "Indian Startup News: Wiffy raises $3 million in funding to expand AI-powered after-sales platform",
+        url: "https://indianstartupnews.com/funding/wiffy-raises-3-million-in-funding-to-expand-ai-powered-after-sales-platform-12194614",
+        date: "2026-07",
+      },
+      {
+        title:
+          "Economic Times: Tech-enabled construction startup Wify raises funding from Mount Judi Ventures, Capria Ventures",
+        url: "https://economictimes.indiatimes.com/tech/funding/wify-raises-rs-25-crore-in-funding/articleshow/111403139.cms",
+        date: "2024-07",
       },
     ],
     mediaMentions: [
       {
-        source: "Capria Ventures",
-        headline: "Wiffy portfolio company profile",
-        url: "https://capria.vc/portfolio/company/wiffy/",
+        source: "Entrackr",
+        headline: "Earth Fund leads $3 Mn Series A round in Wiffy",
+        url: "https://entrackr.com/snippets/earth-fund-leads-3-mn-series-a-round-in-wiffy-12191137",
       },
       {
-        source: "Capria Ventures",
-        headline: "Why We Invested in Wify",
-        url: "https://capria.vc/news/why-we-invested-in-wify/",
+        source: "Indian Startup News",
+        headline: "Wiffy raises $3 million in funding to expand AI-powered after-sales platform",
+        url: "https://indianstartupnews.com/funding/wiffy-raises-3-million-in-funding-to-expand-ai-powered-after-sales-platform-12194614",
+      },
+      {
+        source: "Economic Times",
+        headline:
+          "Tech-enabled construction startup Wify raises funding from Mount Judi Ventures, Capria Ventures",
+        url: "https://economictimes.indiatimes.com/tech/funding/wify-raises-rs-25-crore-in-funding/articleshow/111403139.cms",
       },
     ],
     fund: "Both",
