@@ -14,7 +14,6 @@ import {
   Twitter,
   Facebook,
   ExternalLink,
-  Sparkles,
   TrendingUp,
   Award,
   Users,
@@ -292,7 +291,7 @@ function CompanyPage() {
               </>
             )}
             <span>
-              Vehicle: <span className="text-neutral-900">{vehicleName}</span>
+              Fund: <span className="text-neutral-900">{vehicleName}</span>
             </span>
           </div>
         </div>
@@ -319,7 +318,7 @@ function CompanyPage() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
               <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
                 <div className="px-3.5 py-1.5 rounded-full bg-black/80 backdrop-blur-md text-white font-mono text-[10px] uppercase tracking-wider border border-white/20 font-bold shadow-md">
-                  {c.name} · FIELD DEPLOYMENT
+                  {c.name}
                 </div>
               </div>
             </div>
@@ -389,7 +388,7 @@ function CompanyPage() {
 
                 <div className="p-3.5 rounded-xl bg-neutral-50/90 border border-neutral-200/60">
                   <div className="text-[10px] uppercase tracking-widest text-neutral-500 font-bold">
-                    Fund Vehicle
+                    Fund
                   </div>
                   <div className="mt-1 font-bold text-xs sm:text-sm text-neutral-950">
                     {vehicleName}
@@ -534,10 +533,6 @@ function CompanyPage() {
             {/* 01 // OVERVIEW */}
             {c.description && (
               <div>
-                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#036089] font-bold mb-3">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#036089]" />
-                  <span>Company Overview</span>
-                </div>
                 <h2 className="font-display font-black text-2xl sm:text-3xl text-neutral-950 tracking-tight leading-tight mb-4">
                   What {c.name} Does
                 </h2>
@@ -552,47 +547,27 @@ function CompanyPage() {
             {/* 02 // WHY WE INVESTED MEMORANDUM */}
             {c.whyInvested && (
               <div>
-                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#036089] font-bold mb-3">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#036089]" />
-                  <span>Investment Thesis</span>
-                </div>
-                <div className="rounded-2xl sm:rounded-3xl border border-neutral-200/90 bg-[#fbfbfb] p-7 sm:p-9 shadow-2xs hover:border-neutral-300 transition-colors relative overflow-hidden">
-                  <div className="flex items-center justify-between gap-3 mb-5 pb-3 border-b border-neutral-200/70">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#036089]/10 text-[#036089] font-mono text-[10px] font-bold uppercase tracking-wider border border-[#036089]/20">
-                      <Sparkles className="w-3 h-3" />
-                      <span>Why We Invested</span>
-                    </span>
-
-                  </div>
-
-                  <h3 className="font-display font-bold text-xl sm:text-2xl text-neutral-950 mb-4 tracking-tight">
-                    Core Investment Rationale
-                  </h3>
-                  <div className="font-sans text-sm sm:text-base leading-relaxed text-neutral-800 space-y-3.5">
-                    {c.whyInvested.split("\n\n").map((paragraph, i) => (
-                      <p key={i}>{paragraph}</p>
-                    ))}
-                  </div>
+                <h3 className="font-display font-black text-2xl sm:text-3xl text-neutral-950 tracking-tight leading-tight mb-4">
+                  Why We Invested
+                </h3>
+                <div className="font-sans text-base sm:text-[17px] leading-relaxed text-neutral-700 space-y-4">
+                  {c.whyInvested.split("\n\n").map((paragraph, i) => (
+                    <p key={i}>{paragraph}</p>
+                  ))}
                 </div>
               </div>
             )}
 
-            {/* 03 // THE PROBLEM WE SAW (If Defined) */}
-            {c.problem && (
+            {/* 03 // KEY DISRUPTION (If Defined) */}
+            {(c.keyDisruption || c.problem) && (
               <div>
-                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#036089] font-bold mb-3">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#036089]" />
-                  <span>Market Inefficiency</span>
-                </div>
-                <div className="rounded-2xl bg-white border border-neutral-200/80 p-6 sm:p-7 shadow-2xs">
-                  <h3 className="font-display font-bold text-lg sm:text-xl text-neutral-950 mb-3 tracking-tight">
-                    The Problem Solved
-                  </h3>
-                  <div className="font-sans text-sm sm:text-base leading-relaxed text-neutral-700 space-y-3">
-                    {c.problem.split("\n\n").map((paragraph, i) => (
-                      <p key={i}>{paragraph}</p>
-                    ))}
-                  </div>
+                <h3 className="font-display font-black text-2xl sm:text-3xl text-neutral-950 tracking-tight leading-tight mb-4">
+                  Key Disruption
+                </h3>
+                <div className="font-sans text-base sm:text-[17px] leading-relaxed text-neutral-700 space-y-4">
+                  {(c.keyDisruption ?? c.problem)!.split("\n\n").map((paragraph, i) => (
+                    <p key={i}>{paragraph}</p>
+                  ))}
                 </div>
               </div>
             )}
@@ -618,26 +593,6 @@ function CompanyPage() {
               </div>
             )}
 
-            {/* 05 // KEY DISRUPTION (If Defined) */}
-            {c.keyDisruption && (
-              <div>
-                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#036089] font-bold mb-3">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#036089]" />
-                  <span>Conviction Points</span>
-                </div>
-                <h3 className="font-display font-bold text-xl sm:text-2xl text-neutral-950 mb-5 tracking-tight">
-                  Key Disruption
-                </h3>
-                <div className="rounded-2xl border border-neutral-200/90 bg-white p-6 sm:p-7 shadow-2xs">
-                  <div className="font-sans text-sm sm:text-base leading-relaxed text-neutral-800 space-y-3">
-                    {c.keyDisruption.split("\n\n").map((paragraph, i) => (
-                      <p key={i}>{paragraph}</p>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
-
             {/* 06 // FOUNDING LEADERSHIP */}
             {(() => {
               const raw = c.founders ?? "";
@@ -649,12 +604,8 @@ function CompanyPage() {
               if (names.length === 0) return null;
               return (
                 <div>
-                  <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#036089] font-bold mb-3">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#036089]" />
-                    <span>Leadership Team</span>
-                  </div>
-                  <h3 className="font-display font-bold text-xl sm:text-2xl text-neutral-950 mb-5 tracking-tight">
-                    Founders &amp; Operators
+                  <h3 className="font-display font-black text-2xl sm:text-3xl text-neutral-950 tracking-tight leading-tight mb-5">
+                    The Founding Team
                   </h3>
                   <ul className="grid gap-3.5 sm:grid-cols-2">
                     {names.map((name: string) => {
@@ -693,11 +644,7 @@ function CompanyPage() {
             {/* 07 // MEDIA COVERAGE */}
             {c.milestones && c.milestones.length > 0 && (
               <div>
-                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#036089] font-bold mb-3">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#036089]" />
-                  <span> Media Coverage</span>
-                </div>
-                <h3 className="font-display font-bold text-xl sm:text-2xl text-neutral-950 mb-5 tracking-tight">
+                <h3 className="font-display font-black text-2xl sm:text-3xl text-neutral-950 tracking-tight leading-tight mb-5">
                   Press &amp; Citations
                 </h3>
                 <div className="space-y-3">

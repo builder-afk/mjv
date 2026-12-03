@@ -101,14 +101,14 @@ export function SiteHeader() {
     (to: NavRoute, sectionId: string) => {
       setOpenMenu(null);
       setMobileOpen(false);
-      if (location.pathname === to) {
+      if (location.pathname === to && !location.searchStr) {
         window.history.replaceState(null, "", `${to}#${sectionId}`);
         scrollToSectionId(sectionId);
       } else {
         navigate({ to, hash: sectionId });
       }
     },
-    [location.pathname, navigate],
+    [location.pathname, location.searchStr, navigate],
   );
 
   // Scroll smoothly when navigating to a route with a hash fragment
@@ -184,7 +184,11 @@ export function SiteHeader() {
     };
   }, []);
 
-  const isVisible = visible || mobileOpen;
+  const hasProfileOpen = Boolean(
+    (location.search as { profile?: unknown } | undefined)?.profile ||
+      location.searchStr?.includes("profile="),
+  );
+  const isVisible = visible || mobileOpen || hasProfileOpen;
 
   return (
     <>

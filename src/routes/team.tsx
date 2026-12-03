@@ -456,7 +456,7 @@ function ProfileOverlay({
       role="dialog"
       aria-modal="true"
       aria-label={`${member.name} profile`}
-      className="fixed inset-0 z-[9999] overflow-y-auto bg-[var(--paper)] text-[var(--ink)]"
+      className="fixed inset-x-0 bottom-0 top-16 sm:top-[76px] z-40 overflow-y-auto bg-[var(--paper)] text-[var(--ink)]"
     >
       <div className="container-tight relative pt-8 pb-24 md:pt-12 md:pb-32">
         {/* TOP BAR */}

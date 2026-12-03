@@ -205,7 +205,7 @@ const CATEGORY_FILTERS: { label: string; slugs: string[] }[] = [
     slugs: ["4basecare", "innaccel"],
   },
   {
-    label: "Enterprise Tech",
+    label: "AI & Enterprise Tech",
     slugs: ["rubickai", "staqu", "extramile"],
   },
   {

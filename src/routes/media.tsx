@@ -128,7 +128,7 @@ function MediaPage() {
               </div>
 
               <div className="space-y-4">
-                {/* Card 1: 4baseCare & Cancer Institute (WIA) */}
+                {/* Card 1: 4baseCare BIRAC–RDI Fund */}
                 <div className="rounded-[24px] bg-white border border-neutral-300/80 p-5 shadow-xs flex flex-col justify-between hover:shadow-sm transition-shadow">
                   <div className="flex items-center justify-between">
                     <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#036089] text-white text-[11px] font-bold tracking-wide">
@@ -136,10 +136,10 @@ function MediaPage() {
                     </span>
                   </div>
                   <div className="text-xs font-semibold text-neutral-400 mt-3 mb-1 uppercase tracking-wider">
-                    Clinical Lab Ecosystem
+                    BIRAC – RDI Fund
                   </div>
                   <p className="text-sm font-bold text-neutral-900 leading-snug">
-                    Partnership of{" "}
+                    The{" "}
                     <a
                       href="https://www.linkedin.com/company/4basecare/"
                       target="_blank"
@@ -148,17 +148,16 @@ function MediaPage() {
                     >
                       4baseCare
                     </a>{" "}
-                    with{" "}
+                    team secured ₹100 crore under the{" "}
                     <a
-                      href="https://www.linkedin.com/company/cancer-institute-wia/"
+                      href="https://www.linkedin.com/company/biotechnology-industry-research-assistance-council-birac-/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#036089] hover:text-[#C78D1E] hover:underline inline-flex items-center gap-0.5"
+                      className="text-[#036089] hover:text-[#C78D1E] hover:underline"
                     >
-                      Cancer Institute (WIA)
+                      Biotechnology Industry Research Assistance Council (BIRAC)
                     </a>
-                    , Adyar, Chennai is an important step. The partnership will add Comprehensive
-                    Genomic Profiling (CGP) to the institute’s laboratory ecosystem.
+                    –RDI Fund.
                   </p>
                   <div className="mt-4 pt-1">
                     <div className="relative flex items-center w-full">
@@ -167,41 +166,34 @@ function MediaPage() {
                       <div className="absolute right-0 w-2 h-2 rounded-full bg-neutral-900" />
                     </div>
                     <div className="flex justify-between items-center text-[10px] font-mono text-neutral-400 mt-1">
-                      <span>Adyar</span>
+                      <span>BIRAC–RDI</span>
                       <span>Present</span>
                     </div>
                   </div>
                 </div>
 
-                {/* Card 2: Skye Air Mobility in Ericsson Innovation Challenge */}
+                {/* Card 2: FreshToHome Series D */}
                 <div className="rounded-[24px] bg-white border border-neutral-300/80 p-5 shadow-xs flex flex-col justify-between hover:shadow-sm transition-shadow">
                   <div className="flex items-center justify-between">
                     <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#036089] text-white text-[11px] font-bold tracking-wide">
-                      2024–Present
+                      Series D
                     </span>
                   </div>
                   <div className="text-xs font-semibold text-neutral-400 mt-3 mb-1 uppercase tracking-wider">
-                    Autonomous Drone Logistics
+                    Series D / Consumer Scale
                   </div>
                   <p className="text-sm font-bold text-neutral-900 leading-snug">
+                    Amazon, through its{" "}
                     <a
-                      href="https://www.linkedin.com/company/skye-air-mobility/"
+                      href="https://techcrunch.com/2021/04/15/amazon-announces-250-million-venture-fund-for-indian-startups/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#036089] hover:text-[#C78D1E] hover:underline inline-flex items-center gap-0.5"
+                      className="text-[#036089] hover:text-[#C78D1E] hover:underline"
                     >
-                      Skye Air Mobility
-                    </a>{" "}
-                    emerged as one of the six winning startups globally at the{" "}
-                    <a
-                      href="https://www.linkedin.com/company/ericsson/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[#036089] hover:text-[#C78D1E] hover:underline inline-flex items-center gap-0.5"
-                    >
-                      Ericsson
-                    </a>{" "}
-                    Innovation Challenge for autonomous beyond-visual-line-of-sight drone logistics networks.
+                      India-focused Smbhav Venture Fund
+                    </a>
+                    , has led a $104 million Series D financing round in the Bengaluru-headquartered
+                    startup FreshToHome.
                   </p>
                   <div className="mt-4 pt-1">
                     <div className="relative flex items-center w-full">
@@ -210,7 +202,7 @@ function MediaPage() {
                       <div className="absolute right-0 w-2 h-2 rounded-full bg-neutral-900" />
                     </div>
                     <div className="flex justify-between items-center text-[10px] font-mono text-neutral-400 mt-1">
-                      <span>Nov</span>
+                      <span>Bengaluru</span>
                       <span>Present</span>
                     </div>
                   </div>
@@ -429,16 +421,16 @@ function MediaPage() {
                 </a>
                 <div className="h-[1px] bg-neutral-300/70" />
 
-                {/* Card 3: Infosys Technology Trust */}
+                {/* Card 3: Fetal Lite Gates Foundation Recognition */}
                 <a
-                  href="https://economictimes.indiatimes.com/tech/funding/infosys-backed-4basecare-raises-rs-128-crore-plans-to-take-its-cancer-testing-platform-global/articleshow/131638999.cms"
+                  href="https://www.linkedin.com/company/gates-foundation/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group block rounded-[24px] bg-[#1a1a1a] text-white p-5 border border-neutral-800 shadow-md flex flex-col justify-between hover:border-neutral-600 transition-colors cursor-pointer"
                 >
                   <div className="flex items-center justify-between">
                     <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white text-neutral-950 text-xs font-bold">
-                      2021–2024
+                      2025
                     </span>
                     <div className="w-6 h-6 rounded-full bg-neutral-700 group-hover:bg-[#036089] text-white flex items-center justify-center text-xs font-bold transition-colors">
                       <Check className="w-3.5 h-3.5 group-hover:hidden" />
@@ -446,12 +438,13 @@ function MediaPage() {
                     </div>
                   </div>
                   <div className="mt-3">
-                    <div className="text-xs font-medium text-neutral-400">Infosys Technology Trust</div>
+                    <div className="text-xs font-medium text-neutral-400">Gates Foundation</div>
                     <div className="text-base font-bold text-white mt-0.5 leading-snug group-hover:text-[#0ab1d7] transition-colors">
-                      ₹128 Crore Institutional Series B
+                      Fetal Lite Breakthrough Technology
                     </div>
-                    <div className="text-xs text-neutral-400 font-mono mt-1">
-                      (Global Precision Oncology Scaling)
+                    <div className="text-xs text-neutral-400 mt-1.5 leading-relaxed">
+                      Fetal Lite has been recognised by the Gates Foundation as the next breakthrough
+                      technology to reduce maternal and intrapartum mortality!
                     </div>
                   </div>
                 </a>

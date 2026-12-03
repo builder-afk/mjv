@@ -179,13 +179,13 @@ export const companies: Company[] = [
     tagline: "India's drone logistics network is being built right now.",
     oneLiner: "India's new-age hyperlocal autonomous drone logistic provider optimizing delivery efficiency",
     description:
-      "Skye Air is building an integrated drone-enabled logistics network to transform last-mile delivery in India. Combining drone logistics services with proprietary software platforms, it enables faster, more efficient deliveries across healthcare, e-commerce, quick commerce, and agri-commodity sectors. Its solutions span autonomous drone operations, air traffic management, and delivery infrastructure, supported by platforms such as Sky UTM, Sky Zone, and Sky Tunnel. With operations across 5 states and 8 cities, the company has completed over 1.8 million parcel deliveries and covered 42,000 kilometres, demonstrating the potential of autonomous aerial networks to address last-mile logistics challenges.",
+      "Skye Air is building an integrated drone-enabled logistics network to transform last-mile delivery in India. Combining drone logistics services with proprietary software platforms, it enables faster, more efficient deliveries across healthcare, e-commerce, and quick commerce sectors. Its solutions span autonomous drone operations, air traffic management, and delivery infrastructure, supported by platforms such as Sky UTM, Sky Zone, and Sky Tunnel. The company has completed over 1.8 million parcel deliveries and covered 42,000 kilometers with operations across 5 states and 8 cities.",
     founders: "Ankit Kumar",
     founderLinkedins: {
       "Ankit Kumar": "https://www.linkedin.com/in/ankit-kumar-sam/",
     },
     problem:
-      "India's geography defeats traditional last-mile logistics. Tier-3 towns, hilly terrain, and time-critical healthcare deliveries are economically and physically impossible by road.",
+      "Traditional last-mile delivery networks are constrained by road congestion, slow transit times, and limited infrastructure, making the movement of goods inefficient, particularly across hard-to-reach locations.",
     whyInvested:
       "Ankit is doing what few attempt in Indian deep-tech: building regulation, hardware, and operational software in parallel. His aviation-grade discipline paired with speed convinced us Skye Air could turn Indian airspace into a working logistics layer. He was not building a drone novelty. He built the commercial infrastructure that moves critical medicine and diagnostics across regions that road networks cannot serve. Backing him meant supporting an operator willing to compound across regulators, airports, and hospital networks for the long arc.",
     convictionPoints: [
@@ -487,7 +487,7 @@ export const companies: Company[] = [
       "Shashank Pandey": "https://www.linkedin.com/in/shashank0731/",
     },
     problem:
-      "Hundreds of millions of Indian learners will never own a personal device or have reliable broadband. Most edtech is built for the top 5%.",
+      "India's public education system lacks the tools to deliver personalised learning at scale, leaving millions of students without individual learning support and schools without actionable insights into student performance.",
     whyInvested:
       "Jairaj and Shashank are building for the hardest to serve 500 million learners in India. They have demonstrated great patience with government distribution, implemented a WhatsApp-native design, and focussed heavily on actual student outcomes. While most EdTech founders chase the top of the financial pyramid, ConveGenius has gone the other way, and has done so with a mission-first culture that has kept the team together through hard cycles.",
     convictionPoints: [
@@ -709,21 +709,16 @@ export const companies: Company[] = [
     tagline: "AI-powered content operations for global commerce.",
     oneLiner: "AI-Powered retail ecosystem to manage brands and sellers across E-com, Q-com & Marketplaces",
     description:
-      "Rubick.ai provides a digital cataloguing and content suite that enables rapid go-to-market in e-commerce \u2014 an AI-powered product cataloguing and content management platform for consumer brands, retailers, and marketplaces. The platform automates content creation, enrichment, taxonomy, and distribution of product data across sales channels, reducing manual effort in listing and merchandising. Customers use it to accelerate go-to-market, improve product discovery, and maintain consistency across storefronts. By combining automation with managed services across global markets, Rubick.ai differentiates itself in the e-commerce content operations category.",
+      "Rubick.ai is an AI-powered commerce operations platform that helps brands, retailers, and marketplaces automate product cataloguing, content creation, enrichment, and distribution across e-commerce channels. It combines AI automation, intelligent agents, and managed services to simplify complex retail operations, improve product discovery, and accelerate go-to-market.",
     founders: "Kiran Ramakrishna · Chandan Mishra",
     founderLinkedins: {
       "Kiran Ramakrishna": "https://www.linkedin.com/in/kiran-ramakrishna-945937a/",
       "Chandan Mishra": "https://www.linkedin.com/in/chandanmishra3/",
     },
-    problem:
-      "Marketplaces and brands need millions of product descriptions, images, and creatives in dozens of languages. Legacy agencies deliver inconsistent quality and slow turnarounds.",
     whyInvested:
-      "Most founders defend legacy operations during platform shifts. Kiran and Chandan rebuilt Rubick around AI faster than most startups could ship a demo. That intellectual honesty and courage to reinvent their company convinced us to double down. They serve tier-1 global marketplaces in unforgiving categories, earning enterprise trust through rigorous output accuracy.",
-    convictionPoints: [
-      "Serves top-tier global marketplaces and D2C brands",
-      "Proprietary content data spanning 30+ categories and 15+ languages",
-      "Repeat founders with prior content and services exits",
-    ],
+      "Rubick.ai has the potential to transform fragmented, manual e-commerce operations into an integrated, AI-powered retail ecosystem. With growing e-commerce penetration and the rapid expansion of D2C brands, the demand for scalable product information and content management solutions is increasing. Its established relationships with major marketplaces such as Amazon, Myntra, and AJIO provide a strong foundation for growth. The company's evolution from traditional cataloguing services into a comprehensive AI-powered retail operating system, combining SaaS, AI agents, and managed services, creates significant opportunities for scalability across channels and geographies. Equally compelling is the founders' ability to recognise a fundamental technology shift and proactively rebuild the business around AI rather than defend an outdated operating model.",
+    keyDisruption:
+      "Rubick.ai is disrupting traditional, manpower-intensive e-commerce cataloguing by replacing fragmented content operations with an integrated AI-powered operating system that automates the entire product-to-marketplace journey.",
     milestones: [
       {
         title:
@@ -778,16 +773,16 @@ export const companies: Company[] = [
     tagline: "Where India's next generation learns to build.",
     oneLiner: "An Ed-tech company imparting next generation tech skills to school kids",
     description:
-      "SP Robotic Works is a next-gen skills EdTech company for school kids, equipping them with future-ready skills through experiential, hands-on learning. Its curriculum spans robotics, coding, artificial intelligence, electronics, and design thinking, delivered through learning kits, online classes, and school partnerships. Customers include schools, parents, and institutions seeking practical STEM programmes beyond conventional syllabi. The combination of physical build kits with structured digital instruction differentiates it within the K-12 skilling and edtech category.",
+      "SP Robotics Works (SPRW) is an EdTech company focused on building next-generation skills in children through robotics, coding, STEM education and hands-on experiential learning. It combines technology-enabled online courses with physical Maker Labs, creating an assisted-learning model that makes practical technology education accessible to students beyond those with access to computers and the internet at home. Its franchise-led Maker Lab network enables wider reach while keeping its digital learning platform scalable.",
     founders: "Sneha Priya · Pranavan Sankar",
     founderLinkedins: {
       "Sneha Priya": "https://www.linkedin.com/in/sneha-priya-reddy/",
       "Pranavan Sankar": "https://www.linkedin.com/in/pranavan-io/",
     },
     problem:
-      "Indian schools teach coding as theory. Practical engineering intuition was restricted to expensive private labs in tier-1 cities.",
+      "SP Robotics Works bridges the gap between digital education and hands-on learning through a scalable online-plus-offline model, bringing robotics, coding and practical STEM education to students who traditional online-only platforms struggle to reach.",
     whyInvested:
-      "Great early-learning brands are built one parent cohort at a time. Sneha and Pranavan are educator-founders who invested years in curriculum craft. That compounding discipline is the founder profile we back. They combined hardware build kits, interactive software, and instructor training into a unified curriculum, creating a durable STEM brand with exceptional student retention.",
+      "SP Robotics Works for its differentiated online-plus-offline business model, which expands access to robotics and coding education beyond traditional digital learning platforms. The shift towards experiential learning and STEM education under NEP 2020 creates a growing opportunity for its offerings. Its technology-enabled courses provide scalability, while the franchise-led Maker Labs offer a capital-efficient path to physical expansion. The founders bring deep domain experience, strong execution capabilities and operational discipline, giving us conviction in their ability to scale the business.",
     convictionPoints: [
       "150,000+ students across India, UAE and Singapore",
       "Proprietary robotics hardware paired with live instruction",
@@ -851,7 +846,7 @@ export const companies: Company[] = [
     tagline: "Careers built one internship at a time.",
     oneLiner: "India's no.1 Career-tech platform in internships, upskilling and fresher jobs",
     description:
-      "Internshala is India's top career-tech platform for internships, up-skilling, and fresher jobs, connecting students and early-career professionals with employers. Employers use it to source entry-level talent, while learners access training courses designed to improve employability in areas such as programming, marketing, and design. The platform serves millions of students across India alongside a large base of recruiting companies. By pairing recruitment with training on a single platform, Internshala addresses both sides of the education-to-industry gap.",
+      "Internshala is an online career and learning platform that connects students and young professionals with internship and job opportunities while helping them develop industry-relevant skills. Through its recruitment marketplace and online training programmes, the company enables learners to gain practical work experience, build employable skills, and transition from education into the workforce.",
     founders: "Sarvesh Agrawal",
     founderLinkedins: {
       "Sarvesh Agrawal": "https://www.linkedin.com/in/sarveshagrawal/",
@@ -859,7 +854,7 @@ export const companies: Company[] = [
     problem:
       "India produces 1M+ graduates every month, most of whom leave college with no professional experience and no clear path to their first job.",
     whyInvested:
-      "Sarvesh built Internshala over a decade with disciplined, capital-efficient execution. In a market focused on vanity growth, his long-term operator temperament matches our investment philosophy. Internshala became India's primary gateway into the workforce through product craft, employer trust, and user obsession. Backing a profitable, compounding market leader is a core MJV mandate.",
+      "Internshala has the ability to bridge the gap between education and employability through an integrated career platform. Its strong student network and established employer relationships create a powerful two-sided recruitment marketplace. The combination of internships, fresher hiring, and industry-relevant training addresses the growing demand for practical skills and early-career opportunities. Its capital-efficient growth, strong brand trust, and consistent execution reflect a sustainable business model. Founder Sarvesh Agrawal's disciplined, long-term approach aligns closely with MJV's investment philosophy.",
     convictionPoints: [
       "20M+ registered students and 200,000+ employers",
       "Category-defining brand for internships in India",
@@ -981,21 +976,16 @@ export const companies: Company[] = [
     oneLiner:
       "India and UAE’s leading clean, chemical-free, D2C fish and meat platform",
     description:
-      "FreshToHome is India & UAE's leading D2C fish & meat platform, delivering fresh, chemical-free seafood, meat, and ready-to-cook products directly to consumers. It operates a farm-to-fork supply chain with direct sourcing from fishermen and farmers, quality checks, and no added chemical preservatives, supported by technology for procurement and demand forecasting. The company serves households across India and the UAE. Direct sourcing, traceability, and preservative-free positioning differentiate it within the fresh food e-commerce category.",
+      "FreshToHome is a technology-driven D2C fish and meat platform delivering fresh, chemical-free seafood, poultry, and meat directly to consumers across India and the UAE. By sourcing directly from fishermen and farmers, the company eliminates traditional intermediaries and operates an integrated farm-to-fork supply chain. Its technology-led procurement, AI-powered demand forecasting, quality checks, and cold-chain infrastructure help maintain freshness, improve traceability, and reduce supply-chain wastage.",
     founders: "Shan Kadavil · Mathew Joseph",
     founderLinkedins: {
       "Shan Kadavil": "https://www.linkedin.com/in/shankadavil/",
       "Mathew Joseph": "https://www.linkedin.com/in/mathewjosephfth/",
     },
-    problem:
-      "Traditional wet markets rely on multiple middlemen and chemical preservatives. Urban consumers lacked a dependable, clean, farm-to-doorstep alternative.",
     whyInvested:
-      "Direct-from-fisherman seafood distribution requires advanced cold-chain technology and fair supplier economics. Shan and Mathew built FreshToHome with technical depth and direct respect for coastal fishing communities. Their proprietary AI demand forecasting minimizes supply-chain waste while preserving quality. This alignment of operational excellence and fair supplier treatment underpins FreshToHome's market position.",
-    convictionPoints: [
-      "Direct sourcing from 3,000+ fishermen and farmers",
-      "Proprietary AI demand-forecasting reducing wastage below industry norms",
-      "Profitable metros with expansion across the GCC",
-    ],
+      "FreshToHome is transforming India's fragmented fish and meat supply chain through direct sourcing, technology, and integrated cold-chain infrastructure. Its AI-powered demand forecasting minimizes supply-demand mismatches and reduces wastage, while its direct procurement model improves price transparency and supplier economics. We believe its combination of operational excellence, technology-led distribution, and consumer demand for fresh, chemical-free food creates a differentiated and scalable business.",
+    keyDisruption:
+      "FreshToHome replaced the traditional middleman-driven fish and meat supply chain with a technology-enabled, farm-to-fork model built on direct sourcing, AI-powered procurement, and integrated cold-chain logistics.",
     milestones: [
       {
         title: "TechCrunch: Amazon backs Indian meat startup FreshToHome in $104 million funding",
@@ -1116,7 +1106,7 @@ export const companies: Company[] = [
     tagline: "Navigating every learner to mastery.",
     oneLiner: "AI software enabling personalized healthcare, and learning across K-12 & higher-ed",
     description:
-      "Gooru is an AI-powered education technology company building personalised learning solutions that adapt to the unique needs of every learner. Built on 12 years of research in learning personalisation, its technology acts as a “GPS for learning”, mapping student competencies, identifying learning gaps, and creating adaptive learning pathways based on individual progress. Through its Gooru Navigator Suite, Gooru Insights, and MyGooru Learnbot, the company enables personalised instruction, learning analytics, and AI-powered academic support across K-12 education, higher education, professional learning, and skills development. With a focus on making personalised learning accessible across diverse educational environments, Gooru serves institutions and learning solution providers across the US, India, and MENA regions. The company onboarded 13 clients in its first year of operations, including The Hong Kong Polytechnic University, Lernerr, Merck, and Global Learning.",
+      "Gooru is an AI-powered education technology company building personalised learning solutions that adapt to the unique needs of every learner. Developed over 13 years, Gooru's Navigated Learning Technology aggregates data from various sources to build holistic learner profiles, its technology acts as a “GPS for learning”, mapping student competencies, identifying learning gaps, and creating adaptive learning pathways based on individual progress with a focus on making personalised learning accessible across diverse educational environments, Gooru serves institutions and learning solution providers across the US, India, and MENA regions. The company onboarded 13 clients in its first year of operations, including The Hong Kong Polytechnic University, Lernerr, Merck, and Global Learning.",
     founders: "Prasad Ram (Founder & CEO, ex-Google) · Srinivasan HP",
     founderLinkedins: {
       "Prasad Ram": "https://www.linkedin.com/in/prasad-ram-2615024/",
@@ -1475,16 +1465,16 @@ export const companies: Company[] = [
     tagline: "Whole-leaf artisanal teas sourced fresh from heritage single-origin estates.",
     oneLiner: "A premium whole leaf tea brand with D2C agility disrupting traditional tea consumption",
     description:
-      "Freshleaf Tea is a modern artisanal beverage company dedicated to redefining daily tea rituals across India. By eliminating multi-layered broker chains, Freshleaf sources whole-leaf harvest directly from certified organic estates in Assam, Darjeeling, and the Nilgiris within days of plucking. The company creates innovative whole-leaf blends and convenient packaging formats for contemporary urban households and wellness-first consumers, combining rich tradition with uncompromising freshness and fair trade transparency.",
+      "Freshleaf Tea is a mass-premium, flavour-first tea brand bringing a modern twist to India's everyday tea consumption. It offers 15 SKUs across chai, wellness and specialty teas, including Masala Chai, Kashmiri Kahwa and Blue Calm. By blending products in-house and building an offline-first distribution network of 1,500+ retail stores and 60+ distributors, Freshleaf makes premium, flavourful tea accessible to urban consumers.",
     founders: "Balkirat Singh · Muneet Arora",
     founderLinkedins: {
       "Balkirat Singh": "https://www.linkedin.com/in/balkirat-singh-9b8335176/",
       "Muneet Arora": "https://www.linkedin.com/in/muneet-arora-61830476/",
     },
     problem:
-      "Over 90% of packaged tea consumed in India is commodity CTC dust or fannings that have sat in warehouses for months, losing essential antioxidants and complex aromatics. Discerning drinkers lacked accessible, fresh whole-leaf alternatives.",
+      "Freshleaf is transforming everyday commodity tea into an accessible, flavour-led premium experience by bridging the gap between mass-market chai and expensive specialty wellness teas, backed by an offline distribution network and a profitable, capital-efficient operating model.",
     whyInvested:
-      "Tea is India's most ubiquitous beverage category, yet the specialty whole-leaf transformation is where coffee was ten years ago. The Freshleaf team built direct estate-level origin partnerships that compress procurement lead-times while preserving volatile aromatics. Their unit economics, direct-to-consumer velocity, and margin structure demonstrated strong founder discipline from inception.",
+      "Freshleaf has the opportunity to premiumise India's largely commoditised tea market, one of the country's largest yet least differentiated beverage categories. The company combines strong offline distribution with a capital-efficient, profitable business model, having remained PAT-positive since inception. Its flavour-first portfolio creates an accessible entry into the growing premium and wellness tea segment, while its expansion into quick commerce, D2C and higher-margin SKUs offers further growth potential. The founders' disciplined execution, strong repeat customer base and improving unit economics reinforce our conviction in its ability to build a scalable consumer brand.",
     convictionPoints: [
       "Direct estate-to-pack sourcing pipeline preserving volatile oils and polyphenols",
       "Robust gross margins powered by premium single-origin positioning",
@@ -1542,15 +1532,15 @@ export const companies: Company[] = [
     tagline: "Chef-crafted gourmet sandwiches built for fast-casual convenience.",
     oneLiner: "QSR brand built around bold, flavour-forward sandwiches with retro diner-inspired identity",
     description:
-      "Sandowitch is a high-growth fast-casual culinary brand creating fresh, chef-curated sandwiches, sourdough melts, and nutritious bowls designed for urban lunch velocity. Operating through a hub-and-spoke model that pairs centralized prep commissaries with high-efficiency grab-and-go retail storefronts, Sandowitch delivers restaurant-grade quality at accessible price points with industry-leading preparation times.",
+      "Sandowitch is a fast-casual food brand offering fresh, chef-curated sandwiches, sourdough melts and nutritious bowls for urban consumers. Its hub-and-spoke model combines centralized food preparation with compact retail outlets, enabling consistent restaurant-quality meals, faster service and affordable pricing across dine-in and delivery channels.",
     founders: "Vivek Prabhakar",
     founderLinkedins: {
       "Vivek Prabhakar": "https://www.linkedin.com/in/vivekprabhakar/",
     },
     problem:
-      "Urban working professionals face a false binary between unhealthy fast-food chains and slow, prohibitively priced sit-down bistros for everyday lunch, leaving a massive void for clean, high-protein grab-and-go meals.",
+      "Sandowitch replaces the traditional, kitchen-heavy QSR model with a centralized commissary and compact retail format. Urban working professionals face a false binary between unhealthy fast-food chains.",
     whyInvested:
-      "QSR brands in India often struggle with kitchen footprint costs and consistent kitchen execution. Sandowitch cracked the commissary-first model: complex sauces, sous-vide proteins, and breads are standardized centrally, enabling micro-footprint front-of-house assembly in under 90 seconds. The brand's customer loyalty, capital-efficient store payback, and unit economics represent the exact operational prudence we seek.",
+      "Sandowitch is building a scalable QSR brand. Its commissary-first model centralizes complex food preparation, standardizes quality and reduces the need for expensive kitchen infrastructure at every outlet. The ability to assemble meals in under 90 seconds creates a strong convenience advantage. Its early customer traction, repeat demand and capital-efficient store economics demonstrate the potential for sustainable expansion.",
     convictionPoints: [
       "Proprietary commissary hub model keeping outlet CAPEX and labor footprint exceptionally lean",
       "Sub-2-minute order fulfillment driving high peak-hour throughput in prime commercial hubs",
@@ -1606,7 +1596,7 @@ export const companies: Company[] = [
     tagline: "Clean, barrier-first personal care celebrating real, healthy skin.",
     oneLiner: "India’s 1st flushable, 100% biodegradable, plant-based sanitary pad that dissolves in water.",
     description:
-      "Flawsome is a clean beauty and personal care brand formulated specifically for Indian environmental conditions and diverse skin types. Rejecting toxic beauty standards and harsh instant-stripping treatments, Flawsome formulates science-backed, barrier-strengthening skincare leveraging bio-compatible ceramides, adaptogenic botanicals, and microbiome-supporting prebiotics. Every formulation is 100% cruelty-free, fragrance-transparent, and packaged in recyclable materials.",
+      "Flawsome is a femcare brand developing patented, plastic-free, flushable sanitary pads using a plant-based formulation that dissolves completely in water. Its products offer a skin-friendly, lab-tested alternative to conventional plastic-based pads, addressing menstrual waste and disposal challenges. By combining science-backed innovation with culturally sensitive product design, Flawsome aims to make menstrual hygiene more accessible, discreet and sustainable, particularly for underserved women.",
     founders: "Ranu Khade",
     founderLinkedins: {
       "Ranu Khade": "https://www.linkedin.com/in/ranu-k-903a4a10/",
@@ -1614,7 +1604,7 @@ export const companies: Company[] = [
     problem:
       "The mass personal care industry is dominated by harsh, chemical-heavy formulas that erode the skin's lipid barrier and promote unrealistic aesthetic ideals rather than sustainable, clinical dermatological health.",
     whyInvested:
-      "Modern Indian consumers increasingly examine ingredient decks and demand genuine efficacy rather than marketing hyperbole. Flawsome has built a remarkably authentic community-led brand with exceptional organic word-of-mouth. Their disciplined product development cycle, strong gross margins, and low customer acquisition costs gave us conviction in their ability to build an enduring personal care leader.",
+      "Flawsome addresses two major gaps in menstrual hygiene: the environmental burden of conventional sanitary pads and the stigma surrounding their disposal. Its patented, plant-based flushable technology offers a differentiated alternative to plastic-based products. We see an opportunity in its ability to combine product innovation with cultural sensitivity, making menstrual hygiene more accessible to underserved consumers. Its compatibility with existing sanitary pad manufacturing infrastructure also enables cost-efficient scaling without expensive custom machinery. We believe this combination of proprietary technology, meaningful social impact and scalable manufacturing creates a compelling opportunity in femcare.",
     convictionPoints: [
       "Barrier-first dermatological formulations engineered for high humidity and pollution stressors",
       "Direct-to-consumer gross margins exceeding 70% with strong basket sizes",

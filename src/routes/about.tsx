@@ -146,8 +146,6 @@ const timelineMilestones = [
 
 function About() {
   const [activeYear, setActiveYear] = useState<string>("2026");
-  const selectedMilestone =
-    timelineMilestones.find((m) => m.y === activeYear) ?? timelineMilestones[timelineMilestones.length - 1];
   return (
     <div className="bg-[var(--paper)] text-[var(--ink)] min-h-screen">
       {/* ── 1. SECTION 01: INSTITUTIONAL THESIS & CODE OF ETHICS (WHY MJV EXISTS HERO) ── */}
@@ -180,7 +178,7 @@ function About() {
                       />
                     </svg>
                     <span className="font-serif italic text-base sm:text-lg text-[#036089] tracking-tight whitespace-nowrap">
-                      Vision. Mission. Values.
+                      Capital. Conviction. Character.
                     </span>
                   </div>
 
@@ -223,14 +221,15 @@ function About() {
             </div>
 
             {/* Right Column: Photo */}
-            <div className="lg:col-span-6 relative mt-6 lg:mt-0 lg:-mr-6 xl:-mr-12">
+            <div className="lg:col-span-6 relative mt-6 lg:mt-0">
               <div className="relative sm:pl-4 lg:pl-8">
                 {/* Image Container */}
                 <div className="relative rounded-3xl overflow-hidden shadow-lg aspect-[4/3] w-full bg-neutral-100">
                   <img
                     src={generalPhoto}
                     alt="Mount Judi Ventures Partners and Team"
-                    loading="lazy"
+                    decoding="async"
+                    fetchPriority="high"
                     className="w-full h-full object-cover object-center"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
@@ -250,30 +249,34 @@ function About() {
         className="bg-white pt-10 pb-12 sm:pt-12 sm:pb-14 md:pt-14 md:pb-16 border-t border-black/[0.08] scroll-mt-28"
       >
         <div className="container-tight">
-          {/* Unified Hero Row: Narrative + Vision/Mission Boxes (Left) | Timeline Graph (Right) */}
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left Column: Headline, Narrative & Vision/Mission Boxes */}
-            <div className="lg:col-span-6 flex flex-col justify-between">
-              <div>
-                <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-neutral-950 leading-[0.98] mb-5">
-                  Capital, conviction,{" "}
-                  <span className="text-[#036089]">character.</span>
-                </h2>
-                <p className="font-sans text-sm sm:text-base text-neutral-700 leading-relaxed max-w-2xl">
-                  Mount Judi Ventures was founded by successful entrepreneurs with a vision of
-                  creating long-term wealth through fair, ethical, and mutually beneficial venture
-                  capital investments. We invest from Seed to Series A, partnering with ambitious
-                  founders building businesses that solve meaningful problems at scale. Our
-                  conviction lies in backing visionary entrepreneurs creating the next generation of
-                  category-defining companies in New India.
-                </p>
-              </div>
+          {/* Top Header Row: Headline (Left) | Intro Narrative (Right) */}
+          <div className="grid lg:grid-cols-12 gap-6 lg:gap-10 xl:gap-12 items-end mb-8 sm:mb-10">
+            <div className="lg:col-span-5">
+              <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-neutral-950 leading-[0.98]">
+                Vision, Mission,{" "}
+                <span className="text-[#036089]">Values.</span>
+              </h2>
+            </div>
+            <div className="lg:col-span-7">
+              <p className="font-sans text-sm sm:text-base text-neutral-700 leading-relaxed max-w-3xl">
+                Mount Judi Ventures was founded by successful entrepreneurs with a vision of
+                creating long-term wealth through fair, ethical, and mutually beneficial venture
+                capital investments. We invest from Seed to Series A, partnering with ambitious
+                founders building businesses that solve meaningful problems at scale. Our
+                conviction lies in backing visionary entrepreneurs creating the next generation of
+                category-defining companies in New India.
+              </p>
+            </div>
+          </div>
 
-              {/* Two Boxes Below: Vision & Mission */}
-              <div className="mt-7 sm:mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+          {/* Aligned Same-Level Row: Vision & Mission Cards (Left) | Milestone Diagram (Right) */}
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-stretch">
+            {/* Left Column: Vision & Mission Cards */}
+            <div className="lg:col-span-5 flex">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 w-full">
                 {/* Vision Box (Teal) */}
-                <div className="rounded-[28px] bg-[#036089] p-5 sm:p-6 text-white flex flex-col justify-between min-h-[235px] shadow-sm transition-all duration-300 hover:shadow-md">
-                  <div className="flex items-center justify-between mb-4">
+                <div className="rounded-[28px] bg-[#036089] p-5 sm:p-6 text-white flex flex-col justify-start h-full min-h-[250px] shadow-sm transition-all duration-300 hover:shadow-md">
+                  <div className="flex items-center justify-between mb-6 sm:mb-7">
                     <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-white">
                       <ShieldCheck className="w-4 h-4" />
                     </div>
@@ -282,10 +285,10 @@ function About() {
                     </span>
                   </div>
                   <div>
-                    <div className="font-display text-xl sm:text-2xl font-extrabold tracking-tight uppercase">
+                    <div className="font-display text-2xl sm:text-[26px] font-extrabold tracking-tight uppercase">
                       Vision
                     </div>
-                    <p className="text-[11px] sm:text-xs text-white/90 mt-2 font-sans leading-relaxed">
+                    <p className="text-[13px] sm:text-[13.5px] xl:text-sm text-white mt-2.5 font-sans leading-relaxed">
                       To nurture and empower founders to build successful enterprises having strong
                       ethical foundation - solving large-scale problems through innovation and
                       perseverance to create lasting value for investors and benefit to society
@@ -294,8 +297,8 @@ function About() {
                 </div>
 
                 {/* Mission Box (Gold) */}
-                <div className="rounded-[28px] bg-[#b78c2d] p-5 sm:p-6 text-white flex flex-col justify-between min-h-[235px] shadow-sm transition-all duration-300 hover:shadow-md">
-                  <div className="flex items-center justify-between mb-4">
+                <div className="rounded-[28px] bg-[#b78c2d] p-5 sm:p-6 text-white flex flex-col justify-start h-full min-h-[250px] shadow-sm transition-all duration-300 hover:shadow-md">
+                  <div className="flex items-center justify-between mb-6 sm:mb-7">
                     <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-white">
                       <TrendingUp className="w-4 h-4" />
                     </div>
@@ -304,10 +307,10 @@ function About() {
                     </span>
                   </div>
                   <div>
-                    <div className="font-display text-xl sm:text-2xl font-extrabold tracking-tight uppercase">
+                    <div className="font-display text-2xl sm:text-[26px] font-extrabold tracking-tight uppercase">
                       Mission
                     </div>
-                    <p className="text-[11px] sm:text-xs text-white/95 mt-2 font-sans leading-relaxed">
+                    <p className="text-[13px] sm:text-[13.5px] xl:text-sm text-white mt-2.5 font-sans leading-relaxed">
                       Provide capital, strategic insights, operational expertise, pragmatic guidance,
                       hands on support, and a valuable ecosystem - becoming the trusted and foremost
                       partner for exceptional founders building profitable companies
@@ -317,104 +320,204 @@ function About() {
               </div>
             </div>
 
-            {/* Right Column: Interactive Milestone Bar Chart (unchanged) */}
-            <div className="lg:col-span-6 flex flex-col justify-between">
-              {/* Telemetry Tag on top right */}
-              <div className="flex justify-end font-mono text-[11px] uppercase tracking-widest text-neutral-500 mb-6 font-semibold">
-                <span>A short timeline 2018 — 2026</span>
+            {/* Right Column: Alternating Chevron Process Milestone Timeline */}
+            <div className="lg:col-span-7 flex flex-col justify-between">
+              {/* Telemetry Header Row */}
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <span className="px-3.5 py-1 rounded-full bg-[#036089] text-white font-mono text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold shadow-xs">
+                  KEY MILESTONES
+                </span>
+                <span className="font-mono text-[11px] uppercase tracking-widest text-neutral-700 font-semibold">
+                  A short timeline 2018 — 2026
+                </span>
               </div>
 
-              {/* Chart Container */}
-              <div className="relative pt-12 pb-2">
-                {/* Connecting Arch Benchmark Line with Pill Badge */}
-                <div className="absolute top-1 left-2 sm:left-4 right-2 sm:right-4 h-12 border-t border-l border-[#036089]/30 rounded-tl-2xl pointer-events-none flex items-start justify-center">
-                  {/* Central Pill Badge */}
-                  <div className="relative -top-3.5 px-3.5 py-1 rounded-full bg-[#036089] text-white font-mono text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold shadow-xs">
-                    6 KEY MILESTONES
-                  </div>
-                  {/* Left dot */}
-                  <div className="absolute bottom-0 left-[-3px] w-1.5 h-1.5 rounded-full bg-[#036089]" />
-                  {/* Right arrow */}
-                  <div className="absolute top-[-4px] right-0 w-2 h-2 border-t-2 border-r-2 border-[#036089] rotate-45" />
+              {/* Desktop Horizontal Interlocking Chevron Infographic */}
+              <div className="hidden sm:block">
+                {/* Top Callouts + Stems Locked to Odd Chevron Centers (2019 -> MJIGF, 2023 -> MJIMF, 2026 -> MJIGF II) */}
+                <div className="grid grid-cols-12 w-full mb-1.5 items-end">
+                  {timelineMilestones
+                    .filter((_, idx) => idx % 2 === 1)
+                    .map((m, oddIdx) => {
+                      const isSelected = activeYear === m.y;
+                      const spanClass =
+                        oddIdx === 0
+                          ? "col-start-2 col-end-6 px-2"
+                          : oddIdx === 1
+                            ? "col-start-6 col-end-10 px-2"
+                            : "col-start-11 col-end-13";
+                      return (
+                        <button
+                          key={m.y}
+                          type="button"
+                          onMouseEnter={() => setActiveYear(m.y)}
+                          onFocus={() => setActiveYear(m.y)}
+                          onClick={() => setActiveYear(m.y)}
+                          className={`group flex flex-col items-center text-center justify-end cursor-pointer focus:outline-none ${spanClass}`}
+                        >
+                          <div className={oddIdx === 2 ? "w-[150px] xl:w-[170px]" : "w-full"}>
+                            <div
+                              className={`font-display text-2xl xl:text-[28px] font-black tracking-tight leading-none transition-colors ${isSelected ? "text-[#036089]" : "text-[#036089]/90 group-hover:text-[#036089]"
+                                }`}
+                            >
+                              {m.y}
+                            </div>
+                            <p
+                              className={`font-sans text-xs xl:text-[13px] leading-snug mt-1.5 transition-colors ${isSelected ? "text-neutral-950 font-semibold" : "text-neutral-900 group-hover:text-neutral-950"
+                                }`}
+                            >
+                              {m.t}
+                            </p>
+                          </div>
+                          <div className="mt-2 flex flex-col items-center pointer-events-none" aria-hidden="true">
+                            <span className="w-px h-3.5 bg-[#036089]/55" />
+                            <span
+                              className={`w-1.5 h-1.5 rounded-full transition-transform ${isSelected ? "bg-[#036089] scale-125" : "bg-[#036089]/70"
+                                }`}
+                            />
+                          </div>
+                        </button>
+                      );
+                    })}
                 </div>
 
-                {/* Vertical Bar Chart Bars */}
-                <div className="flex items-end justify-between gap-2 sm:gap-4 h-64 sm:h-72 pt-8 border-b border-black/10">
-                  {timelineMilestones.map((m) => {
+                {/* Interlocking 6-Column Chevron Ribbon */}
+                <div className="grid grid-cols-6 w-full" role="list" aria-label="Mount Judi Ventures Milestones">
+                  {timelineMilestones.map((m, idx) => {
+                    const isEven = idx % 2 === 0;
                     const isSelected = activeYear === m.y;
+                    const clipPath =
+                      idx === 0
+                        ? "polygon(0% 0%, calc(100% - 13px) 0%, 100% 50%, calc(100% - 13px) 100%, 0% 100%)"
+                        : "polygon(0% 0%, calc(100% - 13px) 0%, 100% 50%, calc(100% - 13px) 100%, 0% 100%, 13px 50%)";
+                    const widthClass =
+                      idx === 0
+                        ? "w-[calc(100%+3px)] pl-1 pr-3"
+                        : idx === timelineMilestones.length - 1
+                          ? "w-[calc(100%+3px)] -ml-[3px] pl-3.5 pr-2"
+                          : "w-[calc(100%+6px)] -ml-[3px] pl-3.5 pr-3";
 
                     return (
-                      <button
-                        key={m.y}
-                        type="button"
-                        onMouseEnter={() => setActiveYear(m.y)}
-                        onFocus={() => setActiveYear(m.y)}
-                        onClick={() => setActiveYear(m.y)}
-                        className="group flex-1 flex flex-col items-center justify-end h-full cursor-pointer focus:outline-none"
-                      >
-                        {/* Tag on top of bar */}
-                        <span
-                          className={`font-mono text-[9px] sm:text-[10px] mb-2 transition-colors whitespace-nowrap ${isSelected
-                            ? "text-[#036089] font-bold"
-                            : "text-neutral-500 group-hover:text-[#036089]"
+                      <div key={m.y} className="relative h-14 xl:h-16">
+                        <button
+                          type="button"
+                          onMouseEnter={() => setActiveYear(m.y)}
+                          onFocus={() => setActiveYear(m.y)}
+                          onClick={() => setActiveYear(m.y)}
+                          style={{ clipPath }}
+                          className={`h-full flex items-center justify-center transition-colors duration-200 cursor-pointer focus:outline-none ${widthClass} ${isEven
+                            ? isSelected
+                              ? "bg-[#a37b23]"
+                              : "bg-[#b78c2d] hover:bg-[#a37b23]"
+                            : isSelected
+                              ? "bg-[#024c6d]"
+                              : "bg-[#036089] hover:bg-[#024c6d]"
                             }`}
+                          aria-pressed={isSelected}
+                          title={`${m.y} — ${m.tag}`}
                         >
-                          {m.tag}
-                        </span>
-
-                        {/* Vertical Bar */}
-                        <div
-                          style={{ height: `${m.height}%` }}
-                          className={`w-3 sm:w-4 rounded-t-full transition-all duration-300 ${isSelected
-                            ? "bg-[#036089] ring-2 ring-[#b78c2d] ring-offset-2"
-                            : "bg-neutral-900 group-hover:bg-[#036089]"
-                            }`}
-                        />
-
-                        {/* Year Label Below Bar */}
-                        <span
-                          className={`font-mono text-[10px] sm:text-[11px] mt-2.5 transition-colors ${isSelected
-                            ? "text-[#036089] font-bold"
-                            : "text-neutral-500 group-hover:text-neutral-950"
-                            }`}
-                        >
-                          {m.y}
-                        </span>
-                      </button>
+                          <span className="font-mono text-[10px] xl:text-[11px] font-bold uppercase tracking-wider text-white text-center leading-tight">
+                            {m.tag}
+                          </span>
+                        </button>
+                      </div>
                     );
                   })}
                 </div>
 
-                {/* Interactive Milestone Detail Callout for Selected Year */}
-                <div className="mt-6 p-4 sm:p-5 rounded-2xl bg-neutral-50 border border-black/10 transition-all duration-200">
-                  <div className="flex items-center gap-2.5 mb-2">
-                    <span className="px-2.5 py-0.5 rounded-md bg-[#036089] text-white font-mono text-[11px] font-bold">
-                      {selectedMilestone.y}
-                    </span>
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-500 font-semibold">
-                      Institutional Milestone
-                    </span>
-                  </div>
-                  <p className="font-sans text-xs sm:text-sm text-neutral-800 leading-relaxed">
-                    {selectedMilestone.t}
-                  </p>
+                {/* Bottom Stems + Callouts Locked to Even Chevron Centers (2018 -> FOUNDED, 2020 -> UN PRI, 2024 -> 13 Companies) */}
+                <div className="grid grid-cols-12 w-full mt-1.5 items-start">
+                  {timelineMilestones
+                    .filter((_, idx) => idx % 2 === 0)
+                    .map((m, evenIdx) => {
+                      const isSelected = activeYear === m.y;
+                      const spanClass =
+                        evenIdx === 0
+                          ? "col-start-1 col-end-3"
+                          : evenIdx === 1
+                            ? "col-start-4 col-end-8 px-2"
+                            : "col-start-8 col-end-12 px-2";
+                      return (
+                        <button
+                          key={m.y}
+                          type="button"
+                          onMouseEnter={() => setActiveYear(m.y)}
+                          onFocus={() => setActiveYear(m.y)}
+                          onClick={() => setActiveYear(m.y)}
+                          className={`group flex flex-col items-center text-center justify-start cursor-pointer focus:outline-none ${spanClass}`}
+                        >
+                          <div className="mb-2 flex flex-col items-center pointer-events-none" aria-hidden="true">
+                            <span
+                              className={`w-1.5 h-1.5 rounded-full transition-transform ${isSelected ? "bg-[#b78c2d] scale-125" : "bg-[#b78c2d]/70"
+                                }`}
+                            />
+                            <span className="w-px h-3.5 bg-[#b78c2d]/55" />
+                          </div>
+                          <div className={evenIdx === 0 ? "w-[150px] xl:w-[170px]" : "w-full"}>
+                            <div
+                              className={`font-display text-2xl xl:text-[28px] font-black tracking-tight leading-none transition-colors ${isSelected ? "text-[#b78c2d]" : "text-[#b78c2d]/90 group-hover:text-[#b78c2d]"
+                                }`}
+                            >
+                              {m.y}
+                            </div>
+                            <p
+                              className={`font-sans text-xs xl:text-[13px] leading-snug mt-1.5 transition-colors ${isSelected ? "text-neutral-950 font-semibold" : "text-neutral-900 group-hover:text-neutral-950"
+                                }`}
+                            >
+                              {m.t}
+                            </p>
+                          </div>
+                        </button>
+                      );
+                    })}
                 </div>
+              </div>
+
+              {/* Mobile Stacked Chevron Steps */}
+              <div className="sm:hidden space-y-3">
+                {timelineMilestones.map((m, idx) => {
+                  const isEven = idx % 2 === 0;
+                  return (
+                    <div
+                      key={m.y}
+                      className="rounded-2xl border border-black/10 bg-neutral-50/70 p-4 flex items-start gap-3.5"
+                    >
+                      <span
+                        className={`shrink-0 px-2.5 py-1 rounded-md font-mono text-[10px] font-bold uppercase tracking-wider text-white ${isEven ? "bg-[#b78c2d]" : "bg-[#036089]"
+                          }`}
+                      >
+                        {m.tag}
+                      </span>
+                      <div className="min-w-0">
+                        <div
+                          className={`font-display text-xl font-black tracking-tight leading-none ${isEven ? "text-[#b78c2d]" : "text-[#036089]"
+                            }`}
+                        >
+                          {m.y}
+                        </div>
+                        <p className="font-sans text-xs text-neutral-700 leading-relaxed mt-1">
+                          {m.t}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>
 
           {/* Bottom Line: 5 Circular Value Cards with Spiral Dotted Arrow Line */}
-          <div className="mt-10 sm:mt-12 pt-8 sm:pt-10 border-t border-black/[0.08]">
+          <div className="mt-10 sm:mt-14">
             <div className="flex flex-wrap justify-center lg:flex-nowrap lg:items-center lg:justify-between gap-4 lg:gap-1">
               {sharedValues.map((item, idx) => (
                 <Fragment key={item.title}>
                   <div
-                    className={`w-[215px] h-[215px] lg:w-[168px] lg:h-[168px] xl:w-[206px] xl:h-[206px] shrink-0 rounded-full ${item.cardClass} border-2 border-neutral-950 shadow-xs p-5 lg:p-4 xl:p-5 flex flex-col items-center justify-center text-center`}
+                    className={`w-[220px] h-[220px] lg:w-[174px] lg:h-[174px] xl:w-[210px] xl:h-[210px] shrink-0 rounded-full ${item.cardClass} border-2 border-neutral-950 shadow-xs p-5 lg:p-3.5 xl:p-4 flex flex-col items-center justify-center text-center`}
                   >
-                    <h3 className={`font-display text-[13px] lg:text-[11.5px] xl:text-[13px] font-extrabold leading-snug px-1 ${item.titleColor}`}>
+                    <h3 className={`font-display text-[15px] lg:text-[13px] xl:text-[15px] font-extrabold leading-snug px-1 ${item.titleColor}`}>
                       {item.title}
                     </h3>
-                    <p className="font-sans text-[11px] lg:text-[10px] xl:text-[11px] text-neutral-700 leading-snug mt-1.5 px-1">
+                    <p className="font-sans text-[12.5px] lg:text-[11px] xl:text-[12.5px] text-neutral-800 leading-snug mt-1.5 px-1">
                       {item.detail}
                     </p>
                   </div>
@@ -442,17 +545,10 @@ function About() {
               <span className="bg-[#036089] text-white px-4 py-0.5 rounded-full inline-block font-sans font-bold">
                 Pillars </span>
             </h1>
-            <p className="font-sans text-xl sm:text-2xl md:text-3xl text-neutral-800 font-normal leading-snug tracking-tight">
-              Mount Judi Ventures along with our co-investors backs{" "}
-              <span className="font-bold text-neutral-950">
-                technology transformation leading to innovation &amp; novel business models
-              </span>
-              , meeting the growing demand &amp; aspiration of people.
-            </p>
           </div>
 
           {/* 5-Column Stats & Criteria Row */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-5 mb-8 sm:mb-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-5 mb-3 sm:mb-4">
             {/* Pillar 1: High Potential */}
             <div className="flex flex-col">
               <div className="font-display font-black text-3xl sm:text-4xl lg:text-[36px] xl:text-[44px] text-[#036089] tracking-tight leading-none">
@@ -556,6 +652,13 @@ function About() {
                   alt="Sherif Kottapurath, Partner at Mount Judi Ventures"
                   className="w-full h-full object-cover object-center"
                 />
+              </div>
+              <div className="flex justify-end pt-6">
+                <p className="font-mono text-xs sm:text-sm text-neutral-700 max-w-xl text-right leading-relaxed">
+                  Mount Judi Ventures along with our co-investors backs technology transformation
+                  leading to innovation &amp; novel business models, meeting the growing demand
+                  &amp; aspiration of people.
+                </p>
               </div>
             </div>
           </div>
