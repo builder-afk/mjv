@@ -26,6 +26,7 @@ const registeredFunds = [
     regNo: "IN/AIF2/18-19/0536",
     scoresId: "AIF00656",
     manager: "Mount Judi Ventures LLP",
+    sponsor: "Mount Judi Ventures LLP",
     trustee: "Vistra ITCL (India) Limited",
   },
   {
@@ -34,6 +35,7 @@ const registeredFunds = [
     regNo: "IN/AIF1/22-23/1068",
     scoresId: "AIF0094",
     manager: "Mount Judi Ventures LLP",
+    sponsor: "Mount Judi Ventures LLP",
     trustee: "Vistra ITCL (India) Limited",
   },
   {
@@ -42,6 +44,7 @@ const registeredFunds = [
     regNo: "IN/AIF2/26-27/2378",
     scoresId: "AIFN01058",
     manager: "Mount Judi Ventures LLP",
+    sponsor: "Mount Judi Ventures LLP",
     trustee: "Vistra ITCL (India) Limited",
   },
 ];
@@ -135,6 +138,10 @@ function DisclosuresPage() {
                       <span className="font-bold text-neutral-950">{f.manager}</span>
                     </div>
                     <div className="flex justify-between gap-2">
+                      <span className="text-neutral-500 uppercase font-semibold">Sponsor</span>
+                      <span className="font-bold text-neutral-950">{f.sponsor}</span>
+                    </div>
+                    <div className="flex justify-between gap-2">
                       <span className="text-neutral-500 uppercase font-semibold">Trustee</span>
                       <span className="font-bold text-neutral-950">{f.trustee}</span>
                     </div>
@@ -151,7 +158,7 @@ function DisclosuresPage() {
                 benchmarking (NSE, CRISIL, Preqin) as mandated under SEBI AIF regulations.
               </p>
               <p>
-                <strong>Entity &amp; Registered Office:</strong> Mount Judi Ventures LLP ·
+                <strong>Registered Office:</strong> Mount Judi Ventures LLP ·
                 Registered Office: 1/1, The Presidency, #1, St. Marks Road, Bengaluru – 560 001 ·
                 Corporate Office: 4th Floor, #85, Sheriff House, Richmond Road, Bengaluru – 560025.
               </p>

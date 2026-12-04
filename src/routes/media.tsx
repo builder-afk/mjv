@@ -424,11 +424,11 @@ function MediaPage() {
       {/* ═══════════════════════════════════════════════════════════
           0. LEAD HERO - 3-COLUMN PORTFOLIO DOSSIER & MEDIA HIGHLIGHTS
       ═══════════════════════════════════════════════════════════ */}
-      <section id="press-releases" className="scroll-mt-24 relative overflow-hidden bg-white pt-4 pb-4 sm:pt-6 sm:pb-6">
+      <section id="portfolio-milestones" className="scroll-mt-24 relative overflow-hidden bg-white pt-4 pb-4 sm:pt-6 sm:pb-6">
         <div className="container-tight">
 
           <h1 className="font-display font-black text-4xl sm:text-5xl md:text-6xl tracking-[-0.03em] leading-[0.98] text-neutral-950 mb-8 sm:mb-10">
-            Press Releases
+            Portfolio Milestones
           </h1>
 
           {/* 3-Column Dossier Dashboard */}
