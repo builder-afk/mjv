@@ -87,6 +87,7 @@ const nav: readonly {
     label: "Media",
     sections: [
       { id: "press-releases", label: "Press Releases" },
+      { id: "youtube-presence", label: "YouTube Presence" },
       { id: "portfolio-news-insights", label: "Portfolio News & Insights" },
     ],
   },

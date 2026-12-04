@@ -647,7 +647,7 @@ export const companies: Company[] = [
       {
         title:
           "Gates Foundation: Backed and spotlighted Bengaluru-based medical device maker InnAccel Technologies",
-        url: "https://www.gatesfoundation.org/about/committed-grants/2025/11/inv-092355",
+        url: "https://www.linkedin.com/posts/fetallite-ugcPost-7465249879204925441-28-6/",
       },
       {
         title:

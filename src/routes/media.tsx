@@ -1,9 +1,11 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useMemo, useEffect } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
+  Award,
   Check,
+  Play,
 } from "lucide-react";
 import { companies, type Company } from "../lib/portfolio-data";
 import { PortfolioNewsScrollytelling } from "@/components/portfolio-scrollytelling";
@@ -25,7 +27,7 @@ const PORTFOLIO_ACTION_IMAGES = [
     title: "InnAccel × Bill Gates",
     alt: "Bill Gates showcasing InnAccel Fetal Lite technology",
     objectClass: "object-center",
-    href: "https://www.gatesfoundation.org/about/committed-grants/2025/11/inv-092355",
+    href: "https://www.linkedin.com/posts/fetallite-ugcPost-7465249879204925441-28-6/",
   },
   {
     src: narayanJpg,
@@ -35,6 +37,320 @@ const PORTFOLIO_ACTION_IMAGES = [
     href: "https://economictimes.indiatimes.com/tech/funding/infosys-backed-4basecare-raises-rs-128-crore-plans-to-take-its-cancer-testing-platform-global/articleshow/131638999.cms",
   },
 ] as const;
+
+const PORTFOLIO_YOUTUBE_VIDEOS = [
+  {
+    id: "iOdYlCsH9Ys",
+    url: "https://youtu.be/iOdYlCsH9Ys?si=1c4uSEjvtig60_xG",
+    company: "Hexalog",
+    channel: "Hexalog",
+    title: "The New Role of Logistics for MSMEs | Hexalog x YourStory",
+  },
+  {
+    id: "1chKn8nsIqQ",
+    url: "https://youtu.be/1chKn8nsIqQ?si=Egt_UMQ_zQLfagMM",
+    company: "4baseCare",
+    channel: "Art of Healing Cancer",
+    title: "How AI & Genomics Are Shaping Personalized Cancer Treatment | Hitesh Goswami",
+  },
+  {
+    id: "1gfz3R_VcRQ",
+    url: "https://youtu.be/1gfz3R_VcRQ?si=EXLJK3migAfRXCGs",
+    company: "4baseCare",
+    channel: "4baseCare",
+    title: "A Real Patient Story: The Power of Precision Oncology",
+  },
+  {
+    id: "USbdBKYfhTY",
+    url: "https://youtu.be/USbdBKYfhTY?si=4pfsVEWBr2dHeIYI",
+    company: "4baseCare",
+    channel: "4baseCare",
+    title: "Future of Healthcare is Personal",
+  },
+  {
+    id: "LBNrSYHDUiM",
+    url: "https://youtu.be/LBNrSYHDUiM?si=NYSvrgxfziWMsPyn",
+    company: "4baseCare",
+    channel: "4baseCare",
+    title: "Same Cancer, Different DNA, Different Treatment?",
+  },
+  {
+    id: "cykaTBQ_HmA",
+    url: "https://youtu.be/cykaTBQ_HmA?si=kJ2n8N-UF5Ml7yQT",
+    company: "Protein Chef",
+    channel: "Protein Chef India",
+    title: "Inside a ₹200 Cr D2C Brand | New Product Development Secrets",
+  },
+  {
+    id: "A5ZY9vv4eSg",
+    url: "https://youtu.be/A5ZY9vv4eSg?si=PbjRjeu1ZU2MudGL",
+    company: "Skye Air",
+    channel: "AIM Network",
+    title: "Skye Air Has Done 4 Million Drone Deliveries Without Using Cameras",
+  },
+  {
+    id: "Fj4AigIADuU",
+    url: "https://youtu.be/Fj4AigIADuU?si=VzvyOAk1JTGVt7q3",
+    company: "InnAccel",
+    channel: "CashBook",
+    title: "This Medical Device Company Is Fighting 2 Lakh Newborn Deaths A Year | InnAccel",
+  },
+  {
+    id: "6WdEhXOHVDo",
+    url: "https://youtu.be/6WdEhXOHVDo?si=Bk_gcG6EcREoBHIq",
+    company: "Dil Foods",
+    channel: "SET India",
+    title: "Shark Tank India 3 | New Shark Ritesh को पसंद आई 'Dil Foods' की Founder की Strategy",
+  },
+  {
+    id: "pLU25fAtclc",
+    url: "https://youtu.be/pLU25fAtclc?si=UA023Q-2qSZEEbqq",
+    company: "Dil Foods",
+    channel: "Sony LIV",
+    title: "Sharks ने लिए 'Dil Foods' की Tamaatar Chaat के चटकारे | Shark Tank India 3 | 100 Crore Valuation",
+  },
+  {
+    id: "gjUxX6Q8bmI",
+    url: "https://youtu.be/gjUxX6Q8bmI?si=0ZAPTcFbHOTeqrB_",
+    company: "Rubick.ai",
+    channel: "JioGenNext",
+    title: "JioGenNext Summit 2026 | Kiran Ramakrishna, founder & CEO of Rubick.ai",
+  },
+  {
+    id: "wFh9sFF4vXc",
+    url: "https://youtu.be/wFh9sFF4vXc?si=-GX2dfPr50g64epl",
+    company: "Rubick.ai",
+    channel: "JioGenNext",
+    title: "Founder Talks | MAP Cohort 2025 | Kiran Ramakrishna of Rubick.ai",
+  },
+  {
+    id: "8WlqeDUjOV8",
+    url: "https://youtu.be/8WlqeDUjOV8?si=5lnyJ3yE8hi-SJbw",
+    company: "Boingg!",
+    channel: "Sony LIV",
+    title: "Aman ने क्यों दिया इस Founder को 'D' Grade? | Shark Tank India S5 | Full Pitch",
+  },
+] as const;
+
+type AwardBullet = {
+  text: string;
+  url: string;
+};
+
+type AwardItem = {
+  company: string;
+  slug: string;
+  items: readonly AwardBullet[];
+};
+
+const PORTFOLIO_AWARDS: readonly AwardItem[] = [
+  {
+    company: "Skye Air",
+    slug: "skye-air",
+    items: [
+      {
+        text: "Startup World Cup India 2026",
+        url: "https://electronicsera.in/skye-air-mobility-wins-startup-world-cup-india-at-imc-2026/",
+      },
+      {
+        text: "Drone Tech Startup of the Year 2026.",
+        url: "https://digitalterminal.in/startup/skye-air-mobility-bags-drone-tech-start-up-of-the-year-award",
+      },
+      {
+        text: "SAFE STEPS D-Tech Award.",
+        url: "https://www.prudentialplc.com/en/sustainability-social-impact/prudence-foundation/news-and-publications/safe-steps-d-tech-awards-2025-winners-announced/",
+      },
+    ],
+  },
+  {
+    company: "InnAccel",
+    slug: "innaccel",
+    items: [
+      {
+        text: "Innovator of the Year (Nov 2025): Awarded at the Bengaluru Tech Summit / Smart Bio Awards for MedTech innovations.",
+        url: "https://www.linkedin.com/posts/bengaluru-tech-summit_bts2025-btsfuturise-karnatakainnovation-activity-7396805107264294912-qSqU/",
+      },
+      {
+        text: "Prix Galien India Award (Mar 2025): Won Best Startup / Digital Health Solution for its product portfolio.",
+        url: "https://www.linkedin.com/posts/the-galien-foundation_innaccel-saans-vapcare-activity-7317766129647603714-Vw6V/",
+      },
+      {
+        text: "Andhra Pradesh MedTech Innovation Challenge (Mar 2025): Named runners-up at the Ratan Tata Innovation Hub challenge.",
+        url: "https://innaccel.com/news-and-awards/",
+      },
+      {
+        text: "MIT Solve & UNITAID (Aug 2024): Honored in the Global Health Equity category and recognized by the WHO-hosted agency for the SAANS device.",
+        url: "https://www.linkedin.com/feed/update/urn:li:activity:7251520475170758656/",
+      },
+    ],
+  },
+  {
+    company: "4baseCare",
+    slug: "4basecare",
+    items: [
+      {
+        text: "Entrepreneur of the Year (2024–25) – BioSpectrum India Excellence Awards 2025.",
+        url: "https://www.biospectrumindia.com/news/96/27028/biospectrum-india-excellence-awards-2025-celebrates-bio-innovation-leadership.html",
+      },
+      {
+        text: "Exceptional Contribution in Precision Oncology – AIM 2023.",
+        url: "https://analyticsindiamag.com/ai-startups/this-infosys-backed-bengaluru-startup-is-beating-cancer-with-genomics-ai",
+      },
+    ],
+  },
+  {
+    company: "ConveGenius",
+    slug: "convegenius",
+    items: [
+      {
+        text: "Global EdTech Prize Finalist (2026).",
+        url: "https://www.business-standard.com/content/press-releases-ani/swiftpal-from-convegenius-ai-in-india-named-in-top-25-shortlists-for-second-annual-global-edtech-prize-126072901074_1.html",
+      },
+      {
+        text: "AI for Education Awards Global Finalist (2026)",
+        url: "https://t4.education/blog/unveiling-the-top-25-shortlisted-for-the-second-global-edtech-prize/",
+      },
+      {
+        text: "CIPS Innovation Award (2025)",
+        url: "https://cips.org.in/public/innovations/pdf/pdfFile_1769765913_0.pdf",
+      },
+    ],
+  },
+  {
+    company: "Dil Foods",
+    slug: "dil-foods",
+    items: [
+      {
+        text: "Cloud Kitchen of the Year (2023): Awarded at the 12th Indian Restaurant Congress & Awards",
+        url: "https://www.restaurantindia.in/article/why-this-bangalore-based-virtual-restaurant-operator-wants-to-become-oyo-of-restaurant-biz.14395",
+      },
+    ],
+  },
+  {
+    company: "Bajo Foods",
+    slug: "protein-chef",
+    items: [
+      {
+        text: "India Icon Award (2023) – Bajo Foods won in the category of Healthy Cloud Kitchen Chain of the Year",
+        url: "https://lofoods.fit/blogs/in-the-news",
+      },
+    ],
+  },
+  {
+    company: "Hexalog",
+    slug: "hexalog",
+    items: [
+      {
+        text: "CII SCALE Awards 2025: Received the Overall Excellence Award and the Digital Excellence Award",
+        url: "https://www.linkedin.com/company/hexalog/",
+      },
+      {
+        text: "India Cargo Awards 2026: Recognized with the DDP Game Changer Gold Award.",
+        url: "https://www.indiacargoaward.com/",
+      },
+    ],
+  },
+  {
+    company: "Flawsome",
+    slug: "flawsome",
+    items: [
+      {
+        text: "Forbes India Top 100 Startups 2025",
+        url: "https://www.forbesindia.com/article/upfront/brand-connect/leap-to-unicorn-season-3-meet-the-six-startups-leading-indias-next-wave-of-innovation/2991007/1",
+      },
+    ],
+  },
+  {
+    company: "Staqu",
+    slug: "staqu",
+    items: [
+      {
+        text: "MIT Sloan Management Review India (2026)",
+        url: "https://mitsloanindia.com/tag/aistartups20/",
+      },
+      {
+        text: "RTIH Innovation Awards (2025)",
+        url: "https://retailtechinnovationhub.com/awards/rtih-innovation-awards-2025",
+      },
+    ],
+  },
+];
+
+type AchievementItem = {
+  company: string;
+  tag: string;
+  title: string;
+  detail?: string;
+  href?: string;
+  slug: string;
+};
+
+const KEY_ACHIEVEMENTS: readonly AchievementItem[] = [
+  {
+    company: "InnAccel",
+    tag: "Gates Foundation · YouTube",
+    title: "Fetal Lite | Bill & Melinda Gates Foundation #Goalkeepers2030",
+    detail:
+      "Recognised by the Gates Foundation as a breakthrough technology to reduce maternal and intrapartum mortality.",
+    href: "https://www.youtube.com/watch?v=aAPywaCCcCg",
+    slug: "innaccel",
+  },
+  {
+    company: "4baseCare",
+    tag: "BIRAC – RDI Fund",
+    title: "Secured ₹100 Crore Under BIRAC–RDI Fund",
+    detail:
+      "The 4baseCare team secured ₹100 crore under the Biotechnology Industry Research Assistance Council (BIRAC)–RDI Fund.",
+    href: "https://www.linkedin.com/company/4basecare/",
+    slug: "4basecare",
+  },
+  {
+    company: "Skye Air",
+    tag: "IMC 2026",
+    title: "IMC 2026 5G Innovation Hackathon",
+    detail: "Showcased next-generation 5G-enabled autonomous drone logistics at India Mobile Congress 2026.",
+    href: "https://www.ericsson.com/en/press-releases/2/2026/ericsson-showcases-whats-next-in-5g-ai-and-innovation-at-india-mobile-congress-2026",
+    slug: "skye-air",
+  },
+  {
+    company: "Skye Air",
+    tag: "2026",
+    title: "Ericsson Innovation Challenge 2026",
+    detail: "Ericsson Global Laureate — selected among the Top 6 startups globally.",
+    href: "https://www.ericsson.com/en/press-releases/2/2026/ericsson-showcases-whats-next-in-5g-ai-and-innovation-at-india-mobile-congress-2026",
+    slug: "skye-air",
+  },
+  {
+    company: "Dil Foods",
+    tag: "2024",
+    title: "Shark Tank India Season 3 Spotlight (2024)",
+    detail: "Featured on national television in Season 3 spotlighting virtual restaurant scaling across India.",
+    href: "https://youtu.be/6WdEhXOHVDo?si=Bk_gcG6EcREoBHIq",
+    slug: "dil-foods",
+  },
+  {
+    company: "4baseCare",
+    tag: "2025 Cohort",
+    title: "MSK iHub Challenge 2025 Cohort",
+    detail: "Selected for the Memorial Sloan Kettering Cancer Center iHub Challenge 2025 Cohort.",
+    href: "https://www.linkedin.com/company/4basecare/",
+    slug: "4basecare",
+  },
+  {
+    company: "Flawsome",
+    tag: "Spotlight",
+    title: "Adani Vande Bharatam",
+    detail: "Featured under the Adani Vande Bharatam initiative celebrating homegrown Indian brands.",
+    slug: "flawsome",
+  },
+  {
+    company: "Staqu",
+    tag: "AIM 2026",
+    title: "Top 15 AI Startups Powering India's Self-Reliance Mission",
+    detail: "Listed by Analytics India Magazine (AIM) 2026 among the Top 15 AI Startups Powering India's Self-Reliance Mission.",
+    slug: "staqu",
+  },
+];
 
 export const Route = createFileRoute("/media")({
   head: () => ({
@@ -118,148 +434,78 @@ function MediaPage() {
           {/* 3-Column Dossier Dashboard */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 xl:gap-10 items-start">
             {/* ──────────────────────────────────────────────────────────
-                COLUMN 1: PORTFOLIO MILESTONES
+                COLUMN 1: PORTFOLIO AWARDS & RECOGNITION (VERTICAL LOOP)
             ────────────────────────────────────────────────────────── */}
             <div className="flex flex-col">
               <div className="flex items-center justify-between pb-4">
                 <h2 className="text-3xl font-display font-black text-neutral-950 tracking-tight">
-                  Portfolio Milestones
+                  Awards &amp; Recognition
                 </h2>
               </div>
 
-              <div className="space-y-4">
-                {/* Card 1: 4baseCare BIRAC–RDI Fund */}
-                <div className="rounded-[24px] bg-white border border-neutral-300/80 p-5 shadow-xs flex flex-col justify-between hover:shadow-sm transition-shadow">
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#036089] text-white text-[11px] font-bold tracking-wide">
-                      2024–Present
-                    </span>
-                  </div>
-                  <div className="text-xs font-semibold text-neutral-400 mt-3 mb-1 uppercase tracking-wider">
-                    BIRAC – RDI Fund
-                  </div>
-                  <p className="text-sm font-bold text-neutral-900 leading-snug">
-                    The{" "}
-                    <a
-                      href="https://www.linkedin.com/company/4basecare/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[#036089] hover:text-[#C78D1E] hover:underline inline-flex items-center gap-0.5"
-                    >
-                      4baseCare
-                    </a>{" "}
-                    team secured ₹100 crore under the{" "}
-                    <a
-                      href="https://www.linkedin.com/company/biotechnology-industry-research-assistance-council-birac-/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[#036089] hover:text-[#C78D1E] hover:underline"
-                    >
-                      Biotechnology Industry Research Assistance Council (BIRAC)
-                    </a>
-                    –RDI Fund.
-                  </p>
-                  <div className="mt-4 pt-1">
-                    <div className="relative flex items-center w-full">
-                      <div className="w-full h-[2px] bg-neutral-200 rounded-full" />
-                      <div className="absolute left-0 w-2 h-2 rounded-full bg-neutral-900" />
-                      <div className="absolute right-0 w-2 h-2 rounded-full bg-neutral-900" />
-                    </div>
-                    <div className="flex justify-between items-center text-[10px] font-mono text-neutral-400 mt-1">
-                      <span>BIRAC–RDI</span>
-                      <span>Present</span>
-                    </div>
-                  </div>
-                </div>
+              <div className="relative h-[520px] sm:h-[580px] lg:h-[670px] overflow-hidden select-none">
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-white via-white/80 to-transparent z-10" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-white via-white/80 to-transparent z-10" />
 
-                {/* Card 2: FreshToHome Series D */}
-                <div className="rounded-[24px] bg-white border border-neutral-300/80 p-5 shadow-xs flex flex-col justify-between hover:shadow-sm transition-shadow">
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#036089] text-white text-[11px] font-bold tracking-wide">
-                      Series D
-                    </span>
-                  </div>
-                  <div className="text-xs font-semibold text-neutral-400 mt-3 mb-1 uppercase tracking-wider">
-                    Series D / Consumer Scale
-                  </div>
-                  <p className="text-sm font-bold text-neutral-900 leading-snug">
-                    Amazon, through its{" "}
-                    <a
-                      href="https://techcrunch.com/2021/04/15/amazon-announces-250-million-venture-fund-for-indian-startups/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[#036089] hover:text-[#C78D1E] hover:underline"
+                <div className="flex flex-col gap-4 pb-4 animate-marquee-vertical [animation-duration:48s]">
+                  {[...PORTFOLIO_AWARDS, ...PORTFOLIO_AWARDS].map((award, idx) => (
+                    <div
+                      key={`${award.company}-${idx}`}
+                      className="rounded-[24px] bg-white border border-neutral-300/80 p-5 shadow-xs hover:shadow-md hover:border-[#036089]/40 transition-all"
                     >
-                      India-focused Smbhav Venture Fund
-                    </a>
-                    , has led a $104 million Series D financing round in the Bengaluru-headquartered
-                    startup FreshToHome.
-                  </p>
-                  <div className="mt-4 pt-1">
-                    <div className="relative flex items-center w-full">
-                      <div className="w-full h-[2px] bg-neutral-200 rounded-full" />
-                      <div className="absolute left-0 w-2 h-2 rounded-full bg-neutral-900" />
-                      <div className="absolute right-0 w-2 h-2 rounded-full bg-neutral-900" />
-                    </div>
-                    <div className="flex justify-between items-center text-[10px] font-mono text-neutral-400 mt-1">
-                      <span>Bengaluru</span>
-                      <span>Present</span>
-                    </div>
-                  </div>
-                </div>
+                      <Link
+                        to="/portfolio/$slug"
+                        params={{ slug: award.slug }}
+                        className="group flex items-center justify-between gap-2"
+                      >
+                        <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#036089] text-white text-[11px] font-bold tracking-wide">
+                          {award.company}
+                        </span>
+                        <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-neutral-100 text-neutral-500 group-hover:bg-[#036089] group-hover:text-white transition-colors">
+                          <Award className="w-3.5 h-3.5 group-hover:hidden" />
+                          <ArrowUpRight className="w-3.5 h-3.5 hidden group-hover:block" />
+                        </span>
+                      </Link>
 
-                {/* Card 3: 4baseCare Series B */}
-                <div className="rounded-[24px] bg-white border border-neutral-300/80 p-5 shadow-xs flex flex-col justify-between hover:shadow-sm transition-shadow">
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#C78D1E] text-white text-[11px] font-bold tracking-wide">
-                      2021–2024
-                    </span>
-                    <div className="w-7 h-7 rounded-full bg-neutral-100 flex items-center justify-center text-neutral-500">
-                      <Check className="w-3.5 h-3.5" />
+                      <ul className="mt-3.5 space-y-2">
+                        {award.items.map((item, itemIdx) => (
+                          <li key={itemIdx}>
+                            <a
+                              href={item.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="group/link flex items-start justify-between gap-2 text-[13px] font-semibold text-neutral-900 hover:text-[#036089] leading-snug transition-colors"
+                            >
+                              <span className="flex items-start gap-2">
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#C78D1E] mt-1.5 shrink-0" />
+                                <span className="group-hover/link:underline underline-offset-2">
+                                  {item.text}
+                                </span>
+                              </span>
+                              <ArrowUpRight className="w-3.5 h-3.5 mt-0.5 shrink-0 text-neutral-400 group-hover/link:text-[#036089] transition-colors" />
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                  </div>
-                  <div className="text-xs font-semibold text-neutral-400 mt-3 mb-1 uppercase tracking-wider">
-                    Series B / Institutional Scale
-                  </div>
-                  <p className="text-sm font-bold text-neutral-900 leading-snug">
-                    <a
-                      href="https://www.linkedin.com/company/4basecare/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[#036089] hover:text-[#C78D1E] hover:underline inline-flex items-center gap-0.5"
-                    >
-                      4baseCare
-                    </a>{" "}
-                    closed ₹128 Cr ($15M+) Series B led by Infosys Technology Trust to expand South Asian cancer genomics testing across APAC &amp; global clinical research centers.
-                  </p>
-                  <div className="mt-4 pt-1">
-                    <div className="relative flex items-center w-full">
-                      <div className="w-full h-[2px] bg-neutral-200 rounded-full" />
-                      <div className="absolute left-0 w-2 h-2 rounded-full bg-neutral-900" />
-                      <div className="absolute right-0 w-2 h-2 rounded-full bg-neutral-900" />
-                    </div>
-                    <div className="flex justify-between items-center text-[10px] font-mono text-neutral-400 mt-1">
-                      <span>Sept</span>
-                      <span>Aug</span>
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
             </div>
 
             {/* ──────────────────────────────────────────────────────────
-                COLUMN 2: SECTOR FOCUS / IN THE FIELD / THESIS TAGS
+                COLUMN 2: MJV / PORTFOLIO SPOTLIGHT / IN THE NEWS
             ────────────────────────────────────────────────────────── */}
             <div className="flex flex-col lg:border-x border-neutral-300/70 lg:px-6">
-              {/* Block 1: Sector Focus */}
+              {/* Block 1: MJV */}
               <div className="pb-6 border-b border-neutral-300/70">
                 <div className="flex items-center justify-between pb-3">
                   <h2 className="text-3xl font-display font-black text-neutral-950 tracking-tight">
-                    Sector Focus
+                    MJV
                   </h2>
                 </div>
                 <p className="text-neutral-700 text-sm sm:text-base leading-relaxed font-medium">
-                  Precision Oncology, Autonomous Drone Corridors, Vision AI &amp; Video Intelligence, Clinical Bio-Informatics, Cross-Border Trade Infrastructure
+                  SEBI-registered venture capital firm backing high-integrity, tenacious founders from Seed to Series A across Disruptive Tech, Consumer Brands, and Consumer Enablers.
                 </p>
               </div>
 
@@ -297,8 +543,8 @@ function MediaPage() {
                       loading={idx === 0 ? "eager" : "lazy"}
                       decoding="async"
                       className={`absolute inset-0 w-full h-full object-cover ${img.objectClass} transition-all duration-500 group-hover:scale-[1.02] ${idx === actionIndex
-                          ? "opacity-100 z-10"
-                          : "opacity-0 z-0 pointer-events-none"
+                        ? "opacity-100 z-10"
+                        : "opacity-0 z-0 pointer-events-none"
                         }`}
                     />
                   ))}
@@ -308,54 +554,21 @@ function MediaPage() {
                 </a>
               </div>
 
-              {/* Block 3: Thesis Tags */}
+              {/* Block 3: In the News */}
               <div className="pt-6">
                 <div className="flex items-center justify-between pb-3">
                   <h2 className="text-3xl font-display font-black text-neutral-950 tracking-tight">
-                    Thesis
+                    In the News
                   </h2>
                 </div>
-                <div className="flex flex-wrap gap-2.5 pt-1">
-                  {/* Consumer Brands — gold */}
-                  <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#b78c2d] text-white text-xs font-semibold shadow-xs">
-                    Consumer Brands
-                  </span>
-                  <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white border border-[#b78c2d] text-[#b78c2d] text-xs font-medium shadow-xs">
-                    Category Creation
-                  </span>
-                  <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white border border-[#b78c2d] text-[#b78c2d] text-xs font-medium shadow-xs">
-                    Unit Economics
-                  </span>
-                  {/* Consumer Enablers — cyan */}
-                  <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#0ab1d7] text-white text-xs font-semibold shadow-xs">
-                    Consumer Enablers
-                  </span>
-                  <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white border border-[#0ab1d7] text-[#0ab1d7] text-xs font-medium shadow-xs">
-                    Supply Chain Rails
-                  </span>
-                  {/* Disruptive Tech — navy */}
-                  <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#1e6086] text-white text-xs font-semibold shadow-xs">
-                    Disruptive Tech
-                  </span>
-                  <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white border border-[#1e6086] text-[#1e6086] text-xs font-medium shadow-xs">
-                    Proprietary IP
-                  </span>
-                  <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white border border-[#1e6086] text-[#1e6086] text-xs font-medium shadow-xs">
-                    Hard Engineering
-                  </span>
-                  {/* Cross-cutting */}
-                  <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white border border-neutral-300 text-neutral-600 text-xs font-medium shadow-xs">
-                    Seed → Series A
-                  </span>
-                  <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white border border-neutral-300 text-neutral-600 text-xs font-medium shadow-xs">
-                    Operator-Led
-                  </span>
-                </div>
+                <p className="text-neutral-700 text-sm sm:text-base leading-relaxed font-medium">
+                  Coverage, global recognitions, and commercial milestones from Mount Judi Ventures portfolio founders building category-defining businesses in India and beyond.
+                </p>
               </div>
             </div>
 
             {/* ──────────────────────────────────────────────────────────
-                COLUMN 3: KEY ACHIEVEMENTS
+                COLUMN 3: KEY ACHIEVEMENTS (VERTICAL LOOP)
             ────────────────────────────────────────────────────────── */}
             <div className="flex flex-col">
               <div className="flex items-center justify-between pb-4">
@@ -364,92 +577,130 @@ function MediaPage() {
                 </h2>
               </div>
 
-              <div className="space-y-4">
-                {/* Card 1: Ericsson Innovation */}
-                <a
-                  href="https://www.ericsson.com/en/press-releases/2/2026/ericsson-showcases-whats-next-in-5g-ai-and-innovation-at-india-mobile-congress-2026"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group block rounded-[24px] bg-[#1a1a1a] text-white p-5 border border-neutral-800 shadow-md flex flex-col justify-between hover:border-neutral-600 transition-colors cursor-pointer"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white text-neutral-950 text-xs font-bold">
-                      2026
-                    </span>
-                    <div className="w-6 h-6 rounded-full bg-neutral-700 group-hover:bg-[#036089] text-white flex items-center justify-center text-xs font-bold transition-colors">
-                      <Check className="w-3.5 h-3.5 group-hover:hidden" />
-                      <ArrowUpRight className="w-3.5 h-3.5 hidden group-hover:block" />
-                    </div>
-                  </div>
-                  <div className="mt-3">
-                    <div className="text-xs font-medium text-neutral-400">Ericsson Global Laureate</div>
-                    <div className="text-base font-bold text-white mt-0.5 leading-snug group-hover:text-[#0ab1d7] transition-colors">
-                      Innovation Challenge Winner
-                    </div>
-                    <div className="text-xs text-neutral-400 font-mono mt-1">
-                      (Selected Among Top 6 Startups Globally)
-                    </div>
-                  </div>
-                </a>
-                <div className="h-[1px] bg-neutral-300/70" />
+              <div className="relative h-[520px] sm:h-[580px] lg:h-[670px] overflow-hidden select-none">
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-white via-white/80 to-transparent z-10" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-white via-white/80 to-transparent z-10" />
 
-                {/* Card 2: Cancer Institute CGP */}
-                <a
-                  href="https://www.digitalhealthnews.com/4basecare-partners-with-cancer-institute-to-expand-precision-oncology-access-across-chennai"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group block rounded-[24px] bg-[#1a1a1a] text-white p-5 border border-neutral-800 shadow-md flex flex-col justify-between hover:border-neutral-600 transition-colors cursor-pointer"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white text-neutral-950 text-xs font-bold">
-                      2024–2025
-                    </span>
-                    <div className="w-6 h-6 rounded-full bg-neutral-700 group-hover:bg-[#036089] text-white flex items-center justify-center text-xs font-bold transition-colors">
-                      <Check className="w-3.5 h-3.5 group-hover:hidden" />
-                      <ArrowUpRight className="w-3.5 h-3.5 hidden group-hover:block" />
-                    </div>
-                  </div>
-                  <div className="mt-3">
-                    <div className="text-xs font-medium text-neutral-400">Cancer Institute (WIA), Adyar</div>
-                    <div className="text-base font-bold text-white mt-0.5 leading-snug group-hover:text-[#0ab1d7] transition-colors">
-                      Comprehensive Genomic Profiling
-                    </div>
-                    <div className="text-xs text-neutral-400 font-mono mt-1">
-                      (Laboratory Ecosystem Integration)
-                    </div>
-                  </div>
-                </a>
-                <div className="h-[1px] bg-neutral-300/70" />
+                <div className="flex flex-col gap-4 pb-4 animate-marquee-vertical-reverse [animation-duration:44s]">
+                  {[...KEY_ACHIEVEMENTS, ...KEY_ACHIEVEMENTS].map((item, idx) => {
+                    const cardInner = (
+                      <>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white text-neutral-950 text-xs font-bold">
+                            {item.company}
+                          </span>
+                          <div className="w-6 h-6 rounded-full bg-neutral-700 group-hover:bg-[#036089] text-white flex items-center justify-center text-xs font-bold transition-colors shrink-0">
+                            <Check className="w-3.5 h-3.5 group-hover:hidden" />
+                            <ArrowUpRight className="w-3.5 h-3.5 hidden group-hover:block" />
+                          </div>
+                        </div>
+                        <div className="mt-3">
+                          <div className="text-xs font-medium text-neutral-400">{item.tag}</div>
+                          <div className="text-base font-bold text-white mt-0.5 leading-snug group-hover:text-[#0ab1d7] transition-colors">
+                            {item.title}
+                          </div>
+                          {item.detail && (
+                            <div className="text-xs text-neutral-400 mt-1.5 leading-relaxed">
+                              {item.detail}
+                            </div>
+                          )}
+                        </div>
+                      </>
+                    );
 
-                {/* Card 3: Fetal Lite Gates Foundation Recognition */}
-                <a
-                  href="https://www.linkedin.com/company/gates-foundation/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group block rounded-[24px] bg-[#1a1a1a] text-white p-5 border border-neutral-800 shadow-md flex flex-col justify-between hover:border-neutral-600 transition-colors cursor-pointer"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white text-neutral-950 text-xs font-bold">
-                      2025
-                    </span>
-                    <div className="w-6 h-6 rounded-full bg-neutral-700 group-hover:bg-[#036089] text-white flex items-center justify-center text-xs font-bold transition-colors">
-                      <Check className="w-3.5 h-3.5 group-hover:hidden" />
-                      <ArrowUpRight className="w-3.5 h-3.5 hidden group-hover:block" />
-                    </div>
-                  </div>
-                  <div className="mt-3">
-                    <div className="text-xs font-medium text-neutral-400">Gates Foundation</div>
-                    <div className="text-base font-bold text-white mt-0.5 leading-snug group-hover:text-[#0ab1d7] transition-colors">
-                      Fetal Lite Breakthrough Technology
-                    </div>
-                    <div className="text-xs text-neutral-400 mt-1.5 leading-relaxed">
-                      Fetal Lite has been recognised by the Gates Foundation as the next breakthrough
-                      technology to reduce maternal and intrapartum mortality!
-                    </div>
-                  </div>
-                </a>
+                    const cardClass =
+                      "group block rounded-[24px] bg-[#1a1a1a] text-white p-5 border border-neutral-800 shadow-md flex flex-col justify-between hover:border-neutral-600 transition-colors cursor-pointer";
+
+                    return item.href ? (
+                      <a
+                        key={`${item.company}-${idx}`}
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={cardClass}
+                      >
+                        {cardInner}
+                      </a>
+                    ) : (
+                      <Link
+                        key={`${item.company}-${idx}`}
+                        to="/portfolio/$slug"
+                        params={{ slug: item.slug }}
+                        className={cardClass}
+                      >
+                        {cardInner}
+                      </Link>
+                    );
+                  })}
+                </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════
+          YOUTUBE PRESENCE LOOP - PORTFOLIO COMPANIES
+      ═══════════════════════════════════════════════════════════ */}
+      <section
+        id="youtube-presence"
+        className="scroll-mt-24 relative bg-white border-t border-black/10 py-10 sm:py-14 overflow-hidden"
+      >
+        <div className="container-tight mb-6 sm:mb-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-black/[0.08]">
+            <div>
+              <h2 className="font-display font-black text-2xl sm:text-3xl md:text-4xl text-neutral-950 tracking-tight leading-none">
+                Founder Presence
+              </h2>
+            </div>
+          </div>
+        </div>
+
+        <div className="relative overflow-hidden select-none">
+          <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-10 sm:w-24 bg-gradient-to-r from-white to-transparent z-10" />
+          <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-10 sm:w-24 bg-gradient-to-l from-white to-transparent z-10" />
+
+          <div className="flex w-max animate-marquee [animation-duration:70s] gap-5 pr-5 py-2">
+            {[...PORTFOLIO_YOUTUBE_VIDEOS, ...PORTFOLIO_YOUTUBE_VIDEOS].map((video, idx) => (
+              <a
+                key={`${video.id}-${idx}`}
+                href={video.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Watch ${video.company}: ${video.title} on YouTube`}
+                className="group w-[300px] sm:w-[340px] shrink-0 rounded-2xl border border-neutral-200/90 bg-white overflow-hidden shadow-xs hover:shadow-lg hover:border-[#036089]/40 transition-all duration-300 flex flex-col"
+              >
+                <div className="relative aspect-video w-full overflow-hidden bg-neutral-900">
+                  <img
+                    src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+                    alt={video.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-xs text-neutral-950 font-sans text-[11px] font-bold shadow-xs">
+                    {video.company}
+                  </span>
+                  <div className="absolute inset-0 flex items-center justify-center">
+
+                  </div>
+                </div>
+
+                <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+                  <h3 className="font-sans text-sm font-bold text-neutral-900 leading-snug line-clamp-2 group-hover:text-[#036089] transition-colors">
+                    {video.title}
+                  </h3>
+                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-neutral-100 text-[11px] font-mono text-neutral-500">
+                    <span className="truncate">{video.channel}</span>
+                    <span className="inline-flex items-center gap-1 font-bold text-[#036089] shrink-0">
+                      Watch
+                      <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    </span>
+                  </div>
+                </div>
+              </a>
+            ))}
           </div>
         </div>
       </section>

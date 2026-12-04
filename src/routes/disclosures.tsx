@@ -36,6 +36,14 @@ const registeredFunds = [
     manager: "Mount Judi Ventures LLP",
     trustee: "Vistra ITCL (India) Limited",
   },
+  {
+    name: "Mount Judi India Growth Fund II (MJIGF-II)",
+    category: "Category II Alternative Investment Fund (AIF)",
+    regNo: "IN/AIF2/26-27/2378",
+    scoresId: "AIFN01058",
+    manager: "Mount Judi Ventures LLP",
+    trustee: "Vistra ITCL (India) Limited",
+  },
 ];
 
 function DisclosuresPage() {
@@ -59,7 +67,7 @@ function DisclosuresPage() {
       </section>
 
       <section className="py-12 sm:py-16">
-        <div className="container-tight max-w-4xl space-y-6">
+        <div className="container-tight max-w-5xl space-y-6">
           {/* Critical Private Placement & Risk Warning */}
           <div className="rounded-2xl border-2 border-[#b78c2d]/40 bg-[#b78c2d]/[0.06] p-6 sm:p-8">
             <div className="flex items-center gap-2 font-sans text-xs font-black uppercase tracking-[0.2em] text-[#7c622b] mb-3">
@@ -103,15 +111,17 @@ function DisclosuresPage() {
               </h2>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-4 md:grid-cols-3">
               {registeredFunds.map((f) => (
                 <div
                   key={f.regNo}
-                  className="rounded-xl border border-[#1e6086]/20 bg-[#1e6086]/[0.03] p-5 space-y-2.5 font-sans text-xs"
+                  className="rounded-xl border border-[#1e6086]/20 bg-[#1e6086]/[0.03] p-5 flex flex-col justify-between gap-3 font-sans text-xs"
                 >
-                  <div className="font-display text-base font-bold text-neutral-950">{f.name}</div>
-                  <div className="text-neutral-600 font-medium">{f.category}</div>
-                  <div className="pt-2 border-t border-[#1e6086]/15 space-y-1.5">
+                  <div>
+                    <div className="font-display text-base font-bold text-neutral-950">{f.name}</div>
+                    <div className="text-neutral-600 font-medium mt-1">{f.category}</div>
+                  </div>
+                  <div className="pt-2.5 border-t border-[#1e6086]/15 space-y-1.5">
                     <div className="flex justify-between gap-2">
                       <span className="text-neutral-500 uppercase font-semibold">SEBI Reg. No.</span>
                       <span className="font-bold text-neutral-950">{f.regNo}</span>

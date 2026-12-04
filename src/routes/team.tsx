@@ -40,6 +40,10 @@ const EXCLUDED = new Set(["ajish-rahman", "mohammed-mobeen-ismail-batla"]);
 
 /* ─── Angled Folder Tab Deck (Matches Slide 1 & Slide 2 Bottom Tabs) ─── */
 function FolderTabDeck({ label }: { label: string }) {
+  const scrollToTopSection = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
     <div className="w-full pb-10 md:pb-14">
       {/* Rounded pill strip - matches home page "Stage Focus" bar */}
@@ -48,9 +52,15 @@ function FolderTabDeck({ label }: { label: string }) {
           <span className="h-1.5 w-1.5 rounded-full bg-white" />
           {label}
         </span>
-        <span className="w-8 h-8 rounded-full bg-neutral-900 text-white flex items-center justify-center font-bold text-sm">
+        <button
+          type="button"
+          onClick={scrollToTopSection}
+          aria-label={`Scroll to top section from ${label}`}
+          title="Back to top section"
+          className="w-8 h-8 rounded-full bg-neutral-900 text-white flex items-center justify-center font-bold text-sm cursor-pointer hover:bg-[#036089] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
+        >
           →
-        </span>
+        </button>
       </div>
     </div>
   );
@@ -201,23 +211,13 @@ function TeamPage() {
 
   return (
     <div className="bg-[var(--paper)] text-[var(--ink)] min-h-screen">
-
-      {/* ═══════════════════════════════════════════════════════════
-          SHEET 1: CORE OPERATING PARTNERS (BRANDS AND CREATIVE PARTNERSHIPS)
-          - Matches UI/UX of General Partners & Advisory Council
-          - 4-column balanced grid:
-            Row 1: [Heading & Text] [Sherif] [Ebaad] [Mohammed Ali]
-            Row 2: [Anamika] [Imad] [Praharsh] [Areeb]
-          - Anamika placed directly on the left side of Imad
-          - Bottom folder tab labeled "EXPERIENCE"
-      ═══════════════════════════════════════════════════════════ */}
       <section id="executive-team" className="scroll-mt-24 border-b border-black/10 bg-[var(--paper)]">
         <div className="relative container-tight">
           <div className="container-tight relative pt-10 md:pt-14">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
               <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.25em] text-neutral-500 font-bold">
-                <span className="h-1.5 w-1.5 rounded-full bg-neutral-900" />
-                <span>Operator Network </span>
+                <span />
+
               </div>
               <span className="font-mono text-[11px] text-neutral-500 uppercase tracking-widest font-bold">
                 125+ years cumulative pedigree
@@ -546,15 +546,15 @@ function ProfileOverlay({
             <div className="mt-8 font-mono text-xs sm:text-sm leading-relaxed text-neutral-700 space-y-5 max-w-3xl">
               {bioSections.length > 0
                 ? bioSections.map((section, i) => (
-                    <div key={i} className="space-y-2">
-                      {section.heading && (
-                        <h3 className="font-display text-base sm:text-lg font-bold text-neutral-950 tracking-tight pt-2">
-                          {section.heading}
-                        </h3>
-                      )}
-                      <p>{section.body}</p>
-                    </div>
-                  ))
+                  <div key={i} className="space-y-2">
+                    {section.heading && (
+                      <h3 className="font-display text-base sm:text-lg font-bold text-neutral-950 tracking-tight pt-2">
+                        {section.heading}
+                      </h3>
+                    )}
+                    <p>{section.body}</p>
+                  </div>
+                ))
                 : bio.map((p, i) => <p key={i}>{p}</p>)}
             </div>
 

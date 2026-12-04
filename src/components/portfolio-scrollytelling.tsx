@@ -15,15 +15,15 @@ export interface PortfolioNewsItem {
 
 export const portfolioNewsData: PortfolioNewsItem[] = [
   {
-    id: "4basecare-b",
+    id: "4basecare-genomics",
     company: "4baseCare",
     slug: "4basecare",
-    category: "Precision Oncology",
-    stat: "₹128 Cr",
-    date: "28 Aug 2026",
-    source: "THE ECONOMIC TIMES",
-    url: "https://economictimes.indiatimes.com/tech/funding/infosys-backed-4basecare-raises-rs-128-crore-plans-to-take-its-cancer-testing-platform-global/articleshow/131638999.cms",
-    headline: "Oncology Startup 4baseCare Closes Series B at ₹128 Crore Led by Infosys Trust",
+    category: "Genomics",
+    stat: "Adyar Hospital",
+    date: "04 May 2024",
+    source: "BIOSPECTRUM",
+    url: "https://www.biospectrumindia.com/",
+    headline: "4baseCare Partners with Adyar Cancer Institute to Standardize South Asian Genomics Profiling",
   },
   {
     id: "skye-air-corridor",
@@ -202,15 +202,15 @@ export const portfolioNewsData: PortfolioNewsItem[] = [
     headline: "Skye Air Secures $9 Million Funding to Expand Urban Drone Delivery Infrastructure",
   },
   {
-    id: "4basecare-genomics",
+    id: "4basecare-b",
     company: "4baseCare",
     slug: "4basecare",
-    category: "Genomics",
-    stat: "Adyar Hospital",
-    date: "04 May 2024",
-    source: "BIOSPECTRUM",
-    url: "https://www.biospectrumindia.com/",
-    headline: "4baseCare Partners with Adyar Cancer Institute to Standardize South Asian Genomics Profiling",
+    category: "Precision Oncology",
+    stat: "₹128 Cr",
+    date: "28 Aug 2026",
+    source: "THE ECONOMIC TIMES",
+    url: "https://economictimes.indiatimes.com/tech/funding/infosys-backed-4basecare-raises-rs-128-crore-plans-to-take-its-cancer-testing-platform-global/articleshow/131638999.cms",
+    headline: "Oncology Startup 4baseCare Closes Series B at ₹128 Crore Led by Infosys Trust",
   },
   {
     id: "mjv-cat2-fund",
@@ -242,7 +242,7 @@ function NewsCard({ item }: { item: PortfolioNewsItem }) {
       href={item.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex flex-col justify-between p-6 sm:p-7 rounded-2xl sm:rounded-3xl bg-white border border-neutral-200/90 hover:border-neutral-900 hover:shadow-md transition-all duration-300 h-[240px] sm:h-[260px] lg:h-[275px] shrink-0"
+      className="group flex flex-col justify-between p-6 sm:p-7 rounded-2xl sm:rounded-3xl bg-white border border-neutral-200/90 hover:border-neutral-900 hover:shadow-md transition-all duration-300 min-h-[220px] sm:min-h-[240px] h-full"
     >
       {/* Top: Date */}
       <div className="font-sans text-xs text-neutral-500 font-medium tracking-normal">
@@ -269,48 +269,18 @@ function NewsCard({ item }: { item: PortfolioNewsItem }) {
 }
 
 export function PortfolioNewsScrollytelling() {
-  // Sliced into 4 distinct sets of 5 items
-  const col1 = [
-    portfolioNewsData[0],
-    portfolioNewsData[4],
-    portfolioNewsData[8],
-    portfolioNewsData[12],
-    portfolioNewsData[16],
-  ];
-  const col2 = [
-    portfolioNewsData[1],
-    portfolioNewsData[5],
-    portfolioNewsData[9],
-    portfolioNewsData[13],
-    portfolioNewsData[17],
-  ];
-  const col3 = [
-    portfolioNewsData[2],
-    portfolioNewsData[6],
-    portfolioNewsData[10],
-    portfolioNewsData[14],
-    portfolioNewsData[18],
-  ];
-  const col4 = [
-    portfolioNewsData[3],
-    portfolioNewsData[7],
-    portfolioNewsData[11],
-    portfolioNewsData[15],
-    portfolioNewsData[19],
-  ];
-
   return (
     <section
       id="portfolio-news-insights"
-      className="scroll-mt-24 w-full bg-[var(--paper)] pt-8 pb-12 sm:pt-10 sm:pb-14 md:pt-12 md:pb-16 border-t border-black/10 overflow-hidden"
+      className="scroll-mt-24 w-full bg-[var(--paper)] pt-8 pb-12 sm:pt-10 sm:pb-14 md:pt-12 md:pb-16 border-t border-black/10"
     >
-      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
-        {/* Header Row */}
+      {/* Header Row */}
+      <div className="container-tight">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 sm:pb-5 border-b border-black/[0.08] mb-6 sm:mb-8">
           <div className="min-w-0">
-            <h1 className="font-display font-black text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-neutral-950 tracking-tight leading-none whitespace-nowrap">
+            <h2 className="font-display font-black text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-neutral-950 tracking-tight leading-none whitespace-nowrap">
               Portfolio News &amp; Insights
-            </h1>
+            </h2>
           </div>
 
           <Link
@@ -321,43 +291,14 @@ export function PortfolioNewsScrollytelling() {
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
+      </div>
 
-        {/* ── VERTICAL MARQUEE STREAM CONTAINER ── */}
-        <div className="relative h-[680px] sm:h-[720px] lg:h-[780px] overflow-hidden select-none">
-          {/* Top and Bottom Fade Gradients */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-16 sm:h-20 bg-gradient-to-b from-[var(--paper)] via-[var(--paper)]/80 to-transparent z-10" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 sm:h-20 bg-gradient-to-t from-[var(--paper)] via-[var(--paper)]/80 to-transparent z-10" />
-
-          {/* 4 Multi-Speed Vertical Streams */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 h-full items-start">
-            {/* Column 1 (Downward/Normal Stream) */}
-            <div className="flex flex-col gap-4 sm:gap-5 animate-marquee-vertical [animation-duration:46s]">
-              {[...col1, ...col1].map((item, i) => (
-                <NewsCard key={`c1-${item.id}-${i}`} item={item} />
-              ))}
-            </div>
-
-            {/* Column 2 (Reverse Stream) */}
-            <div className="hidden sm:flex flex-col gap-4 sm:gap-5 animate-marquee-vertical-reverse [animation-duration:54s]">
-              {[...col2, ...col2].map((item, i) => (
-                <NewsCard key={`c2-${item.id}-${i}`} item={item} />
-              ))}
-            </div>
-
-            {/* Column 3 (Normal Stream) */}
-            <div className="hidden lg:flex flex-col gap-4 sm:gap-5 animate-marquee-vertical [animation-duration:42s]">
-              {[...col3, ...col3].map((item, i) => (
-                <NewsCard key={`c3-${item.id}-${i}`} item={item} />
-              ))}
-            </div>
-
-            {/* Column 4 (Reverse Stream) */}
-            <div className="hidden lg:flex flex-col gap-4 sm:gap-5 animate-marquee-vertical-reverse [animation-duration:50s]">
-              {[...col4, ...col4].map((item, i) => (
-                <NewsCard key={`c4-${item.id}-${i}`} item={item} />
-              ))}
-            </div>
-          </div>
+      {/* Full-width static boxes grid with no side padding */}
+      <div className="w-full px-0">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 items-stretch">
+          {portfolioNewsData.map((item) => (
+            <NewsCard key={item.id} item={item} />
+          ))}
         </div>
       </div>
     </section>
