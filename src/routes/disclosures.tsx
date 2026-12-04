@@ -44,8 +44,8 @@ const registeredFunds = [
     regNo: "IN/AIF2/26-27/2378",
     scoresId: "AIFN01058",
     manager: "Mount Judi Ventures LLP",
-    sponsor: "Mount Judi Ventures LLP",
-    trustee: "Vistra ITCL (India) Limited",
+    sponsor: "Ethicum Ventures LLP",
+    trustee: "Orbis Trusteeship Services Private Limited",
   },
 ];
 
@@ -142,8 +142,8 @@ function DisclosuresPage() {
                       <span className="font-bold text-neutral-950">{f.sponsor}</span>
                     </div>
                     <div className="flex justify-between gap-2">
-                      <span className="text-neutral-500 uppercase font-semibold">Trustee</span>
-                      <span className="font-bold text-neutral-950">{f.trustee}</span>
+                      <span className="text-neutral-500 uppercase font-semibold shrink-0">Trustee</span>
+                      <span className="font-bold text-neutral-950 text-right">{f.trustee}</span>
                     </div>
                   </div>
                 </div>
