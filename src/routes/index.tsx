@@ -254,12 +254,12 @@ function Index() {
               <div className="mt-8 pt-6 border-t border-black/10 flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-2 font-mono text-xs text-neutral-600">
                   <span className="w-2 h-2 rounded-full bg-[#C78D1E] animate-pulse" />
-                  <span>Seed to Series A · Direct Partner Sponsorship</span>
+                  <span>Seed to Series A </span>
                 </div>
                 <div className="flex items-center gap-3">
                   <Link
                     to="/portfolio"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-neutral-950 hover:bg-[#036089] text-white font-mono text-xs uppercase tracking-wider font-bold transition-all shadow-xs"
+                    className="inline-flex items-center gap-2 p-5 py-2.5 rounded-full bg-neutral-950 hover:bg-[#036089] text-white font-mono text-xs uppercase tracking-wider font-bold transition-all shadow-xs"
                   >
                     <span>View all</span>
                     <ArrowRight size={13} />
