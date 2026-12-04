@@ -20,7 +20,7 @@ const PORTFOLIO_ACTION_IMAGES = [
     title: "Skye Air Mobility",
     alt: "Skye Air Mobility Autonomous Drone Logistics",
     objectClass: "object-center",
-    href: "https://yourstory.com/2026/03/drone-skye-air-9-million-funding-ian-alpha-fund",
+    href: "https://inc42.com/buzz/meet-the-startups-that-won-the-ericsson-innovation-challenge-2026/",
   },
   {
     src: billPng,
@@ -129,6 +129,27 @@ const PORTFOLIO_YOUTUBE_VIDEOS = [
     company: "Boingg!",
     channel: "Sony LIV",
     title: "Aman ने क्यों दिया इस Founder को 'D' Grade? | Shark Tank India S5 | Full Pitch",
+  },
+  {
+    id: "SIh8r9ZN71Y",
+    url: "https://youtu.be/SIh8r9ZN71Y?si=CjdzYK1OLJORFbe1",
+    company: "InnAccel",
+    channel: "Gates Foundation India",
+    title: "AI-Powered Healthcare for Mothers and Newborns",
+  },
+  {
+    id: "6hFoJ6JwpSs",
+    url: "https://youtu.be/6hFoJ6JwpSs?si=AQPcMsppEqP6BbZj",
+    company: "Staqu",
+    channel: "JARVIS By Staqu Technologies",
+    title: "The New Face of CCTV Surveillance | JARVIS featured on India Today",
+  },
+  {
+    id: "t5MgD1FThzc",
+    url: "https://youtu.be/t5MgD1FThzc?si=MUKqSROxJ5Qkn7qP",
+    company: "Staqu",
+    channel: "JARVIS By Staqu Technologies",
+    title: "CNN Covers JARVIS AI at Chinnaswamy Stadium | How AI Is Changing Stadium Security",
   },
 ] as const;
 

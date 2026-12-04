@@ -66,7 +66,7 @@ const funds = [
     scoresId: "AIF00656",
     highlights: [
       "Backing 14+ category leaders across healthcare, logistics, and deeptech",
-      "Realized early liquidity via M&A exit (Internshala / upGrad)",
+      "Realized early liquidity via M&A (Internshala / upGrad)",
       "High follow-on reserves dedicated to Series B breakout winners",
     ],
   },

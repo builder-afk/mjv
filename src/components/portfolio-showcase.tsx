@@ -90,7 +90,7 @@ const SPOTLIGHT_ITEMS: SpotlightItem[] = [
     date: "15 June 2026",
     headline: "upGrad Completes Strategic Acquisition of MJV-Backed Internshala",
     source: "TECHCRUNCH",
-    tag: "M&A EXIT",
+    tag: "M&A ",
     logo: internshalaLogo,
     founderName: "Sarvesh Agrawal",
     founderRole: "Founder & CEO",

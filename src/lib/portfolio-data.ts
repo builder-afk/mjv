@@ -708,7 +708,7 @@ export const companies: Company[] = [
     tagline: "AI-powered content operations for global commerce.",
     oneLiner: "AI-Powered retail ecosystem to manage brands and sellers across E-com, Q-com & Marketplaces",
     description:
-      "Rubick.ai is an AI-powered commerce operations platform that helps brands, retailers, and marketplaces automate product cataloguing, content creation, enrichment, and distribution across e-commerce channels. It combines AI automation, intelligent agents, and managed services to simplify complex retail operations, improve product discovery, and accelerate go-to-market.",
+      "Rubick.ai is an AI-powered commerce enablers that helps brands, retailers, and marketplaces automate product cataloguing, content creation, enrichment, and distribution across e-commerce channels. It combines AI automation, intelligent agents, and managed services to simplify complex retail operations, improve product discovery, and accelerate go-to-market.",
     founders: "Kiran Ramakrishna · Chandan Mishra",
     founderLinkedins: {
       "Kiran Ramakrishna": "https://www.linkedin.com/in/kiran-ramakrishna-945937a/",
@@ -1413,7 +1413,7 @@ export const companies: Company[] = [
       "Pooja Bajaj": "https://www.linkedin.com/in/poojabajaj/",
     },
     problem:
-      "India's fantasy category is dominated by a few incumbents optimising for transactions. There's large white-space around fandom, community and creator-driven cricket engagement.",
+      "",
     whyInvested:
       "Workplace engagement requires product craft and behavioral science. The ExtraMile founders built gamified loops that integrate into existing communication tools like Slack and Teams. Their enterprise adoption numbers and high daily active usage confirmed strong market pull. We backed an operator team delivering measurable corporate culture and productivity improvements.",
     convictionPoints: [

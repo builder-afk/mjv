@@ -92,44 +92,17 @@ const FAQ_DATA: FAQItem[] = [
     tag: "DILIGENCE PACK",
     question: "What materials should we have ready before pitching?",
     answer:
-      "A concise pitch deck (10 to 15 slides) covering: the customer problem, market size, your differentiated technology or moat, current revenue traction, unit economics (CAC, LTV, payback period, gross margins), cap table structure, and founder backgrounds. Having an active data room speeds diligence considerably.",
+      "A concise pitch deck covering: the customer problem, market size, your differentiated technology or moat, unit economics, and founder backgrounds. Also, having a readily accessible data room which has your statements, MIS, Cap table etc. speeds diligence considerably.",
     links: [{ label: "Submit Pitch Deck", to: "/contact" }],
   },
   {
     id: "sector-focus",
-    category: "Sectors & Theses",
+    category: "Sectors & Thesis",
     tag: "SECTOR THESIS",
     question: "What specific sectors does Mount Judi Ventures focus on?",
     answer:
-      "We invest along four core verticals across India's compounding economy:\n1. Deep Tech, Enterprise AI & Computer Vision\n2. Logistics, Autonomous Robotics & Supply Chain Infrastructure\n3. MedTech, Genomics & Healthcare Diagnostic Platforms\n4. High-Margin Consumer Brands & Food Tech with proven customer retention and positive unit contribution.",
+      "We invest across three core thesis pillars:\n1. Consumer Brands: Category-creating brands engineered with operational discipline, strong unit economics, and direct customer ownership.\n2. Consumer Enablers: Technology and infrastructure rails empowering commerce across logistics, supply chain, freight, and industrial efficiency.\n3. Disruptive Tech: Proprietary IP, verified datasets, and hard engineering across MedTech, BioTech, Visual Analytics, AI applications, and deep-data platforms.",
     links: [{ label: "Full Investment Thesis", to: "/thesis" }],
-  },
-  {
-    id: "cash-burn",
-    category: "Sectors & Theses",
-    tag: "CAPITAL EFFICIENCY",
-    question: "What is your philosophy on cash burn and valuations?",
-    answer:
-      "We champion sustainable unit economics over vanity growth metrics. We back companies that understand their true gross contribution margins, build durable pricing power, and treat founder equity as scarce. We do not fund artificial growth driven entirely by subsidy burn.",
-    links: [{ label: "Investment Memos", to: "/perspective" }],
-  },
-  {
-    id: "differentiation",
-    category: "Governance & Ethics",
-    tag: "OPERATOR DNA",
-    question: "What makes Mount Judi Ventures different from typical VC firms?",
-    answer:
-      "Three distinct pillars define us:\n1. Operator Pedigree: Our partners have built, managed, and taken technology enterprises public over four decades.\n2. Clean Governance: Clean term sheets with zero toxic liquidation preferences, punitive ratchets, or misaligned structural controls.\n3. Ethical Accountability: As a UN PRI signatory and SEBI-regulated fund, we uphold rigorous institutional and fiduciary hygiene.",
-    links: [{ label: "Our Partners & Team", to: "/team" }],
-  },
-  {
-    id: "un-pri-esg",
-    category: "Governance & Ethics",
-    tag: "UN PRI & ETHICS",
-    question: "What does being a UN PRI signatory mean for founders?",
-    answer:
-      "Being a signatory to the United Nations Principles for Responsible Investment (UN PRI) means our capital adheres to ethical, environmental, and sound corporate governance standards. We do not invest in predatory lending, tobacco, weapons, or harmful products. For founders, it commits us to a clean governance partnership that protects long-term shareholder equity and reputation.",
-    links: [{ label: "Governance & Creed", to: "/about" }],
   },
   {
     id: "board-involvement",
@@ -148,15 +121,6 @@ const FAQ_DATA: FAQItem[] = [
     answer:
       "Mount Judi Ventures operates SEBI-registered Category II & Category I Alternative Investment Funds (AIFs) structured as contributory trusts. All funds are held in trust where the LP is the sole beneficiary, with Mount Judi Ventures appointed strictly as Investment Manager. An Independent Trustee (Vistra ITCL) oversees trust operations and adherence to mandate, a registered Custodian controls all banking transactions, and all fund units are dematerialized and secured in national depositories (NSDL / CDSL).",
     links: [{ label: "Funds & LPs", to: "/funds" }],
-  },
-  {
-    id: "lp-co-investment",
-    category: "LPs & Co-Investing",
-    tag: "CO-INVESTMENT RIGHTS",
-    question: "Can Limited Partners (LPs) co-invest directly in deals?",
-    answer:
-      "Yes. Qualified institutional investors, family offices, and accredited LPs who anchor our funds gain access to curated direct co-investment opportunities alongside Fund II capital in high-conviction rounds, enabling enhanced capital allocation without double layers of carry.",
-    links: [{ label: "Institutional Portals", to: "/funds" }],
   },
   {
     id: "lp-reporting",

@@ -327,7 +327,7 @@ export const team: TeamMember[] = [
     linkedin: "https://www.linkedin.com/in/ajish-rahman/",
     summary: "Deep-dive sector research and founder-first evaluation across the pipeline.",
     intro:
-      "Ajish leads sector research and pipeline development, spending time with founders and markets to surface the theses MJV builds around.",
+      "Ajish leads sector research and pipeline development, spending time with founders and markets to surface the thesis MJV builds around.",
     bio: [
       "Ajish Rahman works across the MJV pipeline from thesis development to early founder conversations, with a focus on emerging categories in India.",
       "He believes the best investors are the most curious ones, and treats every founder meeting as a lesson in how a market really works.",
@@ -375,12 +375,12 @@ export const team: TeamMember[] = [
     ],
     philosophy:
       "Precision in operations and clear communication is the engine that lets great ventures grow with confidence",
-    focus: ["Compliance", "Administration", "Governance", "Statutory Records", "Process"],
+    focus: ["Account Management", "Administration", "Statutory Records"],
     timeline: [
-      { company: "Mount Judi Ventures", role: "Compliance & Administrative Officer", years: "Present" },
+      { company: "Mount Judi Ventures", role: "Account & Administrative Officer", years: "Present" },
     ],
     notable: ["B. Com", "Pursuing Company Secretary (CS)"],
-    interests: ["Compliance", "Process", "Governance"],
+    interests: ["Account Management", "Administration", "Statutory Records"],
   },
   {
     slug: "shruthi-karnam",

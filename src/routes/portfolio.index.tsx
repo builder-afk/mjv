@@ -420,7 +420,9 @@ export default function PortfolioIndex() {
           {viewMode === "grid" && (
             <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7">
               {filteredCompanies.map((company) => {
-                const isExited = company.slug === "internshala" || company.status === "Exited";
+                const isExited = company.status === "Exited";
+                const mnaBadgeLabel =
+                  company.slug === "internshala" ? "M&A" : isExited ? "M&A Exit" : null;
                 const fundBadge = getFundBadge(company.fund);
                 const city = getCompanyLocation(company.slug);
 
@@ -461,9 +463,9 @@ export default function PortfolioIndex() {
                           <span className="inline-flex items-center rounded-full bg-white/95 backdrop-blur-md px-2 py-0.5 font-sans text-[11px] font-semibold text-[#0284c7] border border-[#cee7fc] shadow-xs">
                             {fundBadge}
                           </span>
-                          {isExited && (
+                          {mnaBadgeLabel && (
                             <span className="inline-flex items-center rounded-full bg-emerald-500/95 backdrop-blur-md px-2 py-0.5 font-sans text-[11px] font-semibold text-white shadow-xs">
-                              M&amp;A Exit
+                              {mnaBadgeLabel}
                             </span>
                           )}
                         </div>
@@ -604,7 +606,9 @@ export default function PortfolioIndex() {
           {viewMode === "ledger" && (
             <div className="mt-10 space-y-4">
               {filteredCompanies.map((company) => {
-                const isExited = company.slug === "internshala" || company.status === "Exited";
+                const isExited = company.status === "Exited";
+                const mnaBadgeLabel =
+                  company.slug === "internshala" ? "M&A" : isExited ? "M&A Exit" : null;
                 const fundBadge = getFundBadge(company.fund);
                 const city = getCompanyLocation(company.slug);
 
@@ -638,9 +642,9 @@ export default function PortfolioIndex() {
                           <span className="font-sans text-xs font-bold text-[#0284c7] tracking-wider">
                             {fundBadge} · {company.vintage || company.year}
                           </span>
-                          {isExited && (
+                          {mnaBadgeLabel && (
                             <span className="px-2.5 py-0.5 rounded-full text-xs font-sans font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                              M&amp;A Exit
+                              {mnaBadgeLabel}
                             </span>
                           )}
                         </div>

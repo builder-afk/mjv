@@ -57,9 +57,11 @@ function FolderTabDeck({ label }: { label: string }) {
           onClick={scrollToTopSection}
           aria-label={`Scroll to top section from ${label}`}
           title="Back to top section"
-          className="w-8 h-8 rounded-full bg-neutral-900 text-white flex items-center justify-center font-bold text-sm cursor-pointer hover:bg-[#036089] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
+          className="group w-8 h-8 rounded-full bg-neutral-900 text-white flex items-center justify-center font-bold text-sm cursor-pointer hover:bg-[#036089] hover:-translate-y-1 hover:shadow-md transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
         >
-          →
+          <span className="inline-block transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:-rotate-90">
+            →
+          </span>
         </button>
       </div>
     </div>

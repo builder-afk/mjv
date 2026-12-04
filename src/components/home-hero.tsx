@@ -21,31 +21,13 @@ export function HomeHero() {
       {/* ───────────── HEADER ROW: Play | Title | Paragraph ───────────── */}
       <div className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-16 pt-10 sm:pt-14 lg:pt-16 pb-0">
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_minmax(0,340px)] xl:grid-cols-[1fr_minmax(0,380px)] items-start gap-6 lg:gap-10 xl:gap-14">
+        <div className="pt-0 lg:pt-1">
           {/* Large Display Title */}
-          <div className="pt-0 lg:pt-1">
-            <h1 className="font-display text-2xl sm:text-4xl md:text-5xl lg:text-[40px] xl:text-[48px] font-black tracking-[-0.03em] text-neutral-950 leading-[1.08] select-none">
-              Backing visionary founders
-              <br />
-              building <span className="text-[#036089] whitespace-nowrap">new India</span>
-            </h1>
-          </div>
-
-          {/* Right Paragraph Block */}
-          <div className="pt-1 lg:pt-3 xl:pt-4">
-            <p className="font-sans text-[14px] sm:text-[15px] leading-[1.7] text-neutral-700 max-w-sm">
-              Mount Judi Ventures provides Seed to Series&nbsp;A capital and
-              deep operator conviction for high-integrity founders tackling
-              systemic challenges.{" "}
-              <Link
-                to="/portfolio"
-                className="underline underline-offset-4 decoration-[#C78D1E] text-neutral-950 font-black hover:text-[#036089] transition-colors"
-              >
-                20+ founders backed
-              </Link>
-              .
-            </p>
-          </div>
+          <h1 className="font-display text-3xl sm:text-5xl md:text-[54px] lg:text-[56px] xl:text-[64px] font-black tracking-[-0.03em] text-neutral-950 leading-[1.06] select-none">
+            Backing visionary founders
+            <br />
+            building <span className="text-[#036089] whitespace-nowrap">new India</span>
+          </h1>
         </div>
       </div>
 

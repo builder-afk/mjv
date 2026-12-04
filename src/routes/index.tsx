@@ -12,11 +12,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Mount Judi Ventures | Backing visionary founders building the future of India" },
-      {
-        name: "description",
-        content:
-          "Mount Judi Ventures backs high-integrity, tenacious founders tackling systemic challenges through innovation and ingenuity.",
-      },
+
       { property: "og:title", content: "Mount Judi Ventures | Backing visionary founders" },
       {
         property: "og:description",
@@ -153,10 +149,16 @@ function Index() {
             </div>
 
             {/* Subtitle Annotation with Arrow */}
-            <div className="inline-flex items-center gap-2 font-mono text-xs text-[#036089] font-bold bg-[#036089]/10 px-4 py-2 rounded-full border border-[#036089]/20 self-start sm:self-end">
+            <Link
+              to="/portfolio"
+              onClick={() => window.scrollTo({ top: 0, behavior: "instant" })}
+              className="group inline-flex items-center gap-2 font-mono text-xs text-[#036089] font-bold bg-[#036089]/10 hover:bg-[#036089] hover:text-white px-4 py-2 rounded-full border border-[#036089]/20 hover:border-[#036089] self-start sm:self-end transition-all cursor-pointer"
+            >
               <span>Our portfolio Startups</span>
-              <span className="text-base leading-none">↗</span>
-            </div>
+              <span className="text-base leading-none transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                ↗
+              </span>
+            </Link>
           </div>
         </div>
 

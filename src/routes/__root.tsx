@@ -11,6 +11,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader, SiteFooter } from "../components/site-chrome";
+import { SitePreloader } from "../components/site-preloader";
 
 function NotFoundComponent() {
   return (
@@ -163,6 +164,7 @@ function RootComponent() {
 
   return (
     <div className="flex min-h-screen flex-col overflow-x-clip">
+      <SitePreloader />
       <SiteHeader />
       <main className="flex-1">
         <Outlet />
