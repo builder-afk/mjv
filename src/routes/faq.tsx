@@ -173,7 +173,19 @@ function FAQPage() {
 
             {/* Right Telemetry Badge */}
             <div className="lg:col-span-4 flex flex-col gap-3 font-mono text-xs">
-              <div className="rounded-2xl border-2 border-transparent hover:border-neutral-950 bg-white p-5 shadow-xs transition-all">
+              <div className="rounded-2xl border border-[#b78c2d]/30 bg-[#fbfaf6] p-5 shadow-xs font-sans text-xs text-neutral-700 leading-relaxed hover:border-neutral-950 transition-all">
+                <span className="font-black text-[#b78c2d] mr-1.5 font-mono uppercase tracking-wider text-[11px]">
+                  NOTE:
+                </span>
+                To participate in the fund or explore co-investment rights, please connect directly
+                with our partner Ebaad Momin at{" "}
+                <a
+                  href="mailto:ebaadmomin@mountjudi.com"
+                  className="font-semibold text-[#036089] underline underline-offset-2 hover:text-neutral-950 transition-colors"
+                >
+                  ebaadmomin@mountjudi.com
+                </a>
+                .
               </div>
 
               <div className="rounded-2xl border-2 border-transparent hover:border-neutral-950 bg-white p-5 shadow-xs transition-all">

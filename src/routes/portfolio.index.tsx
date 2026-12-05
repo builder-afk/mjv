@@ -148,11 +148,11 @@ const MJIGF_ORDER = [
   "protein-chef",
   "freshtohome",
   "dil-foods",
-  "sp-robotic-works",
+  "upgrad",
   "wiffy",
   "staqu",
   "gooru",
-  "upgrad",
+  "sp-robotic-works",
 ];
 
 const MJIMF_ORDER = [
@@ -188,11 +188,11 @@ const ALL_ORDER = [
   "upgrad",
   "thimblerr",
   "boingg",
-  "sp-robotic-works",
+  "flawsome",
   "extramile",
   "freshleaf-tea",
   "sandowitch",
-  "flawsome",
+  "sp-robotic-works",
 ];
 
 const CATEGORY_FILTERS: { label: string; slugs: string[] }[] = [
